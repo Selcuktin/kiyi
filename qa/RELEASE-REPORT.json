@@ -1,0 +1,75 @@
+{
+  "build": "kiyi-2.1.0-candidate.1",
+  "date": "2026-09-09",
+  "saveVersion": 3,
+  "physics": "arcade-3",
+  "passed": 158,
+  "failed": 0,
+  "suites": [
+    {
+      "suite": "core",
+      "passed": 30,
+      "failed": 0,
+      "evidence": "qa/core-results.json"
+    },
+    {
+      "suite": "v2",
+      "passed": 15,
+      "failed": 0,
+      "evidence": "qa/v2-results.json"
+    },
+    {
+      "suite": "collision",
+      "passed": 22,
+      "failed": 0,
+      "evidence": "qa/collision-results.json"
+    },
+    {
+      "suite": "feedback",
+      "passed": 14,
+      "failed": 0,
+      "evidence": "qa/feedback-results.json"
+    },
+    {
+      "suite": "save",
+      "passed": 11,
+      "failed": 0,
+      "evidence": "qa/save-results.json"
+    },
+    {
+      "suite": "hardening",
+      "passed": 21,
+      "failed": 0,
+      "evidence": "qa/hardening-results.json"
+    },
+    {
+      "suite": "dynamics",
+      "passed": 13,
+      "failed": 0,
+      "evidence": "qa/dynamics-results.json"
+    },
+    {
+      "suite": "browser",
+      "passed": 15,
+      "failed": 0,
+      "evidence": "qa/browser-results.json"
+    },
+    {
+      "suite": "release-browser",
+      "passed": 11,
+      "failed": 0,
+      "evidence": "qa/release-browser-results.json"
+    },
+    {
+      "suite": "final-smoke",
+      "passed": 6,
+      "failed": 0,
+      "evidence": "qa/final-smoke-results.json"
+    }
+  ],
+  "staticCollisionScenarios": 176,
+  "dynamicPairScenarios": 32,
+  "htmlBytes": 133921,
+  "htmlSha256": "da8387854003f4c1426e6d237349c3496ef8a86c3c06f98dce6602b82e5f4683",
+  "caveat": "Not all phases complete. Human playtest and real GPU/mobile/gamepad gates open. Browser collision/finish tests include controlled fixtures; not human playtests."
+}

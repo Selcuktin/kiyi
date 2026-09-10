@@ -1,0 +1,51 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Condition persists through quit, reload, retry and selecting another car",
+      "pass": true
+    },
+    {
+      "name": "Paid repair and comfort settings are usable and persist",
+      "pass": true
+    },
+    {
+      "name": "Real export download can be imported through file input after confirmation",
+      "pass": true
+    },
+    {
+      "name": "Future import is rejected without changing current progress",
+      "pass": true
+    },
+    {
+      "name": "Live rival collision produces vehicle feedback in the actual game tick",
+      "pass": true
+    },
+    {
+      "name": "Trial with existing damage is invalid and has no traffic",
+      "pass": true
+    },
+    {
+      "name": "Live pooled traffic participates in vehicle collision",
+      "pass": true
+    },
+    {
+      "name": "Totalled ends the drive, pays zero and retry cannot heal it",
+      "pass": true
+    },
+    {
+      "name": "No-credit starter has visible partial recovery and no currency gain",
+      "pass": true
+    },
+    {
+      "name": "Portrait and landscape HUD retain usable driving controls",
+      "pass": true
+    },
+    {
+      "name": "No uncaught runtime errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

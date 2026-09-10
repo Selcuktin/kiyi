@@ -1,0 +1,20 @@
+{
+  "name": "KIYI 2.1 — Açık Şehir / Arcade Yarış",
+  "short_name": "KIYI",
+  "description": "WebGL ve WebAudio tabanlı çevrimdışı arcade yarış ve araç modifiye simülasyonu.",
+  "start_url": "./kiyi.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#12313d",
+  "theme_color": "#12313d",
+  "categories": ["games", "arcade", "racing"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

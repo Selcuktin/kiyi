@@ -1,0 +1,30 @@
+{
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Final single-file build loads save v3",
+      "pass": true
+    },
+    {
+      "name": "Final damage HUD fits desktop",
+      "pass": true
+    },
+    {
+      "name": "Final damage HUD fits portrait",
+      "pass": true
+    },
+    {
+      "name": "Final damage HUD fits landscape",
+      "pass": true
+    },
+    {
+      "name": "Totalled result explicitly routes to garage",
+      "pass": true
+    },
+    {
+      "name": "Final build has no uncaught runtime errors",
+      "pass": true
+    }
+  ]
+}

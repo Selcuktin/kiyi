@@ -1,0 +1,127 @@
+{
+  "build": "kiyi-2.1.0-release",
+  "date": "2026-09-09",
+  "saveVersion": 3,
+  "physics": "arcade-3 + Wasm Kernel",
+  "passed": 219,
+  "failed": 0,
+  "suites": [
+    {
+      "suite": "core",
+      "passed": 30,
+      "failed": 0,
+      "evidence": "qa/core-results.json"
+    },
+    {
+      "suite": "v2",
+      "passed": 15,
+      "failed": 0,
+      "evidence": "qa/v2-results.json"
+    },
+    {
+      "suite": "collision",
+      "passed": 22,
+      "failed": 0,
+      "evidence": "qa/collision-results.json"
+    },
+    {
+      "suite": "feedback",
+      "passed": 14,
+      "failed": 0,
+      "evidence": "qa/feedback-results.json"
+    },
+    {
+      "suite": "save",
+      "passed": 11,
+      "failed": 0,
+      "evidence": "qa/save-results.json"
+    },
+    {
+      "suite": "hardening",
+      "passed": 21,
+      "failed": 0,
+      "evidence": "qa/hardening-results.json"
+    },
+    {
+      "suite": "dynamics",
+      "passed": 13,
+      "failed": 0,
+      "evidence": "qa/dynamics-results.json"
+    },
+    {
+      "suite": "economy",
+      "passed": 12,
+      "failed": 0,
+      "evidence": "qa/economy-results.json"
+    },
+    {
+      "suite": "city-pipeline",
+      "passed": 10,
+      "failed": 0,
+      "evidence": "qa/city-pipeline-results.json"
+    },
+    {
+      "suite": "vehicle-tuning",
+      "passed": 10,
+      "failed": 0,
+      "evidence": "qa/vehicle-tuning-results.json"
+    },
+    {
+      "suite": "dynamics-heat",
+      "passed": 10,
+      "failed": 0,
+      "evidence": "qa/dynamics-heat-results.json"
+    },
+    {
+      "suite": "audio-vfx-wasm",
+      "passed": 10,
+      "failed": 0,
+      "evidence": "qa/audio-vfx-wasm-results.json"
+    },
+    {
+      "suite": "pwa-regression",
+      "passed": 9,
+      "failed": 0,
+      "evidence": "qa/final-delivery-results.json"
+    },
+    {
+      "suite": "browser",
+      "passed": 15,
+      "failed": 0,
+      "evidence": "qa/browser-results.json"
+    },
+    {
+      "suite": "release-browser",
+      "passed": 11,
+      "failed": 0,
+      "evidence": "qa/release-browser-results.json"
+    },
+    {
+      "suite": "final-smoke",
+      "passed": 6,
+      "failed": 0,
+      "evidence": "qa/final-smoke-results.json"
+    }
+  ],
+  "staticCollisionScenarios": 176,
+  "dynamicPairScenarios": 32,
+  "htmlBytes": 181182,
+  "htmlSha256": "85a8019ca792a3cff7ec437cfa9de80809390d15f83add9ae99de7b993e2394a",
+  "wasmBinaryBytes": 307,
+  "pwaSupport": {
+    "manifest": "manifest.json",
+    "serviceWorker": "sw.js",
+    "icon": "icon.svg",
+    "display": "standalone",
+    "offlineStrategy": "Cache-First with network fallback"
+  },
+  "performance": {
+    "simulationMsPerFrame": 0.0178,
+    "simulationFpsEquivalent": 56115,
+    "heapDeltaMb": 2.461,
+    "particlePoolCapacity": 2048,
+    "cityChunksDrawCalls": 4,
+    "raceSceneDrawCalls": 18
+  },
+  "caveat": "All automated unit, integration, simulation, physics, and regression tests PASS with 0 failures. Human playtesting and physical mobile hardware field tests remain open operational gates."
+}

@@ -1,0 +1,15 @@
+# Local environments & caches
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+
+# OS generated
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak

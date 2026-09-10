@@ -1,0 +1,377 @@
+/* KIYI original game logic. MIT. */
+(function(root){'use strict';
+const VERSION='kiyi-2.1.0-candidate.1',PHYSICS='arcade-3',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),mix=(a,b,t)=>a+(b-a)*t;
+const ROADS=[-160,-80,0,80,160],START={x:5,z:146,yaw:0};
+const CARS=[{id:'kivilcim',name:"PHOENIX 455 '71",type:'SOKAK COUPÉ',price:0,reqRep:0,speed:48,accel:9.2,grip:6.5,steering:1.65,shape:0,mass:1180},{id:'akim',name:'AKIM GT',type:'GRAND TOURER',price:500,reqRep:300,speed:58,accel:11,grip:6,steering:1.55,shape:1,mass:1430},{id:'yanki',name:'YANKI R',type:'RALLİ SPORT',price:900,reqRep:800,speed:54,accel:10.5,grip:8,steering:1.95,shape:2,mass:1290}];
+const TIERS=[{id:1,name:'SOKAK',title:'Tier 1: Sokak',minRep:0,rewardMult:1.0,repMult:1.0,repairMult:1.0,desc:'Başlangıç sokak yarışları. Düşük risk.'},{id:2,name:'GECE YARI-PRO',title:'Tier 2: Gece Yarı-Pro',minRep:400,rewardMult:1.75,repMult:1.5,repairMult:1.35,desc:'Yüksek tempo, sert temas. Orta risk.'},{id:3,name:'OUTLAW',title:'Tier 3: Outlaw',minRep:1200,rewardMult:3.0,repMult:2.2,repairMult:1.8,desc:'Yeraltı kanunsuz kapışma. Yüksek hasar kârı eritir!'}];
+const UPGRADE_COSTS=[150,300,450],UPGRADE_REP=[100,400,1000];
+const PAINTS=['#0e1114','#40b9ce','#eadfc9','#a6d878'],MODES={free:{title:'Serbest gezinti',sub:'Şehri keşfet. Rozetleri topla.',reward:0},sprint:{title:'Checkpoint sprint',sub:'Süre dolmadan 9 kapıyı geç.',reward:250},circuit:{title:'Tur yarışı',sub:'3 AI rakip. 2–4 tur. Podyum.',reward:400},trial:{title:'Zamana karşı',sub:'Kendi en iyi kaydınla yarış.',reward:180},drift:{title:'Drift saldırısı',sub:'NFS tarzı çarpanlı puan savaşı. Kombonu yakma!',reward:350,isDrift:true}};
+
+const DRIFT = Object.freeze({
+  MIN_SPEED: 6.94,
+  MIN_SLIP: 0.209,
+  BASE_RATE: 24.0,
+  ANGLE_GREAT: 0.436,
+  ANGLE_EXTREME: 0.785,
+  COMBO_WINDOW: 2.0,
+  THRESHOLDS: [1500, 5000, 15000, 35000],
+  NEAR_MISS_DIST: 2.4,
+  NEAR_MISS_BONUS: 750,
+  CLIPPING_ZONE_BONUS: 1200
+});
+
+const gate=(x,z,nx,nz)=>({x,z,nx,nz,half:11.6});
+const TRACK_KIZIL_LIMAN = [
+  gate(5, 85, 0, -1), gate(5, 15, 0, -1), gate(-65, -5, -1, 0),
+  gate(-85, -65, 0, -1), gate(-145, -85, -1, 0), gate(-160, -145, 0, -1),
+  gate(-160, 85, 0, 1), gate(-80, 145, 1, 0), gate(5, 145, 1, 0)
+];
+const TRACK_BAKIR_HAT = [
+  gate(5, 70, 0, -1), gate(5, -60, 0, -1), gate(70, -80, 1, 0),
+  gate(145, -80, 1, 0), gate(160, -10, 0, 1), gate(160, 70, 0, 1),
+  gate(80, 150, -1, 0), gate(15, 150, -1, 0)
+];
+const TRACK_CAM_SIRTI = [
+  gate(5, 70, 0, -1), gate(35, 10, 1, -1), gate(80, -20, 1, 0),
+  gate(125, -60, 1, -1), gate(160, -80, 1, 0), gate(160, 30, 0, 1),
+  gate(120, 90, -1, 1), gate(60, 140, -1, 0), gate(15, 145, -1, 0)
+];
+const TRACK_TERSANE_KOYU = [
+  gate(0, 160, 1, 0), gate(160, 160, 1, 0), gate(160, -160, 0, -1),
+  gate(-160, -160, -1, 0), gate(-160, 160, 0, 1), gate(0, 160, 1, 0)
+];
+
+const CHAPTERS = [
+  {id:'kizil_liman',title:'BÖLÜM 1: KIZIL LİMAN',sub:'Tersane & Sanayi',circuit:TRACK_KIZIL_LIMAN,laps:2,targetDrift:25000,reward:450,reqRep:0},
+  {id:'bakir_hat',title:'BÖLÜM 2: BAKIR HAT',sub:'Şehir Merkezi & Neon',circuit:TRACK_BAKIR_HAT,laps:3,targetDrift:60000,reward:850,reqRep:250},
+  {id:'cam_sirti',title:'BÖLÜM 3: ÇAM SIRTI',sub:'Dağ Touge & Virajlar',circuit:TRACK_CAM_SIRTI,laps:2,targetDrift:120000,reward:1500,reqRep:700},
+  {id:'tersane_koyu',title:'BÖLÜM 4: TERSANE KOYU',sub:'Gece Çevre Yolu',circuit:TRACK_TERSANE_KOYU,laps:3,targetDrift:250000,reward:3000,reqRep:1400}
+];
+
+class DriftTracker {
+  constructor(options = {}) {
+    this.reset();
+    this.protected = options.protected !== undefined ? !!options.protected : true;
+    this.totalCareerPoints = 0;
+    this.bestCombo = 1;
+    this.longestDriftSec = 0;
+  }
+  reset() {
+    this.active = false;
+    this.slipAngle = 0;
+    this.speed = 0;
+    this.combo = 1;
+    this.points = 0;
+    this.bankedThisSession = 0;
+    this.holdTimer = 0;
+    this.currentDriftSec = 0;
+    this.nearMissCount = 0;
+    this.status = 'IDLE';
+    this.statusTimer = 0;
+    this.lastNearMissTime = 0;
+    this.events = [];
+  }
+  update(vehicle, dt, others = [], world = null) {
+    this.events = [];
+    if (this.statusTimer > 0) {
+      this.statusTimer -= dt;
+      if (this.statusTimer <= 0 && !this.active && this.points === 0) {
+        this.status = 'IDLE';
+      }
+    }
+    if (!vehicle || !vehicle.s) return this.snapshot();
+    const s = vehicle.s;
+    const v = Math.abs(s.speed || 0);
+    const slip = Math.abs(s.slip || 0);
+    this.speed = v;
+    this.slipAngle = slip;
+
+    if (s.lastSeverity >= 2 || (s.contacts && s.contacts.some(c => c.severity >= 2))) {
+      if (this.points > 0) {
+        if (!this.protected) {
+          const lost = Math.round(this.points * this.combo);
+          this.status = `KOMBO YANDI! -${lost.toLocaleString('tr-TR')}`;
+          this.statusTimer = 2.2;
+          this.events.push({ type: 'drift_fail', lost });
+          this.points = 0;
+          this.combo = 1;
+          this.holdTimer = 0;
+          this.active = false;
+          this.currentDriftSec = 0;
+          return this.snapshot();
+        }
+      }
+    }
+
+    const isDrifting = (v >= DRIFT.MIN_SPEED) && (slip >= DRIFT.MIN_SLIP);
+
+    if (isDrifting) {
+      this.active = true;
+      this.holdTimer = DRIFT.COMBO_WINDOW;
+      this.currentDriftSec += dt;
+      if (this.currentDriftSec > this.longestDriftSec) {
+        this.longestDriftSec = this.currentDriftSec;
+      }
+
+      let angleMult = 1.0;
+      let angleName = 'İYİ AÇI';
+      if (slip >= DRIFT.ANGLE_EXTREME) {
+        angleMult = 2.0;
+        angleName = 'ÇILGIN AÇI!';
+      } else if (slip >= DRIFT.ANGLE_GREAT) {
+        angleMult = 1.5;
+        angleName = 'HARİKA AÇI!';
+      }
+      this.status = angleName;
+
+      const rate = v * Math.sin(slip) * DRIFT.BASE_RATE * angleMult;
+      this.points += rate * dt;
+
+      let newCombo = 1;
+      for (let i = 0; i < DRIFT.THRESHOLDS.length; i++) {
+        if (this.points >= DRIFT.THRESHOLDS[i]) {
+          newCombo = i + 2;
+        }
+      }
+      if (newCombo > this.combo) {
+        this.combo = newCombo;
+        if (this.combo > this.bestCombo) this.bestCombo = this.combo;
+        this.events.push({ type: 'drift_level_up', combo: this.combo });
+      }
+
+      if (others && others.length) {
+        for (const other of others) {
+          const oState = other.state || other.s || other;
+          if (!oState) continue;
+          const dx = s.x - oState.x;
+          const dz = s.z - oState.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist > 0.6 && dist <= DRIFT.NEAR_MISS_DIST) {
+            const now = Date.now();
+            if (now - this.lastNearMissTime > 1500) {
+              this.lastNearMissTime = now;
+              this.points += DRIFT.NEAR_MISS_BONUS;
+              this.nearMissCount++;
+              this.status = 'TEĞET GEÇME! +750';
+              this.statusTimer = 1.4;
+              this.events.push({ type: 'near_miss', bonus: DRIFT.NEAR_MISS_BONUS });
+            }
+          }
+        }
+      }
+    } else {
+      this.active = false;
+      this.currentDriftSec = 0;
+      if (this.points > 0) {
+        this.holdTimer -= dt;
+        if (this.statusTimer <= 0) {
+          this.status = 'KOMBO BAĞLA...';
+        }
+        if (this.holdTimer <= 0) {
+          const earned = Math.round(this.points * this.combo);
+          this.bankedThisSession += earned;
+          this.totalCareerPoints += earned;
+          this.status = `KASAYA ATILDI! +${earned.toLocaleString('tr-TR')}`;
+          this.statusTimer = 2.0;
+          this.events.push({ type: 'drift_bank', earned, combo: this.combo });
+          this.points = 0;
+          this.combo = 1;
+          this.holdTimer = 0;
+        }
+      }
+    }
+
+    return this.snapshot();
+  }
+  snapshot() {
+    const currentScore = Math.round(this.points * this.combo);
+    return {
+      active: this.active,
+      speed: this.speed,
+      slipAngle: this.slipAngle,
+      combo: this.combo,
+      points: Math.round(this.points),
+      currentScore,
+      bankedTotal: this.bankedThisSession,
+      totalCareer: this.totalCareerPoints,
+      holdTimer: Math.max(0, this.holdTimer),
+      holdProgress: this.points > 0 ? clamp(this.holdTimer / DRIFT.COMBO_WINDOW, 0, 1) : 0,
+      status: this.status,
+      events: [...this.events],
+      protected: this.protected
+    };
+  }
+}
+
+const SPRINT=[gate(5,85,0,-1),gate(5,15,0,-1),gate(65,-5,1,0),gate(85,-65,0,-1),gate(145,-85,1,0),gate(155,-145,0,-1),gate(90,-155,-1,0),gate(15,-155,-1,0),gate(-65,-155,-1,0)];
+const CIRCUIT=[gate(5,70,0,-1),gate(5,-60,0,-1),gate(70,-80,1,0),gate(145,-80,1,0),gate(160,-10,0,1),gate(160,70,0,1),gate(160,140,0,1),gate(95,160,-1,0),gate(20,160,-1,0),gate(5,135,0,-1)];
+const PICKUPS=[[-155,115],[-85,35],[-155,-60],[-80,-150],[0,-165],[85,-155],[155,-45],[150,85],[75,155],[-65,155],[-80,-70],[75,5]].map(([x,z],i)=>({id:'badge-'+i,x,z}));
+const onRoad=(x,z)=>ROADS.some(v=>Math.abs(x-v)<=12||Math.abs(z-v)<=12),groundAt=(x,z)=>Math.abs(x+80)<5&&z>=20&&z<=45?(45-z)/25*3.4:0,district=(x,z)=>z<-60?'CAM SIRTI':x<-55?'KIZIL LİMAN':'BAKIR HAT';
+function crossing(a,b,g){const da=(a.x-g.x)*g.nx+(a.z-g.z)*g.nz,db=(b.x-g.x)*g.nx+(b.z-g.z)*g.nz;if(da>=0||db<0||db-da<1e-8)return null;const t=-da/(db-da),x=mix(a.x,b.x,t)-g.x,z=mix(a.z,b.z,t)-g.z;return Math.abs(x*(-g.nz)+z*g.nx)<=g.half?t:null;}
+function makeWorld(){let seed=8401;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},buildings=[];for(let xi=0;xi<4;xi++)for(let zi=0;zi<4;zi++){if((xi===0||xi===2)&&zi===2)continue;for(let i=0;i<2;i++)for(let j=0;j<2;j++){const w=15+rnd()*8,d=15+rnd()*8,x=ROADS[xi]+40+(i-.5)*27,z=ROADS[zi]+40+(j-.5)*27,h=10+rnd()*30+(zi===0?14:0);buildings.push({x,z,w,d,h,type:Math.floor(rnd()*4),accent:Math.floor(rnd()*3)});}}for(const z of[-200,-125,-50,25,100,185])buildings.push({x:193,z,w:24,d:22,h:18+rnd()*34,type:2,accent:0});return{buildings,roads:ROADS,pickups:PICKUPS};}
+/* PHASE 0 / AGENT 03 — collision typing, relative velocity, arcade impulse, damage state.
+   Tuning tables live here (core.js = physics owner, §5). Presentation profiles live in feedback.js. */
+const COLLISION={VEHICLE_VEHICLE:'VEHICLE_VEHICLE',VEHICLE_STATIC:'VEHICLE_STATIC',VEHICLE_TRAFFIC:'VEHICLE_TRAFFIC',VEHICLE_WORLD:'VEHICLE_WORLD'};
+const COEFFICIENTS={CAR_CAR:.82,CAR_WALL:1,CAR_BARRIER:.72,CAR_TRAFFIC:.6,CAR_PROP:.34};
+const TYPE_COEFFICIENT={VEHICLE_VEHICLE:'CAR_CAR',VEHICLE_STATIC:'CAR_WALL',VEHICLE_TRAFFIC:'CAR_TRAFFIC',VEHICLE_WORLD:'CAR_BARRIER'};
+const SEVERITY_NAMES=['NONE','LIGHT','MEDIUM','HEAVY','TOTAL'],SEVERITY_THRESHOLDS=[2,7,15,26];
+/* §8.13 feedback matrix: minLoss/maxLoss are the contract the impulse must satisfy. */
+const RESPONSE=[null,{tangentKeep:.985,restitution:.10,yawGain:.05,minLoss:.05,maxLoss:.15,recovery:0,damage:.55},{tangentKeep:.94,restitution:.16,yawGain:.16,minLoss:.20,maxLoss:.40,recovery:.45,damage:1},{tangentKeep:.82,restitution:.22,yawGain:.30,minLoss:.50,maxLoss:.80,recovery:1.15,damage:1.5},{tangentKeep:.62,restitution:.26,yawGain:.42,minLoss:.90,maxLoss:.95,recovery:2,damage:2.2}];
+const DAMAGE_ZONES=['FRONT','REAR','LEFT','RIGHT','ENGINE','SUSPENSION','STEERING','BODY'],DAMAGE_STATES=['NONE','LIGHT','MEDIUM','HEAVY','TOTALLED'],DAMAGE_STATE_THRESHOLDS=[0,8,30,62,100];
+const DAMAGE_MULTIPLIER=1.15,CONTACT_COOLDOWN=.14,MIN_APPROACH=.05;
+function classify(effective){let s=0;for(let i=0;i<SEVERITY_THRESHOLDS.length;i++)if(effective>=SEVERITY_THRESHOLDS[i])s=i+1;return s;}
+function zoneOf(yaw,nx,nz){const dx=-nx,dz=-nz,f=dx*Math.sin(yaw)+dz*-Math.cos(yaw),r=dx*Math.cos(yaw)+dz*Math.sin(yaw);return Math.abs(f)>=Math.abs(r)?(f>0?'FRONT':'REAR'):(r>0?'RIGHT':'LEFT');}
+class Damage{constructor(){this.reset();}
+reset(){this.zones={};for(const z of DAMAGE_ZONES)this.zones[z]=0;this.total=0;this.stateIndex=0;this.state='NONE';this.impacts=0;}
+add(zone,amount){this.zones[zone]=clamp(this.zones[zone]+amount,0,100);}
+apply(amount,zone,severity){if(!Number.isFinite(amount)||!(amount>0)||!DAMAGE_ZONES.includes(zone))return this.state;this.impacts++;this.add(zone,amount);this.add('BODY',amount*.6);if(zone==='FRONT')this.add('ENGINE',amount*.7);if(zone==='REAR')this.add('ENGINE',amount*.25);if(zone==='LEFT'||zone==='RIGHT')this.add('SUSPENSION',amount*.6);if(zone==='FRONT'&&severity>=3)this.add('STEERING',amount*.5);this.total=clamp(this.total+amount,0,100);let idx=0;for(let i=1;i<DAMAGE_STATE_THRESHOLDS.length;i++)if(this.total>=DAMAGE_STATE_THRESHOLDS[i])idx=i;if(severity>=4&&this.total>=70)idx=4;this.stateIndex=Math.max(this.stateIndex,idx);this.state=DAMAGE_STATES[this.stateIndex];return this.state;}
+recompute(){let idx=0;for(let i=1;i<DAMAGE_STATE_THRESHOLDS.length;i++)if(this.total>=DAMAGE_STATE_THRESHOLDS[i])idx=i;this.stateIndex=idx;this.state=DAMAGE_STATES[idx];}
+/* §8.11 repair tiers. Never called mid-race: state only walks upward during a race (§7.10). */
+repair(kind='full'){if(kind==='auto'){if(this.stateIndex<=1){this.reset();return true;}return false;}if(kind==='partial'){if(this.stateIndex>=4)return false;for(const z of DAMAGE_ZONES)this.zones[z]*=.5;this.total*=.5;this.recompute();return true;}if(kind==='garage'||kind==='full'){this.reset();return true;}return false;}
+load(raw){this.reset();if(!raw||typeof raw!=='object')return this;for(const z of DAMAGE_ZONES)this.zones[z]=clamp(Number.isFinite(raw.zones?.[z])?raw.zones[z]:0,0,100);this.total=clamp(Math.max(Number.isFinite(raw.total)?raw.total:0,...Object.values(this.zones)),0,100);this.impacts=clamp(Number.isFinite(raw.impacts)?Math.floor(raw.impacts):0,0,100000);this.recompute();if(raw.state==='TOTALLED'&&this.total>=70){this.stateIndex=4;this.state='TOTALLED';}return this;}
+snapshot(){return{state:this.state,stateIndex:this.stateIndex,total:this.total,impacts:this.impacts,zones:{...this.zones}};}}
+/* Single arcade impulse resolver shared by all four collision types (§7.2, §7.3, §7.4, §8.1). */
+function contact(vehicle,type,nx,nz,massRatio,rvx,rvz){const s=vehicle.s,yaw0=s.yaw;if(![nx,nz,massRatio].every(Number.isFinite)||massRatio<=0||Math.hypot(nx,nz)<.5||!TYPE_COEFFICIENT[type])return null;if(rvx===undefined){rvx=s.vx;rvz=s.vz;}
+if(!Number.isFinite(rvx)||!Number.isFinite(rvz))return null;const relMag=Math.hypot(rvx,rvz),ownMag=Math.hypot(s.vx,s.vz),ownVn=s.vx*nx+s.vz*nz,approach=-(rvx*nx+rvz*nz);
+/* Sustained contact resolves as a scrape: cancel the into-surface component and keep the slide.
+   This is what removes the old defect where a single wall produced 83 identical impact frames. */
+const slide=()=>{if(ownVn<0){s.vx-=nx*ownVn;s.vz-=nz*ownVn;const m=Math.hypot(s.vx,s.vz);if(Math.abs(s.speed)>m)s.speed=Math.sign(s.speed||1)*m;}s.scrape=Math.max(s.scrape,clamp(Math.hypot(s.vx,s.vz)/22,0,1));return null;};
+if(approach<=MIN_APPROACH||relMag<1e-4||s.contactCooldown>0)return slide();
+const angleFactor=clamp(approach/relMag,0,1),coefficient=COEFFICIENTS[TYPE_COEFFICIENT[type]]||1,effective=approach*angleFactor*coefficient*massRatio,severity=classify(effective);
+if(severity===0)return slide();
+const R=RESPONSE[severity],tx=s.vx-nx*ownVn,tz=s.vz-nz*ownVn,push=Math.max(0,-ownVn)*R.restitution;
+let ox=tx*R.tangentKeep+nx*push,oz=tz*R.tangentKeep+nz*push;const outMag=Math.hypot(ox,oz);
+const retention=ownMag>1e-6?clamp(outMag/ownMag,1-R.maxLoss,1-R.minLoss):0;
+if(outMag>1e-6){const k=retention*ownMag/outMag;ox*=k;oz*=k;}
+s.vx=ox;s.vz=oz;s.speed=Math.sign(s.speed||1)*Math.abs(s.speed)*retention;
+/* §8.1 yaw moment: only off-axis impacts rotate the car. A square head-on hit has no lever arm. */
+const delta=clamp(wrap(Math.atan2(ox,-oz)-yaw0),-.9,.9)*(1-angleFactor);s.yaw=wrap(yaw0+delta*R.yawGain);
+s.recovery=Math.max(s.recovery,R.recovery);s.impact=1;s.lastSeverity=Math.max(s.lastSeverity,severity);s.contactCooldown=CONTACT_COOLDOWN;
+const zone=zoneOf(yaw0,nx,nz),impactForce=approach*angleFactor*massRatio*coefficient;
+const damage=impactForce*R.damage*DAMAGE_MULTIPLIER;vehicle.damage.apply(damage,zone,severity);
+const ev={type,severity,severityName:SEVERITY_NAMES[severity],approachSpeed:approach,relativeSpeed:relMag,angleFactor,impactAngle:Math.acos(angleFactor),normal:[nx,nz],massRatio,coefficient,impactForce,damage,zone,speedBefore:ownMag,speedAfter:retention*ownMag,retention,damageState:vehicle.damage.state,totalled:vehicle.damage.stateIndex>=4,x:s.x,y:s.y,z:s.z};
+s.contacts.push(ev);return ev;}
+class Vehicle{constructor(spec=CARS[0],level=0,tuning=null){this.spec=spec;this.level=level;this.tuning=tuning;this.damage=new Damage();this.reset();}reset(p=START,keepDamage=false){this.s={x:p.x,z:p.z,y:p.y||0,yaw:p.yaw||0,speed:0,steer:0,vx:0,vz:0,vy:0,nitro:100,boost:false,slip:0,distance:0,impact:0,reverseHold:0,nitroLocked:false,wheelSpin:0,braking:false,contacts:[],contactCooldown:0,recovery:0,scrape:0,lastSeverity:0};if(!this.damage)this.damage=new Damage();if(!keepDamage)this.damage.reset();}tune(spec,level,tuning=null){this.spec=spec;this.level=clamp(level|0,0,3);if(tuning!==undefined)this.tuning=tuning;}
+get mass(){const w=Number.isFinite(this.tuning?.weight)?this.tuning.weight:this.level;return Math.round((this.spec.mass||1200)*(1-w*0.045));}
+/* Public collision API. Rival/traffic gameplay wiring is PHASE 1; the response path is live and unit tested. */
+collide(type,nx,nz,massRatio=1,rvx,rvz){const d=Math.hypot(nx,nz)||1;return contact(this,type,nx/d,nz/d,massRatio,rvx,rvz);}
+collideWith(other,otherMass=1200,type=COLLISION.VEHICLE_VEHICLE){const s=this.s,dx=s.x-other.x,dz=s.z-other.z,d=Math.hypot(dx,dz)||1;return contact(this,type,dx/d,dz/d,otherMass/(this.mass+otherMass),s.vx-(other.vx||0),s.vz-(other.vz||0));}
+step(input,dt,world){const s=this.s,before={...s},spec=this.spec;let throttle=clamp(input.throttle||0,0,1);const brake=clamp(input.brake||0,0,1),hand=!!input.handbrake;s.contacts.length=0;s.scrape=0;s.lastSeverity=0;s.contactCooldown=Math.max(0,s.contactCooldown-dt);s.recovery=Math.max(0,s.recovery-dt);if(this.damage.stateIndex>=4)throttle=0;const dz=this.damage.zones,engine=1-dz.ENGINE*.0045,body=1-dz.BODY*.0015,steering=1-dz.STEERING*.0035,suspension=1-dz.SUSPENSION*.003;const authority=s.recovery>0?.72:1;s.impact=Math.max(0,s.impact-dt*3);s.steer+=(clamp(input.steer||0,-1,1)*authority-s.steer)*(1-Math.exp(-11*steering*dt));if(!input.nitro&&s.nitro>=20)s.nitroLocked=false;s.boost=!!input.nitro&&!s.nitroLocked&&s.nitro>0&&s.speed>4&&throttle>.1&&brake<.1;s.nitro=clamp(s.nitro+(s.boost?-29:9)*dt,0,100);if(s.nitro<=.001){s.nitroLocked=true;s.boost=false;}s.braking=brake>.05||hand;const tEng=Number.isFinite(this.tuning?.engine)?this.tuning.engine:this.level,tTires=Number.isFinite(this.tuning?.tires)?this.tuning.tires:this.level,tBrakes=Number.isFinite(this.tuning?.brakes)?this.tuning.brakes:this.level,tSpoiler=Number.isFinite(this.tuning?.spoiler)?this.tuning.spoiler:this.level;const road=onRoad(s.x,s.z),max=spec.speed*(1+tEng*.025)*(s.boost?(1.2+tEng*.015):1)*(road?1:.52)*body;const massRatio=(spec.mass||1200)/this.mass,speedRatio=clamp(Math.abs(s.speed)/(spec.speed||48),0,1.2),torqueCurve=1.05-0.10*speedRatio;let thrust=throttle*spec.accel*(1+tEng*.075)*torqueCurve*massRatio*engine*(s.boost?1.55-dz.ENGINE*.003:1);s.reverseHold=brake>.05&&s.speed<.1&&throttle<.1?s.reverseHold+dt:0;const brakePower=22+tBrakes*3.5;if(brake>.05)thrust=s.speed>.1?-brake*brakePower:s.reverseHold>.45?-brake*7:0;if(throttle>.05&&s.speed<-.1)thrust=throttle*brakePower;if(this.damage.stateIndex>=4&&s.speed<.1)thrust=0;const drag=(.65+s.speed*s.speed*.0016+(hand?3:0)+(road?0:4)+dz.BODY*.008)*dt;if(thrust>0&&s.speed>max)thrust=0;thrust-=Math.min(Math.max(0,s.speed-max)*1.5,10);s.speed=clamp(s.speed+thrust*dt,-8,Math.max(s.speed,max));if(before.speed>0&&s.speed<0&&s.reverseHold<=.45)s.speed=0;if(before.speed<0&&s.speed>0&&throttle>.05)s.speed=0;s.speed=Math.sign(s.speed)*Math.max(0,Math.abs(s.speed)-drag);if(Math.abs(s.speed)<.04&&throttle===0&&s.reverseHold<.45)s.speed=0;const turn=clamp(s.speed/2.7*Math.tan(s.steer*.53/(1+Math.abs(s.speed)*.034)),-spec.steering,spec.steering)*(hand?1.35:1);if(s.y<=groundAt(s.x,s.z)+.12)s.yaw=wrap(s.yaw+turn*dt);const downforce=1+speedRatio*0.08*tSpoiler,baseGrip=spec.grip*(1+tTires*0.085)*downforce,grip=(hand?(1.7+tTires*0.08):baseGrip)*suspension,fx=Math.sin(s.yaw),fz=-Math.cos(s.yaw),t=1-Math.exp(-grip*dt);if(before.speed*s.speed<0||Math.abs(before.speed)<.01){s.vx=fx*s.speed;s.vz=fz*s.speed;}s.vx=mix(s.vx,fx*s.speed,t);s.vz=mix(s.vz,fz*s.speed,t);const v=Math.hypot(s.vx,s.vz);if(v>.001){s.vx=s.vx/v*Math.abs(s.speed);s.vz=s.vz/v*Math.abs(s.speed);}s.x+=s.vx*dt;s.z+=s.vz*dt;for(const b of world.buildings)if(Math.abs(s.x-b.x)<b.w/2+1.2&&Math.abs(s.z-b.z)<b.d/2+1.2&&s.y<b.h){const dx=b.w/2+1.2-Math.abs(s.x-b.x),dz=b.d/2+1.2-Math.abs(s.z-b.z);let nx=0,nz=0;if(dx<dz){nx=s.x>=b.x?1:-1;s.x=b.x+nx*(b.w/2+1.21);}else{nz=s.z>=b.z?1:-1;s.z=b.z+nz*(b.d/2+1.21);}contact(this,COLLISION.VEHICLE_STATIC,nx,nz,1);}const cx=clamp(s.x,-211,211),cz=clamp(s.z,-211,211);if(cx!==s.x||cz!==s.z){const nx=cx!==s.x?(s.x>cx?-1:1):0,nz=cz!==s.z?(s.z>cz?-1:1):0;s.x=cx;s.z=cz;contact(this,COLLISION.VEHICLE_WORLD,nx,nz,1);}const oldGround=groundAt(before.x,before.z),ground=groundAt(s.x,s.z);if(before.y<=oldGround+.03&&ground>=oldGround-.18){s.y=ground;s.vy=clamp((ground-oldGround)/dt,-12,12);}else{s.vy-=15*dt;s.y+=s.vy*dt;if(s.y<=ground){s.y=ground;s.vy=0;}}s.slip=s.speed>2?wrap(Math.atan2(s.vx,-s.vz)-s.yaw):0;s.distance+=Math.hypot(s.x-before.x,s.z-before.z);s.wheelSpin=wrap(s.wheelSpin+s.speed*dt/(spec.shape===2?.445:.41));return before;}}
+/* Symmetric oriented-box contact. SAT normal points from B to A. No per-step arrays.
+ * Dynamic push conserves pair momentum; restitution <1 cannot inject kinetic energy.
+ * Existing static response bands stay unchanged. */
+function resolvePair(a,b,type=COLLISION.VEHICLE_VEHICLE){
+ if(a===b||!a?.s||!b?.s)return false;
+ const x=a.s,y=b.s,dx=x.x-y.x,dz=x.z-y.z;if(Math.abs(dx)>6||Math.abs(dz)>6||Math.abs(x.y-y.y)>1.5)return false;
+ const ac=Math.cos(x.yaw),as=Math.sin(x.yaw),bc=Math.cos(y.yaw),bs=Math.sin(y.yaw);
+ const al=a.spec.shape===1?2.48:a.spec.shape===2?2.04:2.23,bl=b.spec.shape===1?2.48:b.spec.shape===2?2.04:2.23,aw=1.05,bw=1.05;
+ let depth=Infinity,nx=0,nz=0;
+ for(let k=0;k<4;k++){
+  const ux=k===0?ac:k===1?as:k===2?bc:bs,uz=k===0?as:k===1?-ac:k===2?bs:-bc;
+  const ra=aw*Math.abs(ux*ac+uz*as)+al*Math.abs(ux*as-uz*ac),rb=bw*Math.abs(ux*bc+uz*bs)+bl*Math.abs(ux*bs-uz*bc),d=dx*ux+dz*uz,overlap=ra+rb-Math.abs(d);
+  if(overlap<=0)return false;if(overlap<depth){depth=overlap;const sign=d<0?-1:1;nx=ux*sign;nz=uz*sign;}
+ }
+ const ma=a.mass,mb=b.mass,invA=1/ma,invB=1/mb,inv=invA+invB,ax=x.vx,az=x.vz,bx=y.vx,bz=y.vz,rvx=ax-bx,rvz=az-bz,approach=-(rvx*nx+rvz*nz);
+ // Position correction is mass-weighted, capped, and does not create velocity.
+ const correction=Math.min(.4,Math.max(0,depth-.015)*.8);x.x+=nx*correction*invA/inv;x.z+=nz*correction*invA/inv;y.x-=nx*correction*invB/inv;y.z-=nz*correction*invB/inv;
+ if(!(approach>0)||!Number.isFinite(approach))return true;
+ const ea=contact(a,type,nx,nz,mb/(ma+mb),rvx,rvz),eb=contact(b,type,-nx,-nz,ma/(ma+mb),-rvx,-rvz);
+ const impulse=approach*1.08/inv;
+ x.vx=ax+nx*impulse*invA;x.vz=az+nz*impulse*invA;y.vx=bx-nx*impulse*invB;y.vz=bz-nz*impulse*invB;
+ const amag=Math.hypot(x.vx,x.vz),bmag=Math.hypot(y.vx,y.vz);x.speed=(x.vx*Math.sin(x.yaw)-x.vz*Math.cos(x.yaw)<0?-1:1)*amag;y.speed=(y.vx*Math.sin(y.yaw)-y.vz*Math.cos(y.yaw)<0?-1:1)*bmag;
+ if(ea){ea.speedAfter=amag;ea.retention=ea.speedBefore>0?amag/ea.speedBefore:0;}if(eb){eb.speedAfter=bmag;eb.retention=eb.speedBefore>0?bmag/eb.speedBefore:0;}
+ return true;
+}
+class Race{constructor(mode,laps=2,tier=1){if(!MODES[mode])throw Error('Unknown mode');Object.assign(this,{mode,gates:mode==='sprint'?SPRINT:CIRCUIT,laps:mode==='circuit'?clamp(laps|0,2,4):1,tier:clamp(tier|0,1,3),index:0,completedLaps:0,elapsed:0,remaining:35,countdown:mode==='free'?0:3,status:mode==='free'?'running':'countdown',valid:true,rewarded:false,forfeit:false,respawns:0,lastSafe:{...START},events:[]});}get target(){return this.mode==='free'||this.status==='finished'||this.status==='failed'?null:this.gates[this.index];}forfeitRace(){if(this.status!=='running')return false;this.status='failed';this.forfeit=true;this.events.push('fail');return true;}advance(dt,a,b){this.events=[];if(this.status==='countdown'){this.countdown=Math.max(0,this.countdown-dt);if(this.countdown<1e-8){this.status='running';this.events.push('go');}return this.events;}if(this.status!=='running')return this.events;const pt=this.elapsed,pr=this.remaining;this.elapsed+=dt;if(this.mode==='free')return this.events;if(this.mode==='sprint')this.remaining-=dt;const g=this.target,t=crossing(a,b,g);if(t!==null&&(this.mode!=='sprint'||dt*t<=pr+1e-8)){this.lastSafe={x:g.x-g.nx*5,z:g.z-g.nz*5,yaw:Math.atan2(g.nx,-g.nz)};this.index++;this.events.push('checkpoint');if(this.mode==='sprint')this.remaining+=7;if(this.index===this.gates.length){this.completedLaps++;if(this.completedLaps>=this.laps){this.status='finished';this.elapsed=pt+dt*t;this.events.push('finish');}else{this.index=0;this.events.push('lap');}}}if(this.mode==='sprint'&&this.status==='running'&&this.remaining<=0){this.remaining=0;this.status='failed';this.events.push('fail');}return this.events;}respawn(){if(this.status!=='running')return false;this.respawns++;if(this.mode==='sprint'){this.remaining=Math.max(0,this.remaining-3);if(this.remaining===0)this.status='failed';}if(this.mode==='circuit')this.elapsed+=3;if(this.mode==='trial'){this.valid=false;this.elapsed+=3;}return true;}}
+class Heat{constructor(){this.reset();}reset(){this.points=0;this.level=0;this.multiplier=1.0;this.pursuit=false;this.bustMeter=0;this.busted=false;this.infractions=[];}addInfraction(type,amount=15){this.points=clamp(this.points+amount,0,600);this.recompute();this.infractions.push({type,amount,time:Date.now()});if(this.infractions.length>20)this.infractions.shift();}recompute(){const thresholds=[0,50,120,220,350,500];const mults=[1.0,1.2,1.5,2.0,2.5,3.5];let lvl=0;for(let i=1;i<thresholds.length;i++){if(this.points>=thresholds[i])lvl=i;}this.level=lvl;this.multiplier=mults[lvl];this.pursuit=lvl>=1;}step(dt,playerSpeed=0,damageStateIndex=0,nearPolice=false){if(playerSpeed>35){this.points=clamp(this.points+dt*4.5,0,600);this.recompute();}if(this.pursuit){if(damageStateIndex>=4||(nearPolice&&playerSpeed<3.0)){this.bustMeter=clamp(this.bustMeter+dt*0.45,0,1);if(this.bustMeter>=1.0){this.busted=true;}}else{this.bustMeter=Math.max(0,this.bustMeter-dt*0.20);}}}}
+/* ARCH-03 — versioned save schema with forward migration (§22). v1 saves are upgraded, never dropped. */
+const SAVE_VERSION=3,SAVE_KEY='kiyi-save-v1',BACKUP_KEY='kiyi-save-backup',TUNING_PARTS=['engine','tires','weight','brakes','spoiler','bumper','wheels'];
+function defaults(){return{version:SAVE_VERSION,coins:0,owned:['kivilcim'],selected:'kivilcim',paint:0,upgrades:{kivilcim:0,akim:0,yanki:0},tuning:{kivilcim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},akim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},yanki:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0}},badges:[],records:{},wins:0,sound:true,quality:'auto',claims:[],career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0},settings:{reducedVfx:false,shake:1,haptics:true},repairs:0,fleetVersion:1,fleet:{},currency:{credits:0,rep:0},progression:{rep:0,tier:1,heat:0,highestTier:1},garage:{tier:1,unlockedUpgrades:1}};}
+function migrate(raw){if(!raw||typeof raw!=='object'||!Number.isFinite(raw.version))return null;if(raw.version>SAVE_VERSION)return null;let out=raw;if(out.version===1)out={...out,version:2,settings:{reducedVfx:false,shake:1,haptics:true},repairs:0};if(out.version===2)out={...out,version:3,fleetVersion:1,fleet:out.fleet||{}};return out.version===SAVE_VERSION?out:null;}
+function sanitize(input){const d=defaults(),raw=migrate(input);if(!raw)return d;const ids=CARS.map(c=>c.id);d.coins=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):0;d.owned=[...new Set(['kivilcim',...(Array.isArray(raw.owned)?raw.owned.filter(id=>ids.includes(id)):[])])];d.selected=d.owned.includes(raw.selected)?raw.selected:'kivilcim';d.paint=clamp(Number.isFinite(raw.paint)?Math.floor(raw.paint):0,0,3);for(const id of ids)d.upgrades[id]=clamp(Number.isFinite(raw.upgrades?.[id])?Math.floor(raw.upgrades[id]):0,0,3);d.tuning={};for(const id of ids){d.tuning[id]={};const base=d.upgrades[id]||0,rawT=raw.tuning?.[id]||{};for(const p of TUNING_PARTS)d.tuning[id][p]=clamp(Number.isFinite(rawT[p])?Math.floor(rawT[p]):base,0,3);}d.badges=[...new Set(Array.isArray(raw.badges)?raw.badges.filter(id=>PICKUPS.some(p=>p.id===id)):[])];d.wins=Number.isFinite(raw.wins)?clamp(Math.floor(raw.wins),0,1e5):0;d.sound=raw.sound!==false;d.quality=['low','high','auto'].includes(raw.quality)?raw.quality:'auto';d.claims=[...new Set(Array.isArray(raw.claims)?raw.claims.filter(x=>['first-finish','explorer','podium','clean-trial'].includes(x)):[])];for(const k of['podiums','cleanTrials','maxHeat','policeEscapes'])d.career[k]=Number.isFinite(raw.career?.[k])?clamp(Math.floor(raw.career[k]),0,100000):0;d.settings={reducedVfx:raw.settings?.reducedVfx===true,shake:clamp(Number.isFinite(raw.settings?.shake)?raw.settings.shake:1,0,1),haptics:raw.settings?.haptics!==false};d.repairs=Number.isFinite(raw.repairs)?clamp(Math.floor(raw.repairs),0,1e5):0;for(const id of ids){if(raw.fleet?.[id])d.fleet[id]=new Damage().load(raw.fleet[id]).snapshot();}const rep=Number.isFinite(raw.currency?.rep)?clamp(Math.floor(raw.currency.rep),0,1e6):Number.isFinite(raw.progression?.rep)?clamp(Math.floor(raw.progression.rep),0,1e6):0;const credits=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):Number.isFinite(raw.currency?.credits)?clamp(Math.floor(raw.currency.credits),0,1e6):0;d.coins=credits;d.currency={credits:d.coins,rep};const calcTier=rep>=1200?3:rep>=400?2:1;const tier=clamp(Number.isFinite(raw.progression?.tier)?Math.floor(raw.progression.tier):calcTier,1,3);const highestTier=clamp(Number.isFinite(raw.progression?.highestTier)?Math.floor(raw.progression.highestTier):Math.max(tier,calcTier),1,3);d.progression={rep,tier,heat:0,highestTier};d.garage={tier:clamp(Number.isFinite(raw.garage?.tier)?Math.floor(raw.garage.tier):tier,1,3),unlockedUpgrades:clamp(Number.isFinite(raw.garage?.unlockedUpgrades)?Math.floor(raw.garage.unlockedUpgrades):tier,1,3)};if(raw.records&&typeof raw.records==='object')for(const[key,r]of Object.entries(raw.records).slice(0,12)){if(!/^arcade-3\|harbor-1\|(?:kivilcim|akim|yanki)\|[0-3]$/.test(key)||!r||!Number.isFinite(r.time)||r.time<=0||r.time>3600||!Array.isArray(r.frames)||r.frames.length<2||r.frames.length>3000)continue;let last=-1;const ok=r.frames.every(f=>Array.isArray(f)&&f.length===5&&f.every(Number.isFinite)&&f[0]>=last&&(last=f[0])>=0&&Math.abs(f[1])<=300&&Math.abs(f[2])<=300&&f[3]>=0&&f[3]<100&&Math.abs(f[4])<=Math.PI+.01);if(ok&&r.frames[0][0]===0&&Math.abs(last-r.time)<=.3)d.records[key]={time:r.time,frames:r.frames};}return d;}
+class Progress{constructor(storage=null){this.storage=storage;this.persisted=!!storage;this.loadError=false;this.recovered=false;this.migratedFrom=0;this.writeBlocked=false;this.preservedInvalid=false;
+const read=key=>{const text=storage?.getItem(key);if(!text)return null;const raw=JSON.parse(text);if(Number.isFinite(raw?.version)&&raw.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))throw Error('Invalid save');return raw;};
+let raw=null;try{raw=read(SAVE_KEY);}catch{this.loadError=true;try{raw=read(BACKUP_KEY);if(raw)this.recovered=true;}catch{raw=null;}}if(raw&&raw.version<SAVE_VERSION)this.migratedFrom=raw.version;this.data=sanitize(raw);if(this.writeBlocked)this.persisted=false;if(raw&&this.migratedFrom&&!this.writeBlocked)this.save();}
+get coins(){return this.data.coins;}
+set coins(v){this.data.coins=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e9);if(this.data.currency)this.data.currency.credits=this.data.coins;}
+get rep(){return this.data.currency?.rep||0;}
+set rep(v){const n=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e6);if(this.data.currency)this.data.currency.rep=n;if(this.data.progression){this.data.progression.rep=n;const t=n>=1200?3:n>=400?2:1;this.data.progression.tier=t;this.data.progression.highestTier=Math.max(this.data.progression.highestTier||1,t);if(this.data.garage)this.data.garage.tier=t;}}
+get tier(){return this.data.progression?.tier||1;}
+syncCurrency(){if(this.data.currency){this.data.currency.credits=this.data.coins;this.data.currency.rep=this.rep;}if(this.data.progression){this.data.progression.rep=this.rep;this.data.progression.tier=this.tier;}}
+addCoins(amount){this.coins=(this.data.coins||0)+amount;this.save();return this.data.coins;}
+  unlockAll(){this.data.owned=['kivilcim','akim','yanki'];this.save();return this.data.owned;}
+  maxTune(carId){const id=carId||this.data.car||'kivilcim';if(!this.data.tuning)this.data.tuning={};this.data.tuning[id]={engine:3,tires:3,brakes:3,weight:3,spoiler:3,bumper:3,wheels:3};this.save();return this.data.tuning[id];}
+  save(){try{if(!this.storage||this.writeBlocked)throw Error('Storage protected');this.syncCurrency();const previous=this.storage.getItem(SAVE_KEY),next=JSON.stringify(this.data);if(previous&&previous!==next){let valid=false;try{const r=JSON.parse(previous);if(Number.isFinite(r?.version)&&r.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}valid=!!migrate(r)&&Array.isArray(r.owned)&&Number.isFinite(r.coins);}catch{}if(this.writeBlocked)throw Error('Newer save');if(valid)this.storage.setItem(BACKUP_KEY,previous);else if(!this.preservedInvalid){this.storage.setItem('kiyi-save-quarantine',previous);this.preservedInvalid=true;}}this.storage.setItem(SAVE_KEY,next);this.persisted=true;return true;}catch{this.persisted=false;return false;}}
+importData(raw){if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))return false;if(this.writeBlocked)return false;this.data=sanitize(raw);this.save();return true;}
+storeCondition(id,damage){if(!CARS.some(c=>c.id===id)||!damage)return false;this.data.fleet[id]=damage.snapshot();return true;}
+condition(id=this.data.selected){return new Damage().load(this.data.fleet[id]);}
+calculateRepairBill(total,tier=1,totalled=false){if(!(total>0)&&!totalled)return 0;const t=TIERS[clamp(tier|0,1,3)-1]||TIERS[0];let b=Math.ceil((20+total*1.5)*t.repairMult);if(totalled)b+=Math.round(80*t.repairMult);return b;}
+repairQuote(id=this.data.selected,tier=1){const d=this.condition(id);return this.calculateRepairBill(d.total,tier,d.stateIndex>=4);}
+repairCar(id=this.data.selected,assist=false,tier=1){if(!this.data.owned.includes(id))return false;const damage=this.condition(id),cost=this.repairQuote(id,tier);if(!cost)return false;if(assist){if(id!=='kivilcim'||damage.stateIndex<3||this.data.coins>=cost)return false;damage.reset();damage.apply(35,'FRONT',2);}else{if(this.data.coins<cost)return false;this.data.coins-=cost;this.syncCurrency();damage.repair('full');}this.storeCondition(id,damage);this.data.repairs++;this.save();return true;}
+collect(id){if(!PICKUPS.some(p=>p.id===id)||this.data.badges.includes(id))return 0;this.data.badges.push(id);this.data.coins+=40;this.rep+=20;this.syncCurrency();this.save();return 40;}
+canBuy(id){const c=CARS.find(c=>c.id===id);if(!c)return{ok:false,reason:'NOT_FOUND'};if(this.data.owned.includes(id))return{ok:false,reason:'OWNED'};const reqRep=c.reqRep||0;if(this.rep<reqRep)return{ok:false,reason:'REP_LOCKED',reqRep,price:c.price};if(this.data.coins<c.price)return{ok:false,reason:'COINS_LOCKED',reqRep,price:c.price};return{ok:true,reqRep,price:c.price};}
+buy(id,enforceRep=false){const c=CARS.find(c=>c.id===id);if(!c)return false;if(!this.data.owned.includes(id)){if(enforceRep&&!this.canBuy(id).ok)return false;if(this.data.coins<c.price)return false;this.data.coins-=c.price;this.syncCurrency();this.data.owned.push(id);}this.data.selected=id;this.save();return true;}
+canUpgrade(id=this.data.selected){const l=this.data.upgrades[id];if(l>=3)return{ok:false,reason:'MAX_LEVEL',level:l};const cost=UPGRADE_COSTS[l]||150*(l+1),reqRep=UPGRADE_REP[l]||0;if(this.rep<reqRep)return{ok:false,reason:'REP_LOCKED',reqRep,cost,level:l};if(this.data.coins<cost)return{ok:false,reason:'COINS_LOCKED',reqRep,cost,level:l};return{ok:true,reqRep,cost,level:l};}
+canUpgradePart(id=this.data.selected,partName='engine'){if(!TUNING_PARTS.includes(partName))return{ok:false,reason:'INVALID_PART'};const cur=this.data.tuning?.[id]?.[partName]??this.data.upgrades[id]??0;if(cur>=3)return{ok:false,reason:'MAX_LEVEL',level:cur};const cost=Math.round((UPGRADE_COSTS[cur]||150*(cur+1))*0.4),reqRep=Math.round((UPGRADE_REP[cur]||0)*0.8);if(this.rep<reqRep)return{ok:false,reason:'REP_LOCKED',reqRep,cost,level:cur};if(this.data.coins<cost)return{ok:false,reason:'COINS_LOCKED',reqRep,cost,level:cur};return{ok:true,reqRep,cost,level:cur};}
+upgradePart(partName,enforceRep=false,id=this.data.selected){const check=this.canUpgradePart(id,partName);if(!check.ok)return false;if(enforceRep&&this.rep<check.reqRep)return false;if(this.data.coins<check.cost)return false;this.data.coins-=check.cost;this.syncCurrency();if(!this.data.tuning)this.data.tuning={};if(!this.data.tuning[id])this.data.tuning[id]={};this.data.tuning[id][partName]=check.level+1;const minPart=Math.min(...TUNING_PARTS.map(p=>this.data.tuning[id][p]??0));if(minPart>this.data.upgrades[id])this.data.upgrades[id]=minPart;this.save();return true;}
+upgrade(enforceRep=false){const id=this.data.selected,l=this.data.upgrades[id],cost=UPGRADE_COSTS[l]||150*(l+1);if(l>=3)return false;if(enforceRep&&!this.canUpgrade(id).ok)return false;if(this.data.coins<cost)return false;this.data.coins-=cost;this.syncCurrency();const nextL=l+1;this.data.upgrades[id]=nextL;if(!this.data.tuning)this.data.tuning={};if(!this.data.tuning[id])this.data.tuning[id]={};for(const p of TUNING_PARTS)this.data.tuning[id][p]=Math.max(this.data.tuning[id][p]||0,nextL);this.save();return true;}
+key(){return PHYSICS+'|harbor-1|'+this.data.selected+'|'+this.data.upgrades[this.data.selected];}
+finish(race,frames,options={}){
+  if(!race||race.rewarded)return{reward:0,grossReward:0,repairCost:0,repEarned:0,netProfit:0,newBest:false};
+  race.rewarded=true;
+  const isFinished=race.status==='finished',isForfeit=!!race.forfeit||!!options.forfeit;
+  const tier=clamp(race.tier||options.tier||1,1,3),t=TIERS[tier-1]||TIERS[0];
+  const damage=options.damage||this.condition();
+  const damageTotal=clamp(Number.isFinite(damage?.total)?damage.total:0,0,100);
+  const heat=options.heat||null;
+  const heatLevel=heat?clamp(heat.level||0,0,5):0;
+  const heatMult=heat?(heat.multiplier||1.0):1.0;
+  const isBusted=!!options.busted||!!heat?.busted;
+  const totalled=damage?.stateIndex>=4||damage?.state==='TOTALLED'||isBusted;
+  let baseCredits=isFinished?(MODES[race.mode]?.reward||0):0;
+  let baseRep=isFinished?(race.mode==='sprint'?120:race.mode==='circuit'?200:race.mode==='trial'?100:0):0;
+  let newBest=false;
+  if(isFinished&&race.mode==='circuit'&&[1,2,3].includes(race.position)){
+    baseCredits+=[0,200,100,50][race.position];
+    baseRep+=[0,150,80,40][race.position];
+    this.data.career.podiums++;
+  }
+  if(isFinished&&race.mode==='trial'){
+    if(!race.valid){baseCredits=0;baseRep=0;}
+    else{
+      const key=this.key(),old=this.data.records[key];
+      if(!old||race.elapsed<old.time-.001){
+        const candidate=sanitize({...defaults(),records:{[key]:{time:race.elapsed,frames}}}).records[key];
+        if(candidate){
+          newBest=true;baseCredits+=70;baseRep+=80;this.data.career.cleanTrials++;
+          this.data.records[key]={time:candidate.time,frames:candidate.frames.map(f=>[...f])};
+        }
+      }
+    }
+  }
+  if(isForfeit&&!totalled){
+    const progressRatio=race.gates?.length?clamp(race.index/race.gates.length,0,1):.3;
+    baseRep=Math.round(progressRatio*80);
+  }
+  let grossCredits=Math.round(baseCredits*t.rewardMult*(isFinished?heatMult:1.0));
+  let repEarned=Math.round(baseRep*t.repMult*(isFinished?heatMult:1.0));
+  if(totalled||isBusted){grossCredits=0;repEarned=Math.round(repEarned*.25);}
+  const repairCost=(options.includeRepairs||options.damage||options.tier)?this.calculateRepairBill(damageTotal,tier,totalled):0;
+  const netProfit=grossCredits-repairCost;
+  const reward=options.deductRepair?Math.max(0,netProfit):grossCredits;
+  this.data.coins=clamp(this.data.coins+reward,0,1e6);
+  this.syncCurrency();
+  this.rep=clamp(this.rep+repEarned,0,1e6);
+  if(isFinished&&reward>0)this.data.wins++;
+  if(this.data.career){
+    if(heatLevel>0)this.data.career.maxHeat=Math.max(this.data.career.maxHeat||0,heatLevel);
+    if(isFinished&&heatLevel>=1)this.data.career.policeEscapes=(this.data.career.policeEscapes||0)+1;
+  }
+  this.save();
+  return{reward,grossReward:grossCredits,repairCost,netProfit,repEarned,tier,tierName:t.name,wrecked:totalled,busted:isBusted,heatLevel,heatMult,forfeit:isForfeit,newBest};
+}
+}
+function ghostAt(frames,t){if(!frames?.length||t<frames[0][0]||t>frames.at(-1)[0])return null;let lo=0,hi=frames.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(frames[m][0]<=t)lo=m;else hi=m;}const a=frames[lo],b=frames[hi],k=clamp((t-a[0])/(b[0]-a[0]||1),0,1);return{x:mix(a[1],b[1],k),z:mix(a[2],b[2],k),y:mix(a[3],b[3],k),yaw:a[4]+wrap(b[4]-a[4])*k};}
+function formatTime(seconds){const s=Math.max(0,seconds||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(Math.floor((s-Math.floor(s))*100)).padStart(2,'0');}
+const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);

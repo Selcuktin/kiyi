@@ -1,0 +1,62 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Every severity has a complete presentation profile (§7.5)",
+      "pass": true
+    },
+    {
+      "name": "Shake profiles use the §7.6 tuning values",
+      "pass": true
+    },
+    {
+      "name": "Screen feedback escalates but never fully blocks the view (§7.7)",
+      "pass": true
+    },
+    {
+      "name": "Haptic and VFX budgets escalate with severity (§7.9, §8.10)",
+      "pass": true
+    },
+    {
+      "name": "The bus delivers a collision to typed and wildcard listeners",
+      "pass": true
+    },
+    {
+      "name": "Unsubscribing stops delivery",
+      "pass": true
+    },
+    {
+      "name": "A broken listener is contained instead of killing the frame loop",
+      "pass": true
+    },
+    {
+      "name": "Non-collisions are ignored and the log stays bounded",
+      "pass": true
+    },
+    {
+      "name": "drain turns one physics step into one payload per contact",
+      "pass": true
+    },
+    {
+      "name": "Shake is deterministic, so replays and tests reproduce exactly (§7.6)",
+      "pass": true
+    },
+    {
+      "name": "Shake decays to nothing inside its own duration (§39)",
+      "pass": true
+    },
+    {
+      "name": "A stronger hit overrides a weaker shake, never the other way round",
+      "pass": true
+    },
+    {
+      "name": "Shake honours the accessibility scale, including zero (§15.7)",
+      "pass": true
+    },
+    {
+      "name": "reset clears a live shake immediately",
+      "pass": true
+    }
+  ]
+}

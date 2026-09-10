@@ -1,0 +1,62 @@
+[
+  {
+    "build": "baseline",
+    "mode": "free",
+    "render_frames": 90,
+    "actual_draws_min": 14,
+    "actual_draws_median": 14.0,
+    "actual_draws_max": 14,
+    "callback_p50_ms": 0.5,
+    "callback_p95_ms": 2.055,
+    "raf_interval_p50_ms": 149.9,
+    "raf_interval_p95_ms": 310.06,
+    "heap_min_bytes": 4136233,
+    "heap_max_bytes": 6440909,
+    "idle_upload_bytes": 0
+  },
+  {
+    "build": "baseline",
+    "mode": "circuit",
+    "render_frames": 90,
+    "actual_draws_min": 33,
+    "actual_draws_median": 33.0,
+    "actual_draws_max": 33,
+    "callback_p50_ms": 0.6,
+    "callback_p95_ms": 1.62,
+    "raf_interval_p50_ms": 150.0,
+    "raf_interval_p95_ms": 300.0,
+    "heap_min_bytes": 3351024,
+    "heap_max_bytes": 5039013,
+    "idle_upload_bytes": 0
+  },
+  {
+    "build": "candidate",
+    "mode": "free",
+    "render_frames": 90,
+    "actual_draws_min": 20,
+    "actual_draws_median": 20.0,
+    "actual_draws_max": 26,
+    "callback_p50_ms": 0.65,
+    "callback_p95_ms": 2.275,
+    "raf_interval_p50_ms": 150.0,
+    "raf_interval_p95_ms": 283.3,
+    "heap_min_bytes": 3745450,
+    "heap_max_bytes": 17602906,
+    "idle_upload_bytes": 0
+  },
+  {
+    "build": "candidate",
+    "mode": "circuit",
+    "render_frames": 90,
+    "actual_draws_min": 39,
+    "actual_draws_median": 39.0,
+    "actual_draws_max": 45,
+    "callback_p50_ms": 0.7,
+    "callback_p95_ms": 2.355,
+    "raf_interval_p50_ms": 150.0,
+    "raf_interval_p95_ms": 300.0,
+    "heap_min_bytes": 3567505,
+    "heap_max_bytes": 4931269,
+    "idle_upload_bytes": 0
+  }
+]

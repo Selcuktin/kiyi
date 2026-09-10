@@ -1,0 +1,69 @@
+{
+  "method": "Chromium real keyboard/touch; controlled spatial fixtures for completion/ghost; gamepad is mocked, not physical hardware",
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Actual keyboard acceleration, nitro and steering",
+      "pass": true
+    },
+    {
+      "name": "Pause freezes position and timer",
+      "pass": true
+    },
+    {
+      "name": "Blur clears input and requires explicit resume",
+      "pass": true
+    },
+    {
+      "name": "R respawn and brake-to-reverse through actual keyboard",
+      "pass": true
+    },
+    {
+      "name": "Garage rejects unaffordable purchases",
+      "pass": true
+    },
+    {
+      "name": "Sprint finish/reward and circuit selected lap count (spatial fixtures)",
+      "pass": true
+    },
+    {
+      "name": "Time-trial ghost save/replay and respawn invalidation (fixture)",
+      "pass": true
+    },
+    {
+      "name": "Car purchase, paint, upgrade and reload persist",
+      "pass": true
+    },
+    {
+      "name": "Gamepad triggers and neutral latch after pause (mock standard device)",
+      "pass": true
+    },
+    {
+      "name": "Portrait real multi-touch and pointer cancellation",
+      "pass": true
+    },
+    {
+      "name": "Portrait pause/garage and landscape layout",
+      "pass": true
+    },
+    {
+      "name": "Sprint timeout result is retryable and has no reward",
+      "pass": true
+    },
+    {
+      "name": "WebGL failure has clear recovery UI",
+      "pass": true
+    },
+    {
+      "name": "Blocked storage warns instead of pretending persistence",
+      "pass": true
+    },
+    {
+      "name": "No uncaught errors or external network requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "network": []
+}

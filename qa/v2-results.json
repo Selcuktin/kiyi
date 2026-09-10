@@ -1,0 +1,66 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Camera FOV and relative position are independent of nitro",
+      "pass": true
+    },
+    {
+      "name": "Portrait camera keeps fixed FOV and reduced-motion mode",
+      "pass": true
+    },
+    {
+      "name": "Render interpolation uses one shared pose and shortest-angle wrap",
+      "pass": true
+    },
+    {
+      "name": "Empty held nitro activates once and does not chatter during recharge",
+      "pass": true
+    },
+    {
+      "name": "Nitro release does not abruptly snap speed to the normal cap",
+      "pass": true
+    },
+    {
+      "name": "Wheel rotation follows forward/reverse motion; brake lights track input",
+      "pass": true
+    },
+    {
+      "name": "All three AI rivals complete 2 ordered laps without teleporting",
+      "pass": true
+    },
+    {
+      "name": "All three AI rivals complete 3 ordered laps without teleporting",
+      "pass": true
+    },
+    {
+      "name": "All three AI rivals complete 4 ordered laps without teleporting",
+      "pass": true
+    },
+    {
+      "name": "Race position changes with actual gate progress",
+      "pass": true
+    },
+    {
+      "name": "Podium payout and career stat occur once",
+      "pass": true
+    },
+    {
+      "name": "Locked goals cannot be claimed; completed goals cannot pay twice",
+      "pass": true
+    },
+    {
+      "name": "Old money/cars survive migration while incompatible ghosts are removed",
+      "pass": true
+    },
+    {
+      "name": "New claims and career stats survive sanitized reload",
+      "pass": true
+    },
+    {
+      "name": "Detailed models contain distinct valid body/wheel/brake geometry",
+      "pass": true
+    }
+  ]
+}

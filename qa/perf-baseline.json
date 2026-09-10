@@ -1,0 +1,195 @@
+{
+  "note": "S31 performans regresyon karsilastirmasi. Olcum ortami: Linux Chromium (/usr/local/bin/chromium) + ANGLE/SwiftShader yazilim rasterizer. GPU YOK. Bu nedenle frame suresi/FPS degerleri MUTLAK performans kaniti DEGILDIR (S33). Sadece draw call, ucgen, buffer, heap, allocation ve davranis metrikleri karsilastirilabilir kabul edilmistir.",
+  "environment": {
+    "browser": "Chromium (sandbox, --use-angle=swiftshader --use-gl=angle --enable-unsafe-swiftshader)",
+    "gl": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+    "unmaskedRenderer": "WebKit WebGL (SwiftShader)",
+    "canvas": "1280x720",
+    "gpu": false,
+    "physicalDeviceTested": false,
+    "windowsTested": false
+  },
+  "comparable": {
+    "freeRoam": {
+      "drawCallsBaseline": 14,
+      "drawCallsPhase0": 14,
+      "delta": 0,
+      "trianglesPhase0": 23317,
+      "buffersBaseline": 12,
+      "buffersPhase0": 13,
+      "bufferBytesBaseline": 2523660,
+      "bufferBytesPhase0": 2606604,
+      "bufferBytesDelta": 82944,
+      "bufferBytesDeltaReason": "ParticlePool tek seferlik DYNAMIC_DRAW vertex buffer (384 partikul x 54 float)",
+      "heapMbBaseline": 10,
+      "heapMbPhase0": 10
+    },
+    "circuit3AI": {
+      "drawCallsBaseline": 33,
+      "drawCallsPhase0": 33,
+      "delta": 0,
+      "trianglesPhase0": 29559,
+      "heapMbBaseline": 10,
+      "heapMbPhase0": 10
+    },
+    "duringCollision": {
+      "drawCallsIdle": 15,
+      "drawCallsPeak": 18,
+      "delta": 3,
+      "budget": 2,
+      "budgetStatus": "OVER_BY_1",
+      "explanation": "2 adet partikul drawArrays (spark additive + smoke/dust blend) + carpisma aninda aktif olan nitro alev cizimi. Partikul pasi alive===0 iken tamamen atlanir.",
+      "maxParticlesObserved": 42,
+      "particleCapacity": 384,
+      "particlesDropped": 0,
+      "heapMbAfterImpact": 10
+    }
+  },
+  "notComparable": {
+    "reason": "SwiftShader yazilim rasterizer",
+    "freeRoamAvgMs": {
+      "baseline": 140.34,
+      "phase0": 133.33
+    },
+    "freeRoamP95Ms": {
+      "baseline": 333,
+      "phase0": 316.6
+    },
+    "circuitAvgMs": {
+      "baseline": 144.71,
+      "phase0": 141.99
+    },
+    "circuitP95Ms": {
+      "baseline": 350,
+      "phase0": 266.7
+    },
+    "claim": "HICBIR FPS HEDEFI DOGRULANMAMISTIR. 60 FPS / mobil 30 FPS iddialari S33 geregi yapilmamaktadir."
+  },
+  "collisionBehaviourRegression": {
+    "description": "Duvara dik carpma, offline fizik sweep, entry hizi m/s",
+    "baseline": {
+      "speedLossPct": "her hizda sabit -62%",
+      "impactFrames": "83-84 (surekli tekrar eden temas)",
+      "endSpeed": "0.14-0.29",
+      "damageModel": "yok",
+      "recoveryModel": "yok"
+    },
+    "phase0": [
+      {
+        "entrySpeed": 10,
+        "impacts": 5,
+        "speedBefore": 10,
+        "speedAfter": 6.04,
+        "lossPct": -39.6,
+        "endSpeed": 8.4,
+        "damageState": "MEDIUM",
+        "damageTotal": 55.8,
+        "recoverySeconds": 2.33,
+        "scrape": 0
+      },
+      {
+        "entrySpeed": 20,
+        "impacts": 5,
+        "speedBefore": 20,
+        "speedAfter": 4.41,
+        "lossPct": -78.0,
+        "endSpeed": 7.36,
+        "damageState": "HEAVY",
+        "damageTotal": 77.3,
+        "recoverySeconds": 2.77,
+        "scrape": 0
+      },
+      {
+        "entrySpeed": 30,
+        "impacts": 3,
+        "speedBefore": 30,
+        "speedAfter": 2.98,
+        "lossPct": -90.1,
+        "endSpeed": 4.37,
+        "damageState": "TOTALLED",
+        "damageTotal": 86.5,
+        "recoverySeconds": 2.13,
+        "scrape": 0
+      },
+      {
+        "entrySpeed": 40,
+        "impacts": 3,
+        "speedBefore": 40,
+        "speedAfter": 3.97,
+        "lossPct": -90.1,
+        "endSpeed": 5.02,
+        "damageState": "TOTALLED",
+        "damageTotal": 100,
+        "recoverySeconds": 2.03,
+        "scrape": 0
+      },
+      {
+        "entrySpeed": 55,
+        "impacts": 2,
+        "speedBefore": 55,
+        "speedAfter": 5.47,
+        "lossPct": -90.1,
+        "endSpeed": 8.15,
+        "damageState": "TOTALLED",
+        "damageTotal": 100,
+        "recoverySeconds": 2.02,
+        "scrape": 0
+      }
+    ],
+    "verdict": "Hiz kaybi artik yaklasma hizina gore olceklenir (-39.6% -> -90.1%). Tekrar eden temas kareleri 83-84'ten 2-5'e dusmustur (slide() cooldown gecidi). Oyuncu her senaryoda 2.0-2.8 saniyede kontrolu geri kazanir (S8.8 'oyuncuyu 10 sn kontrolsuz birakma' kurali saglanir)."
+  },
+  "liveCollisionRun": {
+    "description": "Gercek tarayicida klavye ile duvara surus",
+    "detected": true,
+    "firstContact": {
+      "type": "VEHICLE_STATIC",
+      "severity": 3,
+      "severityName": "HEAVY",
+      "zone": "FRONT",
+      "approachSpeed": 24.45,
+      "retention": 0.2625,
+      "damage": 41.48
+    },
+    "peakScreenMode": "flash",
+    "feedbackLog": [
+      "COLLISION_HEAVY",
+      "COLLISION",
+      "COLLISION_LIGHT",
+      "COLLISION"
+    ],
+    "audioShots": 4,
+    "shakeActive": true,
+    "particlesSpawned": 49,
+    "particlesDropped": 0,
+    "recoverySeconds": 0.83,
+    "damageZonesPropagated": {
+      "FRONT": 44.02,
+      "ENGINE": 30.81,
+      "STEERING": 20.74,
+      "BODY": 26.41
+    },
+    "verdict": "S40 game feel zinciri uctan uca calisiyor: input -> fizik carpismasi -> hasar -> partikul -> kamera sarsintisi -> ses -> ekran geri bildirimi."
+  },
+  "testTotals": {
+    "baseline": {
+      "core": 28,
+      "v2": 12,
+      "browser": 15,
+      "total": 55
+    },
+    "phase0": {
+      "core": 30,
+      "v2": 15,
+      "browser": 15,
+      "collision": 22,
+      "feedback": 14,
+      "saveMigration": 11,
+      "total": 107,
+      "failed": 0
+    }
+  },
+  "buildSize": {
+    "originalBytes": 83963,
+    "phase0Bytes": 114372
+  }
+}

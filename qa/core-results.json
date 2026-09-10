@@ -1,0 +1,126 @@
+{
+  "passed": 30,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Deterministic 62-building city and 12 distinct badges",
+      "pass": true
+    },
+    {
+      "name": "Grid roads, parks and ramp height",
+      "pass": true
+    },
+    {
+      "name": "Swept directional checkpoint crossing",
+      "pass": true
+    },
+    {
+      "name": "All cardinal gate directions",
+      "pass": true
+    },
+    {
+      "name": "Countdown blocks timing and gate progress",
+      "pass": true
+    },
+    {
+      "name": "Gate order and duplicate gate protection",
+      "pass": true
+    },
+    {
+      "name": "Sprint countdown bonus and complete route",
+      "pass": true
+    },
+    {
+      "name": "Exact-deadline crossing succeeds and late crossing fails",
+      "pass": true
+    },
+    {
+      "name": "Timeout yields failure",
+      "pass": true
+    },
+    {
+      "name": "Circuit exactly 2 laps",
+      "pass": true
+    },
+    {
+      "name": "Circuit exactly 3 laps",
+      "pass": true
+    },
+    {
+      "name": "Circuit exactly 4 laps",
+      "pass": true
+    },
+    {
+      "name": "Trial one loop, free roam no finish gate",
+      "pass": true
+    },
+    {
+      "name": "Respawn penalties and trial invalidation",
+      "pass": true
+    },
+    {
+      "name": "One-time rewards and affordable purchases",
+      "pass": true
+    },
+    {
+      "name": "Upgrade costs and level cap",
+      "pass": true
+    },
+    {
+      "name": "Race completion rewards only once",
+      "pass": true
+    },
+    {
+      "name": "Ghost save, reload and car/upgrade compatibility",
+      "pass": true
+    },
+    {
+      "name": "Invalid trial pays no reward",
+      "pass": true
+    },
+    {
+      "name": "Incomplete ghost does not falsely claim saved record",
+      "pass": true
+    },
+    {
+      "name": "Corrupt and blocked storage are safe",
+      "pass": true
+    },
+    {
+      "name": "Sanitizer rejects unknown IDs and out-of-range values",
+      "pass": true
+    },
+    {
+      "name": "Ghost interpolation follows shortest yaw arc",
+      "pass": true
+    },
+    {
+      "name": "Acceleration and braking",
+      "pass": true
+    },
+    {
+      "name": "Reverse and return to forward preserve velocity sign",
+      "pass": true
+    },
+    {
+      "name": "Steering changes heading and position",
+      "pass": true
+    },
+    {
+      "name": "Nitro consumption and regeneration",
+      "pass": true
+    },
+    {
+      "name": "Collision and world boundaries",
+      "pass": true
+    },
+    {
+      "name": "Ramp launch and landing",
+      "pass": true
+    },
+    {
+      "name": "Clock formatting",
+      "pass": true
+    }
+  ]
+}

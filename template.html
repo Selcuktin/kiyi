@@ -1,0 +1,227 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12313d"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KIYI"><meta name="application-name" content="KIYI"><meta name="description" content="Açık Şehir / Arcade Yarış — WebGL ve WebAudio tabanlı çevrimdışı arcade yarış oyunu."><link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self' data:; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>KIYI 2.1 — Açık Şehir / Arcade Yarış</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#12313d;color:#f6f2e9;font:16px/1.45 system-ui,'Segoe UI',sans-serif}[hidden]{display:none!important}button,select{font:inherit;color:inherit;min-height:44px}button{cursor:pointer;border:1px solid #789a9e;background:#193c47;border-radius:8px;padding:12px 18px;font-weight:700;font-size:15px}button:hover{background:#2b535b}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #9de3e8;outline-offset:4px}button:active{transform:translateY(1px)}.primary{background:#efbd7c;color:#152a30;border-color:#efbd7c}.primary:hover{background:#ffd297}select{background:#193943;border:1px solid #78979d;border-radius:6px;padding:8px;font-size:14px}#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0a202944,transparent 32%,transparent 65%,#0a202944)}.overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:#071720b8;overflow:auto}.menu{justify-content:flex-start;padding:32px clamp(24px,5vw,80px);background:linear-gradient(90deg,#091e26f7 0%,#091e26e8 32%,#091e2666 64%,#091e2608)}.menu-inner{width:min(500px,100%);display:flex;flex-direction:column;gap:20px}.eyebrow{font-size:14px;letter-spacing:.16em;color:#b7d1d2;font-weight:700;display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';width:32px;height:2px;background:#e9b873;flex-shrink:0}h1{font:italic 950 clamp(72px,9.2vw,136px)/.94 'Arial Black',Impact,system-ui,sans-serif;letter-spacing:.1em;margin:0 0 4px}.tagline{font-size:20px;margin:0;color:#deece7}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{display:flex;flex-direction:column;text-align:left;gap:4px;padding:14px 16px;min-height:100px;background:#112c35d4;border-color:#587982;font-weight:400}.mode span{font-size:14px;letter-spacing:.1em;color:#a2c5c9}.mode strong{font-size:17px;line-height:1.25}.mode small{font-size:14px;color:#b7ccce}.mode[aria-pressed=true]{background:#54503eb8;border-color:#eebe80}.mode[aria-pressed=true] span{color:#ffce90}.settings,.meta,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.settings{font-size:14px;color:#bcd2d2}.actions button:first-child{flex:1;display:flex;justify-content:space-between;padding:15px 20px;font-size:16px}.actions button:last-child{min-width:124px}.meta{border-top:1px solid #527078;padding-top:14px;font-size:14px;color:#c5d8d7}.meta b{color:#fff0d4}.note{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:#a6c3c5}.scene-label{position:fixed;right:42px;bottom:34px;text-align:right;pointer-events:none}.scene-label small{font-size:14px;letter-spacing:.15em}.scene-label strong{display:block;font-size:32px}.scene-label p{font-size:14px;margin:0;color:#d7e7df}.hud{position:fixed;inset:0;pointer-events:none;z-index:5}.top{position:absolute;top:max(20px,env(safe-area-inset-top));left:24px;right:24px;display:flex;justify-content:space-between;gap:12px}.district{background:#102e37ee;border-left:3px solid #efbd7c;padding:12px 18px;border-radius:0 8px 8px 0}.district small{display:block;font-size:14px;letter-spacing:.12em;color:#a9d1d5}.district strong{font-size:19px;letter-spacing:.04em}.hud-actions{display:flex;gap:8px}.icon{width:46px;height:46px;padding:0;display:grid;place-items:center;font-size:21px;background:#102e37ee;pointer-events:auto}.race-panel{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:270px;text-align:center;background:#102e37ee;border:1px solid #718b88;border-radius:8px;padding:8px 14px}.race-panel small{font-size:14px;letter-spacing:.08em;color:#bed7d6}#timer{font-size:30px;font-weight:760;font-variant-numeric:tabular-nums;line-height:1.15}#detail{font-size:14px;color:#e7c697}.danger #timer{color:#ffad91}.route{position:absolute;top:29%;left:50%;transform:translateX(-50%);text-align:center;border:1px solid #648f95;border-radius:8px;background:#11313bdd;padding:8px 16px;min-width:112px}.route b{font-size:38px;line-height:1;display:block}.route span{display:block;font-size:15px;font-weight:700}.route small{font-size:14px;color:#b9d8d7}.map-wrap{position:absolute;bottom:30px;left:28px;text-align:center}.map-circle{width:178px;height:178px;border:1px solid #91a9a2;border-radius:50%;overflow:hidden;background:#102d37ee}#map{display:block;width:100%;height:100%}#mapLabel{font-size:14px;letter-spacing:.06em;margin-top:6px;color:#f4e7ca}.speed{position:absolute;right:32px;bottom:28px;min-width:190px;text-shadow:0 2px 8px #082632}.speed-row{display:flex;gap:10px;align-items:baseline;justify-content:flex-end}#speed{font-size:100px;letter-spacing:-.065em;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}.speed-unit{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}#gear{border:1px solid #9fb5ae;padding:3px 8px;border-radius:5px;font-weight:800;background:#12323c}.bar{height:5px;background:#244852;border-radius:5px;margin-top:12px;overflow:hidden}#nitroFill{height:100%;background:#75dce0;width:100%}.nitro-label{display:flex;justify-content:space-between;font-size:14px;margin-top:5px;color:#e0f2ec}.hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:14px;text-align:center;background:#13343ce8;border:1px solid #617c7c;padding:8px 14px;border-radius:6px;color:#eac591}.controls{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:16px;right:16px;z-index:8;display:none;justify-content:space-between;gap:12px;pointer-events:none}.control-group{display:flex;gap:8px;pointer-events:auto}.drive{width:58px;height:62px;padding:0;border-color:#a8c5c3;background:#12343edd;color:#fff4dc;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:25px;line-height:1.1}.drive small{font-size:14px;font-weight:700;margin-top:4px}.drive.gas{background:#eabe80;color:#102d36}.drive[data-active=true]{background:#93e3e4;color:#12353f}.countdown{position:fixed;z-index:10;left:50%;top:43%;transform:translate(-50%,-50%);font-size:132px;font-weight:900;font-style:italic;color:#fff1d2;text-shadow:0 6px 36px #17333e}.toast{position:fixed;z-index:40;left:50%;top:140px;transform:translateX(-50%);padding:10px 18px;background:#f0c588;color:#183037;font-weight:700;font-size:15px;border-radius:6px;max-width:calc(100% - 32px);text-align:center;pointer-events:none;width:max-content}.panel{width:min(490px,100%);border:1px solid #6b9199;border-radius:12px;padding:32px;background:#12313df5;max-height:calc(100svh - 40px);overflow:auto}.caps{font-size:14px;letter-spacing:.12em;font-weight:700;color:#efb46d}.panel h2{font-size:34px;line-height:1.1;letter-spacing:-.04em;margin:12px 0 16px}.panel p{color:#c8dedb}.stack{display:flex;flex-direction:column;gap:10px;margin-top:24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.stats div{border-top:1px solid #61828a;padding-top:12px}.stats small{font-size:14px;color:#b0ced1}.stats strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}.garage{width:min(1000px,100%);padding:28px;max-height:calc(100svh - 32px)}.garage-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}.garage-head h2{margin:0 0 4px;font-size:32px}.garage-head p{margin:0;font-size:14px}.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.car{border:1px solid #668b93;background:#1a3b46;border-radius:8px;padding:20px;display:flex;flex-direction:column}.car.selected{border-color:#efbd7c}.car small{font-size:14px;color:#bad3d4}.car h3{font-size:25px;margin:8px 0 0;line-height:1.15}.car .spec{font-size:40px;font-weight:700;letter-spacing:-.04em;margin:20px 0}.car .spec span{font-size:14px;font-weight:400;color:#b5d1d1;letter-spacing:0}.car .info{font-size:14px;color:#b9d8d8;margin:0 0 22px}.car button{margin-top:auto;font-size:14px}.garage-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #557e87;padding-top:20px;margin-top:22px}.paints{display:flex;gap:8px;align-items:center}.paints span{font-size:14px;margin-right:8px}.paint{width:44px;height:44px;border:2px solid #86a6a6;padding:0;box-shadow:inset 0 0 0 4px #12313d}.paint[aria-pressed=true]{border-color:#fff3cf}.upgrade{display:flex;align-items:center;gap:12px;font-size:14px}.garage-note{font-size:14px;color:#a7c5c8;margin-top:18px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:950px){.race-panel{top:104px}.scene-label{display:none}.menu{background:linear-gradient(90deg,#0c2630f7,#0c2630a8)}.menu-inner{max-width:440px}.hint{max-width:280px}.car{padding:16px}.car h3{font-size:22px}}
+@media(pointer:coarse),(max-width:700px){body[data-driving=true] .controls{display:flex}.hint{display:none}.map-wrap{bottom:102px}.speed{bottom:104px}}
+@media(max-width:600px){.menu{padding:20px 24px}.menu-inner{gap:16px}h1{font-size:88px}.tagline{font-size:18px}.eyebrow{letter-spacing:.08em}.mode{padding:12px}.mode strong{font-size:16px}.actions button:last-child{min-width:106px;padding:12px}.top{top:12px;left:16px;right:16px;gap:8px}.district{padding:8px 10px}.district small{letter-spacing:.04em}.district strong{font-size:15px}.icon{width:44px;height:44px;font-size:20px}.hud-actions{gap:5px}.race-panel{top:91px;width:248px;padding:7px 14px}#timer{font-size:27px}.route{top:225px;padding:6px 12px}.route b{font-size:30px}.map-wrap{left:16px;bottom:102px}.map-circle{width:118px;height:118px}#mapLabel{letter-spacing:0}.speed{right:18px;bottom:111px;min-width:150px}#speed{font-size:70px}.speed-row{gap:7px}.bar{margin-top:7px}.controls{left:12px;right:12px;gap:8px}.control-group{gap:5px}.drive{width:49px;height:62px}.drive.aux{width:44px}.toast{top:250px;font-size:14px}.countdown{font-size:110px;top:45%}.panel{padding:24px}.garage{padding:20px}.garage-head h2{font-size:27px}.cars{grid-template-columns:1fr}.car{padding:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}.car h3{grid-column:1;grid-row:1;margin:0}.car small{grid-column:1;grid-row:2}.car .spec{grid-column:2;grid-row:1/3;font-size:32px;margin:0;align-self:center}.car .info{display:none}.car button{grid-column:1/3;grid-row:3;margin-top:8px}.upgrade{width:100%;justify-content:space-between}.garage-note{margin-top:14px}}
+@media(max-height:500px) and (min-width:601px){.menu{padding:16px 28px}.menu-inner{width:min(740px,100%);max-width:740px;display:grid;grid-template-columns:240px 1fr;gap:10px 22px}.eyebrow{grid-column:1;grid-row:1;letter-spacing:.03em}h1{grid-column:1;grid-row:2;font-size:76px}.tagline{grid-column:1;grid-row:3;font-size:17px}.modes{grid-column:2;grid-row:1/4;gap:8px}.mode{min-height:85px;padding:10px}.mode strong{font-size:16px}.settings{grid-column:1/3;grid-row:4}.actions{grid-column:1/3;grid-row:5}.actions button:first-child{padding:10px 16px}.meta{grid-column:1/3;grid-row:6;padding-top:8px}.note{display:none}.top{top:12px;left:16px;right:16px}.district{padding:8px 12px}.district strong{font-size:16px}.race-panel{top:12px;width:245px;padding:5px 12px}#timer{font-size:25px}.route{top:112px;padding:4px 10px}.route b{font-size:24px}.route small{display:none}.map-wrap{bottom:88px;left:16px}.map-circle{width:98px;height:98px}.speed{bottom:92px;right:20px;min-width:145px}#speed{font-size:62px}.controls{bottom:10px}.drive{height:52px;width:56px}.drive.aux{width:48px}.toast{top:94px}.panel{padding:20px;width:430px}.panel h2{font-size:27px;margin:8px 0 10px}.panel p{font-size:14px;margin:8px 0}.stack{margin-top:14px;gap:8px}.stack button{padding:8px 14px}.stats{margin:12px 0;gap:12px}.stats strong{font-size:24px}.garage{width:min(1000px,100%)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.edition{font-size:20px;letter-spacing:.05em;color:#eec18b;display:inline-block;vertical-align:top;margin-top:12px;font-style:normal}.menu-inner{gap:16px}.goal-summary{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px;padding:10px 14px;min-height:44px;border-color:#698d96;background:#13343ddd;font-weight:500}.goal-summary b{color:#eeca8f;margin-left:8px}.goal-summary.available{border-color:#edbd7a;color:#ffe3b4}.car-preview{width:100%;height:146px;display:block;touch-action:pan-y;cursor:grab;border-radius:6px;background:linear-gradient(#24465366,#0f2d3744);margin:12px 0}.car-preview:active{cursor:grabbing}.preview-tip{font-size:14px!important;color:#a7c5c8!important;margin:-8px 0 14px!important}.car .spec{margin:8px 0 12px}.car .info{margin-bottom:14px}.garage-head{margin-bottom:18px}#position{margin-top:5px;padding-top:4px;border-top:1px solid #698487;font-size:14px;color:#bce9e2;letter-spacing:.02em}#position strong{color:#ffe1ad}.goals-panel{width:min(650px,100%)}.goal-card{display:flex;gap:20px;align-items:center;justify-content:space-between;border:1px solid #638891;border-radius:8px;padding:14px 16px;margin:10px 0;background:#193b46}.goal-card>div{flex:1}.goal-card h3{font-size:19px;margin:0 0 3px}.goal-card p{font-size:14px;margin:0 0 8px}.goal-card small{font-size:14px;color:#b9d6d6}.goal-card button{font-size:14px;min-width:112px;padding:10px 12px}.goal-track{height:4px;background:#3b5c63;margin:6px 0}.goal-track i{display:block;height:100%;background:#8cd9d1}.save-actions{display:flex;gap:12px;margin-top:20px}.save-actions button{font-size:14px;flex:1;padding:10px 12px}.garage{max-height:calc(100svh - 32px)}
+@media(max-width:600px){.menu-inner{gap:12px}.edition{font-size:17px;margin-top:8px}.goal-summary{font-size:14px;padding:9px 12px}.car{grid-template-columns:108px 1fr;gap:4px 12px;padding:12px}.car-preview{grid-column:1;grid-row:1/4;width:108px;height:100px;margin:0}.car h3{grid-column:2;grid-row:1;font-size:18px;align-self:end}.car small{grid-column:2;grid-row:2;font-size:14px}.car .spec{grid-column:2;grid-row:3;font-size:28px;margin:0;align-self:start}.car button{grid-column:1/3;grid-row:4;margin-top:6px}.preview-tip{margin:0 0 12px!important}.goal-card{gap:12px;padding:12px}.goal-card button{min-width:88px;padding:8px;font-size:14px}.goal-card h3{font-size:17px}.save-actions{gap:8px}.save-actions button{font-size:14px;padding:8px}.goals-panel{padding:20px}.route{top:239px}}
+@media(max-height:500px) and (min-width:601px){.menu-inner{gap:8px 22px}.goal-summary{grid-column:1;grid-row:4;font-size:14px;min-height:44px;padding:6px 10px}.goal-summary>span:last-child{display:none}.settings{grid-column:2;grid-row:4}.meta{grid-row:6}.edition{font-size:18px}.car-preview{height:100px}.goals-panel{width:650px}#position{font-size:14px}.route{top:135px}}
+
+.car{min-width:0}.car-preview{min-width:0;max-width:100%}.menu{align-items:safe center}.goal-summary{flex-wrap:wrap}#impact{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .1s linear}
+#impact[data-mode="outline"]{opacity:1;box-shadow:inset 0 0 90px rgba(240,140,80,.42)}
+#impact[data-mode="flash"]{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,255,255,0) 34%,rgba(126,26,12,.44) 100%);box-shadow:inset 0 0 150px rgba(255,110,60,.6)}
+#impact[data-mode="overlay"]{opacity:1;background:radial-gradient(circle at 50% 55%,rgba(255,255,255,0) 22%,rgba(96,14,8,.56) 100%);box-shadow:inset 0 0 210px rgba(255,80,45,.75)}
+body[data-impact="flash"] #world{filter:saturate(.72)}
+body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
+@media (prefers-reduced-motion:reduce){#impact{transition:none}body[data-impact] #world{filter:none}#impact[data-mode="flash"],#impact[data-mode="overlay"]{background:none;box-shadow:inset 0 0 90px rgba(240,140,80,.34)}}
+#debug{position:fixed;left:10px;top:10px;z-index:60;margin:0;padding:8px 10px;font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8f3ec;background:rgba(6,20,26,.78);border:1px solid rgba(150,241,232,.24);border-radius:8px;white-space:pre;pointer-events:none}
+.condition-panel{margin-top:20px;padding:16px;border:1px solid #668b93;border-radius:8px;display:flex;gap:16px;align-items:center;justify-content:space-between}.condition-panel p{font-size:14px;margin:8px 0 0;max-width:48ch}.repair-actions{display:flex;flex-direction:column;gap:8px;min-width:190px}.comfort{border:1px solid #668b93;border-radius:8px;padding:12px 16px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:12px 24px}.comfort legend{padding:0 6px;font-size:14px;color:#e7c697}.comfort label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}.comfort input{width:22px;height:22px;accent-color:#75dce0}.damage-status{font-size:14px;font-weight:700;text-align:right;margin-bottom:8px;color:#ffe1ad;background:#102e37ee;border-radius:4px;padding:4px 8px;text-shadow:none}.comfort input:focus-visible{outline:3px solid #9de3e8;outline-offset:4px}@media(max-width:600px){.condition-panel{flex-direction:column;align-items:stretch}.repair-actions{min-width:0}.comfort{flex-direction:column;gap:4px}.damage-status{font-size:14px;margin-bottom:4px}}
+
+.admin-btn{position:fixed;top:14px;right:14px;z-index:9999;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0b0f12;font-weight:800;font-size:12px;letter-spacing:.05em;padding:8px 14px;border-radius:8px;border:1px solid #fbbf24;cursor:pointer;box-shadow:0 4px 16px rgba(245,158,11,.45);display:flex;align-items:center;gap:6px;font-family:ui-monospace,monospace;pointer-events:auto}
+.admin-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,.65)}
+.admin-modal{position:fixed;inset:0;z-index:10000;background:rgba(7,18,24,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.admin-panel{background:#10242e;border:1px solid #f59e0b;border-radius:12px;width:min(520px,95vw);max-height:90vh;overflow-y:auto;padding:20px;color:#e2e8f0;font-family:ui-sans-serif,system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.8),0 0 30px rgba(245,158,11,.2)}
+.admin-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #203e4c;padding-bottom:12px;margin-bottom:16px}
+.admin-head h3{margin:0;color:#fbbf24;font-size:18px;letter-spacing:.05em}
+.admin-close{background:#1e3a47;border:none;color:#e2e8f0;font-size:16px;width:32px;height:32px;border-radius:6px;cursor:pointer}
+.admin-sec{margin-bottom:16px}
+.admin-sec label{display:block;font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.admin-row{display:flex;flex-wrap:wrap;gap:8px}
+.adm-btn{flex:1 1 calc(50% - 8px);min-width:140px;background:#173644;border:1px solid #2c596d;color:#f1f5f9;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.adm-btn:hover{background:#20485a;border-color:#38bdf8}
+.adm-btn.active{background:#d97706;color:#0b0f12;border-color:#fbbf24;font-weight:700}
+.drift-hud{position:absolute;top:75px;right:24px;text-align:right;pointer-events:none;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:ui-monospace,monospace}
+.drift-badge{display:inline-block;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-weight:900;font-size:12px;letter-spacing:.15em;padding:3px 8px;border-radius:4px;box-shadow:0 0 12px rgba(245,158,11,.6)}
+.drift-score-box{display:flex;align-items:baseline;gap:8px}
+.drift-pts{font-size:32px;font-weight:900;color:#fef08a;text-shadow:0 0 16px rgba(234,179,8,.8),0 2px 4px rgba(0,0,0,.8)}
+.drift-mult{font-size:22px;font-weight:900;color:#38bdf8;background:#0c4a6e;border:1px solid #38bdf8;padding:2px 8px;border-radius:6px;text-shadow:0 0 10px rgba(56,189,248,.8)}
+.drift-bar-wrap{width:140px;height:6px;background:rgba(15,23,42,.8);border:1px solid #475569;border-radius:3px;overflow:hidden}
+.drift-bar{height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#f59e0b);transition:width .05s linear}
+.drift-status{font-size:13px;font-weight:800;letter-spacing:.08em;color:#f8fafc;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+
+/* Modern Minimalist HUD & Virtual Joystick Styles */
+.controls{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:80;display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.joy-zone{pointer-events:auto;width:116px;height:116px;position:relative;touch-action:none;user-select:none}
+.joy-base{width:110px;height:110px;position:absolute;bottom:0;left:0;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.12) 0%,rgba(15,23,42,.7) 100%);border:2px solid rgba(56,189,248,.35);box-shadow:0 0 20px rgba(14,165,233,.2),inset 0 0 16px rgba(0,0,0,.6);display:flex;overflow:hidden;backdrop-filter:blur(8px)}
+.joy-btn{flex:1;height:100%;background:transparent;border:none;color:rgba(186,230,253,.45);font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;min-width:44px;min-height:44px;padding:0;transition:background .15s ease,color .15s ease}
+.joy-btn small{font-size:10px;font-weight:700;margin-top:2px;letter-spacing:.04em}
+.joy-btn.left{border-right:1px solid rgba(56,189,248,.15)}
+.joy-btn:active,.joy-btn[data-active="true"]{background:rgba(56,189,248,.25);color:#38bdf8}
+.joy-stick{position:absolute;top:50%;left:50%;width:48px;height:48px;margin-top:-24px;margin-left:-24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#38bdf8 0%,#0284c7 70%,#0369a1 100%);border:2px solid rgba(255,255,255,.8);box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 16px rgba(56,189,248,.6);pointer-events:none;transform:translate(0,0);transition:transform .08s ease-out;z-index:5}
+.joy-zone.active .joy-stick{transition:none;box-shadow:0 4px 18px rgba(0,0,0,.8),0 0 24px rgba(56,189,248,.9)}
+.pedal-zone{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pedal-aux-row{display:flex;gap:10px;align-items:center}
+.pedal-main-row{display:flex;gap:10px;align-items:flex-end}
+.drive{touch-action:none;user-select:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.3);border-radius:12px;background:rgba(15,30,38,.75);color:#f8fafc;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.5);padding:0;transition:transform .1s ease,box-shadow .1s ease,background .1s ease}
+.drive:active,.drive[data-active="true"]{transform:scale(.96) translateY(2px)}
+.drive small{font-size:11px;font-weight:800;letter-spacing:.04em;margin-top:2px}
+.drive.gas{width:62px;height:86px;border-radius:18px;background:linear-gradient(180deg,rgba(245,158,11,.92),rgba(217,119,6,.92));border-color:rgba(251,191,36,.85);color:#0f172a;font-size:24px;font-weight:900;box-shadow:0 6px 20px rgba(245,158,11,.4)}
+.drive.gas:active,.drive.gas[data-active="true"]{background:linear-gradient(180deg,#fbbf24,#f59e0b);box-shadow:0 2px 10px rgba(245,158,11,.6)}
+.drive.brake{width:52px;height:68px;border-radius:14px;background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.5);color:#fca5a5;font-size:22px;font-weight:900}
+.drive.brake:active,.drive.brake[data-active="true"]{background:rgba(239,68,68,.5);color:#fff;border-color:#ef4444}
+.drive.aux.nitro{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,rgba(6,182,212,.4),rgba(37,99,235,.4));border-color:rgba(56,189,248,.7);color:#38bdf8;font-size:20px;font-weight:900;box-shadow:0 0 14px rgba(6,182,212,.4)}
+.drive.aux.nitro:active,.drive.aux.nitro[data-active="true"]{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;box-shadow:0 0 24px rgba(6,182,212,.8)}
+.drive.aux.drift{width:48px;height:48px;border-radius:50%;background:rgba(100,116,139,.25);border-color:rgba(148,163,184,.4);color:#e2e8f0;font-size:18px;font-weight:800}
+.drive.aux.drift:active,.drive.aux.drift[data-active="true"]{background:rgba(148,163,184,.5);color:#fff;border-color:#f1f5f9}
+
+/* Refined Minimalist HUD */
+.top{position:absolute;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:25;pointer-events:none}
+.district{background:rgba(10,26,34,.75);backdrop-filter:blur(8px);border-radius:18px;border:1px solid rgba(239,189,124,.3);border-left:3px solid #efbd7c;padding:5px 12px;display:flex;align-items:baseline;gap:6px}
+.district small{font-size:11px;letter-spacing:.06em;color:#94a3b8}
+.district strong{font-size:14px;color:#f8fafc;font-weight:800}
+.hud-actions{display:flex;gap:6px;align-items:center;pointer-events:auto;margin-right:88px}
+.icon{width:36px;height:36px;border-radius:50%;background:rgba(10,26,34,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;color:#f8fafc;font-size:15px;padding:0;cursor:pointer}
+.icon:hover{background:rgba(30,58,71,.85);border-color:#38bdf8}
+
+.admin-btn{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:9999;background:rgba(245,158,11,.18);backdrop-filter:blur(10px);color:#fbbf24;font-weight:800;font-size:11px;letter-spacing:.06em;padding:7px 12px;border-radius:18px;border:1px solid rgba(251,191,36,.45);cursor:pointer;box-shadow:0 2px 10px rgba(245,158,11,.25);display:flex;align-items:center;gap:4px;font-family:ui-monospace,monospace;pointer-events:auto;transition:all .2s ease}
+.admin-btn:hover{background:rgba(245,158,11,.32);box-shadow:0 4px 16px rgba(245,158,11,.45);transform:translateY(-1px)}
+
+.race-panel{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(10,24,32,.75);backdrop-filter:blur(10px);border:1px solid rgba(113,139,136,.35);border-radius:20px;padding:5px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px rgba(0,0,0,.5);pointer-events:none;z-index:20;white-space:nowrap;width:auto}
+.race-panel small{font-size:10px;letter-spacing:.08em;color:#94a3b8;font-weight:700}
+#timer{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;color:#f8fafc}
+#detail{font-size:11px;color:#cbd5e1}
+#position{font-size:11px;color:#38bdf8;font-weight:700}
+.danger #timer{color:#f87171}
+.race-panel[data-racemode="free"]{background:rgba(10,24,32,.45);border-color:rgba(113,139,136,.2);padding:3px 12px}
+.race-panel[data-racemode="free"] #raceTitle{display:none}
+.race-panel[data-racemode="free"] #timer{font-size:13px;color:#fbbf24}
+.race-panel[data-racemode="free"] #detail{font-size:10px;color:#94a3b8}
+
+.route{position:absolute;top:80px;left:50%;transform:translateX(-50%);text-align:center;border:1px solid rgba(100,143,149,.35);border-radius:12px;background:rgba(17,49,59,.72);backdrop-filter:blur(8px);padding:4px 12px;min-width:76px;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;z-index:15}
+.route b{font-size:22px;line-height:1;display:block;color:#38bdf8}
+.route span{display:block;font-size:12px;font-weight:700;color:#f8fafc}
+.route small{font-size:9px;color:#94a3b8;letter-spacing:.04em}
+
+.toast{position:fixed;z-index:150;left:50%;top:max(56px,calc(env(safe-area-inset-top) + 48px));transform:translateX(-50%);padding:6px 16px;background:rgba(15,23,42,.88);backdrop-filter:blur(12px);border:1px solid rgba(245,158,11,.5);color:#fef08a;font-weight:700;font-size:13px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 15px rgba(245,158,11,.25);max-width:calc(100% - 32px);text-align:center;pointer-events:none;width:max-content}
+
+.map-wrap{position:absolute;bottom:20px;left:20px;text-align:center;pointer-events:none;z-index:20}
+.map-circle{width:116px;height:116px;border:1.5px solid rgba(56,189,248,.4);border-radius:50%;overflow:hidden;background:rgba(10,26,34,.8);box-shadow:0 0 16px rgba(14,165,233,.2)}
+#mapLabel{font-size:10px;letter-spacing:.04em;margin-top:4px;color:#cbd5e1;background:rgba(15,23,42,.7);padding:2px 8px;border-radius:10px;display:inline-block}
+
+.speed{position:absolute;right:20px;bottom:20px;min-width:130px;background:rgba(10,24,32,.75);backdrop-filter:blur(10px);padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 4px 20px rgba(0,0,0,.5);pointer-events:none;z-index:20}
+.damage-status{font-size:10px;font-weight:700;color:#a7f3d0;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.35);border-radius:4px;padding:2px 6px;text-align:center;margin-bottom:4px}
+.speed-row{display:flex;gap:6px;align-items:baseline;justify-content:flex-end}
+#speed{font-size:46px;letter-spacing:-.04em;font-weight:900;line-height:.95;font-variant-numeric:tabular-nums;color:#fff}
+.speed-unit{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#94a3b8}
+#gear{border:1px solid #38bdf8;color:#38bdf8;padding:1px 5px;border-radius:4px;font-weight:800;background:rgba(2,132,199,.2)}
+.bar{height:4px;background:rgba(15,23,42,.8);border-radius:2px;margin-top:6px;overflow:hidden}
+#nitroFill{height:100%;background:linear-gradient(90deg,#06b6d4,#3b82f6);box-shadow:0 0 8px #06b6d4;width:100%}
+.nitro-label{display:flex;justify-content:space-between;font-size:10px;margin-top:3px;color:#cbd5e1}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(226,232,240,.65);background:rgba(15,23,42,.6);backdrop-filter:blur(6px);padding:4px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.06);pointer-events:none;transition:opacity .8s ease;text-align:center}
+
+@media(pointer:coarse),(max-width:700px){
+  body[data-driving=true] .controls{display:flex}
+  .hint{display:none!important}
+  .map-wrap{left:14px;bottom:132px}
+  .map-circle{width:82px;height:82px}
+  .speed{right:14px;bottom:132px;min-width:112px;padding:6px 10px}
+  #speed{font-size:36px}
+}
+@media(max-width:600px){
+  .hud-actions{margin-right:78px}
+  .route{top:72px}
+  .race-panel{top:12px;padding:4px 12px}
+}
+@media(max-height:500px) and (min-width:601px){
+  .map-wrap{bottom:120px;left:14px}
+  .map-circle{width:76px;height:76px}
+  .speed{bottom:120px;right:14px;min-width:108px;padding:5px 8px}
+  #speed{font-size:32px}
+  .controls{bottom:8px}
+  .joy-zone{width:96px;height:96px}
+  .joy-base{width:92px;height:92px}
+  .drive.gas{height:72px;width:54px}
+  .drive.brake{height:56px;width:46px}
+}
+
+</style></head><body data-driving="false"><button id="adminBtn" class="admin-btn" aria-label="Yönetici ve Test Paneli">⚡ ADMIN</button>
+<div id="adminModal" class="admin-modal" hidden>
+  <div class="admin-panel">
+    <div class="admin-head">
+      <h3>⚡ ADMIN / TEST MODU</h3>
+      <button id="adminClose" class="admin-close" aria-label="Kapat">✕</button>
+    </div>
+    <div class="admin-grid">
+      <div class="admin-sec">
+        <label>💰 Para ve Kredi</label>
+        <div class="admin-row">
+          <button id="admAdd100k" class="adm-btn">+100.000 Kredi</button>
+          <button id="admAdd1m" class="adm-btn">+1.000.000 Kredi</button>
+        </div>
+      </div>
+      <div class="admin-sec">
+        <label>🚗 Araçlar ve Modifiye</label>
+        <div class="admin-row">
+          <button id="admUnlockAll" class="adm-btn">Tüm Araçları Aç</button>
+          <button id="admMaxTune" class="adm-btn">Maksimum Modifiye (T3)</button>
+        </div>
+      </div>
+      <div class="admin-sec">
+        <label>🛡️ Fizik ve Hileler</label>
+        <div class="admin-row">
+          <button id="admGodMode" class="adm-btn">Ölümsüzlük (God): KAPALI</button>
+          <button id="admInfNitro" class="adm-btn">Sınırsız Nitro: KAPALI</button>
+          <button id="admDriftProtect" class="adm-btn active">Drift Koruma: AÇIK</button>
+        </div>
+      </div>
+      <div class="admin-sec">
+        <label>🔥 Polis Isı (Heat) Seviyesi</label>
+        <div class="admin-row">
+          <button class="adm-btn adm-heat" data-heat="0">0 (Sakin)</button>
+          <button class="adm-btn adm-heat" data-heat="2">2 (Devriye)</button>
+          <button class="adm-btn adm-heat" data-heat="5">5 (Maksimum)</button>
+        </div>
+      </div>
+      <div class="admin-sec">
+        <label>🏁 Bölüm ve Pist Işınlanma</label>
+        <div class="admin-row">
+          <button class="adm-btn adm-warp" data-warp="0">B1: Kızıl Liman</button>
+          <button class="adm-btn adm-warp" data-warp="1">B2: Bakır Hat</button>
+          <button class="adm-btn adm-warp" data-warp="2">B3: Çam Sırtı</button>
+          <button class="adm-btn adm-warp" data-warp="3">B4: Tersane Koyu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><canvas id="world" aria-label="Üç boyutlu şehirde sürüş"></canvas><div class="shade"></div><div id="impact" aria-hidden="true"></div><pre id="debug" aria-hidden="true" hidden></pre>
+<div id="hud" class="hud" hidden>
+<div id="driftHUD" class="drift-hud" hidden>
+  <div class="drift-badge">DRIFT</div>
+  <div class="drift-score-box">
+    <span id="driftPts" class="drift-pts">+0</span>
+    <span id="driftMult" class="drift-mult">x1</span>
+  </div>
+  <div class="drift-bar-wrap">
+    <div id="driftBar" class="drift-bar"></div>
+  </div>
+  <div id="driftStatus" class="drift-status">İYİ AÇI</div>
+</div><div class="top"><div class="district"><small>KIYI / SEKTÖR <span id="sector">02</span></small><strong id="district">BAKIR HAT</strong></div><div class="hud-actions"><button id="sound" class="icon" aria-label="Sesi aç veya kapat">♪</button><button id="full" class="icon" aria-label="Tam ekran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button id="pauseOpen" class="icon" aria-label="Duraklat">Ⅱ</button></div></div><div id="racePanel" class="race-panel"><small id="raceTitle">SERBEST GEZİNTİ</small><div id="timer">ŞEHİR SENİN</div><div id="detail">0 KREDİ · 3 BÖLGE</div><div id="position" hidden></div></div><div id="route" class="route" hidden><b id="arrow">↑</b><span id="distance">60 m</span><small>SONRAKİ KAPI</small></div><div class="map-wrap"><div class="map-circle"><canvas id="map" width="356" height="356" aria-label="Şehir, rota, araç ve rozet haritası"></canvas></div><div id="mapLabel">ROZET 0 / 12</div></div><div class="speed"><div id="damageText" class="damage-status">TEMİZ · 0%</div><div class="speed-row"><output id="speed">000</output><div class="speed-unit"><span id="gear">N</span><span>KM/H</span></div></div><div class="bar"><div id="nitroFill"></div></div><div class="nitro-label"><span id="nitroState">NİTRO</span><span id="nitroText">100%</span></div></div><div class="hint">WASD sür · SPACE el freni<br>SHIFT nitro · R yola dön</div></div>
+<div id="controls" class="controls" hidden>
+  <div id="joystickZone" class="joy-zone">
+    <div id="joyBase" class="joy-base">
+      <button class="drive joy-btn left" data-input="left" aria-label="Sola dön">←<small>SOL</small></button>
+      <button class="drive joy-btn right" data-input="right" aria-label="Sağa dön">→<small>SAĞ</small></button>
+      <div id="joyStick" class="joy-stick"></div>
+    </div>
+  </div>
+  <div class="pedal-zone">
+    <div class="pedal-aux-row">
+      <button class="drive aux drift" data-input="handbrake" aria-label="El freni">〰<small>EL</small></button>
+      <button class="drive aux nitro" data-input="nitro" aria-label="Nitro">ϟ<small>N₂O</small></button>
+    </div>
+    <div class="pedal-main-row">
+      <button class="drive brake" data-input="brake" aria-label="Fren veya geri">↓<small>FREN</small></button>
+      <button class="drive gas" data-input="throttle" aria-label="Gaz">↑<small>GAZ</small></button>
+    </div>
+  </div>
+</div><div id="countdown" class="countdown" hidden>3</div><div id="toast" class="toast" role="status" hidden></div>
+<section id="menu" class="overlay menu" aria-label="Ana menü"><div class="menu-inner"><div class="eyebrow">AÇIK ŞEHİR / ARCADE YARIŞ</div><h1>KIYI <span class="edition">02</span></h1><p class="tagline">Bir şehir. Kendi rotan.</p><div id="modeGrid" class="modes"></div><div class="settings"><span id="modeNote">12 rozetin izini sür.</span><label id="tierWrap" hidden>LİG <select id="raceTier" aria-label="Yarış ligi"><option value="1">Tier 1 · Sokak</option><option value="2">Tier 2 · Gece Yarı-Pro</option><option value="3">Tier 3 · Outlaw</option></select></label><label id="lapWrap" hidden>TUR <select id="laps" aria-label="Tur sayısı"><option>2</option><option>3</option><option>4</option></select></label><label>GRAFİK <select id="quality" aria-label="Grafik kalitesi"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label></div><div class="actions"><button id="play" class="primary"><span>SÜRÜŞE BAŞLA</span><span>↗</span></button><button id="garageOpen">GARAJ</button></div><div class="meta"><span id="carName">PHOENIX 455 '71</span><b><span id="coins">0</span> KREDİ · <span id="rep">0</span> REP</b></div><button class="goal-summary" id="goalsOpen" aria-label="Hedefler ve ödüller">HEDEFLER</button><div class="note"><span>Tek oyunculu · Çevrimdışı</span><span id="saveStatus">Bu tarayıcıda yerel kayıt</span></div></div><div class="scene-label"><small>KIYI ŞEHRİ / 3 BÖLGE</small><strong>Bakır Hat</strong><p>Bir sonraki virajda başka bir hikâye.</p></div></section>
+<section id="garage" class="overlay" hidden aria-label="Garaj"><div class="panel garage"><div class="garage-head"><div><div class="caps">KOLEKSİYONUN</div><h2>Garaj</h2><p id="wallet">0 kredi</p></div><button class="icon" id="garageClose" aria-label="Garajı kapat">×</button></div><p class="preview-tip">Modelleri çevirmek için üzerlerinde sürükle.</p><div id="cars" class="cars"></div><div class="garage-tools"><div id="paints" class="paints"><span>RENK</span></div><div class="upgrade"><span id="level">MOTOR / SEVİYE 0 / 3</span><button id="upgrade" class="primary">YÜKSELT · 150</button></div></div><section class="condition-panel" aria-label="Araç kondisyonu"><div><strong id="condition">TEMİZ</strong><p id="conditionNote"></p></div><div class="repair-actions"><button id="repair">TAM ONARIM</button><button id="assistRepair" hidden>KISMİ YOL DESTEĞİ · ÜCRETSİZ</button></div></section><fieldset class="comfort"><legend>Sürüş geri bildirimi</legend><label><input id="reduceVfx" type="checkbox"> Azaltılmış efektler</label><label><input id="hapticsSetting" type="checkbox"> Titreşim</label><label>Kamera sarsıntısı <select id="shakeSetting"><option value="0">Kapalı</option><option value="0.5">Az</option><option value="1">Normal</option></select></label></fieldset><div class="garage-note">Tüm krediler oyun içidir. Satın alma veya hesap gerekmez. Gelişim yalnız bu tarayıcıda saklanır.</div></div></section>
+<section id="goals" class="overlay" hidden aria-label="Hedefler ve ödüller"><div class="panel goals-panel"><div class="garage-head"><div><div class="caps">BİR SONRAKİ HEDEFİN</div><h2>Şehir ligi</h2><p>Topla. Yarış. Yeni araçlarını aç.</p></div><button id="goalsClose" class="icon" aria-label="Hedefleri kapat">×</button></div><div id="goalList"></div><div class="save-actions"><button id="exportSave">KAYDI DIŞA AKTAR</button><button id="importSave">KAYDI İÇE AKTAR</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><p class="garage-note">Ödüller bir kez alınır. Kayıt dosyası cihazlar arasında elle taşınabilir.</p></div></section>
+<section id="pause" class="overlay" hidden aria-label="Duraklatıldı"><div class="panel"><div class="caps">BİR NEFES ARASI</div><h2>Şehir bekler.</h2><p>Sürüş ve yarış saati duraklatıldı.</p><div class="stack"><button id="resume" class="primary">SÜRÜŞE DÖN</button><button id="forfeit" style="background:#402020;border-color:#b44d42;color:#ffd7d2">PES ET / GÜVENLİ ÇEKİLME</button><button id="reset">YOLA DÖN · R</button><button id="quit">YARIŞI BIRAK / ANA MENÜ</button></div></div></section>
+<section id="result" class="overlay" hidden aria-label="Yarış sonucu"><div class="panel"><div class="caps" id="resultKicker">ROTA TAMAMLANDI</div><h2 id="resultTitle">ROTA SENİN.</h2><p id="resultMsg"></p><div class="stats"><div><small>TOPLAM SÜRE</small><strong id="resultTime">00:00.00</strong></div><div><small id="rewardLabel">NET KAZANÇ</small><strong id="reward">+0</strong></div><div><small>BRÜT ÖDÜL / TAMİR</small><strong id="resultBreakdown" style="font-size:18px;color:#bad3d4">+0 / -0</strong></div><div><small>KAZANILAN İTİBAR</small><strong id="resultRep" style="font-size:18px;color:#96f1e8">+0 REP</strong></div></div><div class="stack"><button id="retry" class="primary">YENİDEN YARIŞ</button><button id="resultClose">ANA MENÜ</button></div></div></section>
+<section id="fatal" class="overlay" hidden aria-label="Oyun açılamadı"><div class="panel"><div class="caps">3B GÖRÜNÜM AÇILAMADI</div><h2>Bir tarayıcı değişikliği.</h2><p id="errorText">Güncel Chrome veya Edge ile aç.</p><button id="reload" class="primary">YENİDEN YÜKLE</button></div></section><div id="announce" class="sr" aria-live="polite"></div><noscript>Oynamak için JavaScript açık olmalıdır.</noscript>
+<!--SCRIPTS--></body></html>

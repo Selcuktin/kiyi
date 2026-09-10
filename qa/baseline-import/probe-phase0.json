@@ -1,0 +1,254 @@
+{
+  "wiring": {
+    "impactLayer": true,
+    "impactPointerEvents": "none",
+    "impactIdleOpacity": "0",
+    "debugLayer": true,
+    "feedbackModule": true,
+    "saveVersion": 2,
+    "collisionTypes": [
+      "VEHICLE_VEHICLE",
+      "VEHICLE_STATIC",
+      "VEHICLE_TRAFFIC",
+      "VEHICLE_WORLD"
+    ],
+    "particleCapacity": null
+  },
+  "free": {
+    "frameCount": 35,
+    "avgMs": 133.33,
+    "p95Ms": 316.6,
+    "maxMs": 350,
+    "drawsPerFrame": 15,
+    "totalBuffers": 13,
+    "bufferBytes": 2606604,
+    "heap": 10
+  },
+  "freeSnap": {
+    "stats": {
+      "draws": 14,
+      "triangles": 23317,
+      "particles": 0,
+      "spawned": 0,
+      "dropped": 0
+    },
+    "damage": {
+      "state": "NONE",
+      "stateIndex": 0,
+      "total": 0,
+      "impacts": 0,
+      "zones": {
+        "FRONT": 0,
+        "REAR": 0,
+        "LEFT": 0,
+        "RIGHT": 0,
+        "ENGINE": 0,
+        "SUSPENSION": 0,
+        "STEERING": 0,
+        "BODY": 0
+      }
+    },
+    "debugText": "FPS 15   FRAME 116.70 ms\nSPEED 74 km/h   NITRO 100%\nPOS 5.0 / 120.2   BAKIR HAT\nSURFACE ASPHALT   RACE free running\nDAMAGE NONE 0/100   HITS 0   RECOVER 0.00s\nDRAWS 14   TRIS 23317   PARTICLES 0\nLAST -",
+    "debugVisible": true
+  },
+  "liveCollision": {
+    "found": true,
+    "peakScreenMode": "flash",
+    "maxParticles": 42,
+    "drawsPerFrame": 18,
+    "contacts": [
+      {
+        "type": "VEHICLE_STATIC",
+        "severity": 3,
+        "severityName": "HEAVY",
+        "zone": "FRONT",
+        "retention": 0.262538678692506,
+        "approachSpeed": 24.453606341919496,
+        "damage": 41.48287065041599
+      }
+    ],
+    "damage": {
+      "state": "MEDIUM",
+      "stateIndex": 2,
+      "total": 41.48287065041599,
+      "impacts": 1,
+      "zones": {
+        "FRONT": 41.48287065041599,
+        "REAR": 0,
+        "LEFT": 0,
+        "RIGHT": 0,
+        "ENGINE": 29.038009455291192,
+        "SUSPENSION": 0,
+        "STEERING": 20.741435325207995,
+        "BODY": 24.88972239024959
+      }
+    },
+    "feedbackLog": [
+      "COLLISION_HEAVY",
+      "COLLISION"
+    ]
+  },
+  "afterImpact": {
+    "drawsPerFrame": 18,
+    "stats": {
+      "draws": 17,
+      "triangles": 23367,
+      "particles": 21,
+      "spawned": 49,
+      "dropped": 0
+    },
+    "damage": {
+      "state": "MEDIUM",
+      "stateIndex": 2,
+      "total": 44.017912395752774,
+      "impacts": 2,
+      "zones": {
+        "FRONT": 44.017912395752774,
+        "REAR": 0,
+        "LEFT": 0,
+        "RIGHT": 0,
+        "ENGINE": 30.812538677026943,
+        "SUSPENSION": 0,
+        "STEERING": 20.741435325207995,
+        "BODY": 26.41074743745166
+      }
+    },
+    "shakeActive": true,
+    "feedbackLog": [
+      "COLLISION_HEAVY",
+      "COLLISION",
+      "COLLISION_LIGHT",
+      "COLLISION"
+    ],
+    "audioShots": 4,
+    "recovery": 0.8333333333333333,
+    "scrape": 0,
+    "heap": 10
+  },
+  "circuit": {
+    "frameCount": 127,
+    "avgMs": 141.99,
+    "p95Ms": 266.7,
+    "maxMs": 500,
+    "drawsPerFrame": 33,
+    "totalBuffers": 22,
+    "bufferBytes": 2953932,
+    "heap": 10
+  },
+  "circuitSnap": {
+    "stats": {
+      "draws": 32,
+      "triangles": 29559,
+      "particles": 0,
+      "spawned": 0,
+      "dropped": 0
+    },
+    "position": 4,
+    "damage": {
+      "state": "NONE",
+      "stateIndex": 0,
+      "total": 0,
+      "impacts": 0,
+      "zones": {
+        "FRONT": 0,
+        "REAR": 0,
+        "LEFT": 0,
+        "RIGHT": 0,
+        "ENGINE": 0,
+        "SUSPENSION": 0,
+        "STEERING": 0,
+        "BODY": 0
+      }
+    },
+    "rivals": [
+      {
+        "name": "MARTI",
+        "speed": 13.3
+      },
+      {
+        "name": "AKINTI",
+        "speed": 13.3
+      },
+      {
+        "name": "FENER",
+        "speed": 13.3
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "entrySpeed": 10,
+      "impacts": 5,
+      "firstImpact": [
+        10,
+        6.04
+      ],
+      "firstLossPct": -39.6,
+      "endSpeed": 8.4,
+      "damage": "MEDIUM",
+      "damageTotal": 55.8,
+      "recoverySeconds": 2.33,
+      "scrape": 0
+    },
+    {
+      "entrySpeed": 20,
+      "impacts": 5,
+      "firstImpact": [
+        20,
+        4.41
+      ],
+      "firstLossPct": -78,
+      "endSpeed": 7.36,
+      "damage": "HEAVY",
+      "damageTotal": 77.3,
+      "recoverySeconds": 2.77,
+      "scrape": 0
+    },
+    {
+      "entrySpeed": 30,
+      "impacts": 3,
+      "firstImpact": [
+        30,
+        2.98
+      ],
+      "firstLossPct": -90.1,
+      "endSpeed": 4.37,
+      "damage": "TOTALLED",
+      "damageTotal": 86.5,
+      "recoverySeconds": 2.13,
+      "scrape": 0
+    },
+    {
+      "entrySpeed": 40,
+      "impacts": 3,
+      "firstImpact": [
+        40,
+        3.97
+      ],
+      "firstLossPct": -90.1,
+      "endSpeed": 5.02,
+      "damage": "TOTALLED",
+      "damageTotal": 100,
+      "recoverySeconds": 2.03,
+      "scrape": 0
+    },
+    {
+      "entrySpeed": 55,
+      "impacts": 2,
+      "firstImpact": [
+        55,
+        5.47
+      ],
+      "firstLossPct": -90.1,
+      "endSpeed": 8.15,
+      "damage": "TOTALLED",
+      "damageTotal": 100,
+      "recoverySeconds": 2.02,
+      "scrape": 0
+    }
+  ],
+  "pool": {
+    "heapBeforeMb": 10
+  },
+  "logs": []
+}

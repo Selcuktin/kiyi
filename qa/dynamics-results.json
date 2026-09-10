@@ -1,0 +1,252 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Separated or vertically disjoint cars never collide",
+      "pass": true
+    },
+    {
+      "name": "Equal-velocity convoy causes no damage or momentum change",
+      "pass": true
+    },
+    {
+      "name": "Rear push transfers momentum to stationary target without energy creation",
+      "pass": true
+    },
+    {
+      "name": "Separating actors do not gain speed or damage",
+      "pass": true
+    },
+    {
+      "name": "Overlapping centres remain finite and positional correction is capped",
+      "pass": true
+    },
+    {
+      "name": "Thirty-two oriented moving-vehicle scenarios conserve linear momentum and dissipate energy",
+      "pass": true
+    },
+    {
+      "name": "Repeated overlap resolution alone cannot accelerate the pair",
+      "pass": true
+    },
+    {
+      "name": "Pair collision is deterministic",
+      "pass": true
+    },
+    {
+      "name": "Shared-physics rivals complete 2 ordered laps with live traffic",
+      "pass": true
+    },
+    {
+      "name": "Shared-physics rivals complete 3 ordered laps with live traffic",
+      "pass": true
+    },
+    {
+      "name": "Shared-physics rivals complete 4 ordered laps with live traffic",
+      "pass": true
+    },
+    {
+      "name": "Physical input AI brakes for a blocking player instead of teleporting",
+      "pass": true
+    },
+    {
+      "name": "Render interpolation does not move physics or allocate a replacement view",
+      "pass": true
+    }
+  ],
+  "matrix": [
+    {
+      "kmh": 20,
+      "angle": 0,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 23726.851851851854
+    },
+    {
+      "kmh": 20,
+      "angle": 15,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 22232.719416781398
+    },
+    {
+      "kmh": 20,
+      "angle": 30,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 18150.67369093231
+    },
+    {
+      "kmh": 20,
+      "angle": 45,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 12574.495530012773
+    },
+    {
+      "kmh": 20,
+      "angle": 60,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 6998.317369093232
+    },
+    {
+      "kmh": 20,
+      "angle": 90,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 1422.1392081736908
+    },
+    {
+      "kmh": 20,
+      "angle": 135,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 12574.49553001277
+    },
+    {
+      "kmh": 20,
+      "angle": 180,
+      "energyBefore": 23726.851851851854,
+      "energyAfter": 23726.851851851854
+    },
+    {
+      "kmh": 50,
+      "angle": 0,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 148292.82407407407
+    },
+    {
+      "kmh": 50,
+      "angle": 15,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 138954.49635488374
+    },
+    {
+      "kmh": 50,
+      "angle": 30,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 113441.71056832698
+    },
+    {
+      "kmh": 50,
+      "angle": 45,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 78590.59706257984
+    },
+    {
+      "kmh": 50,
+      "angle": 60,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 43739.48355683272
+    },
+    {
+      "kmh": 50,
+      "angle": 90,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 8888.370051085574
+    },
+    {
+      "kmh": 50,
+      "angle": 135,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 78590.59706257982
+    },
+    {
+      "kmh": 50,
+      "angle": 180,
+      "energyBefore": 148292.82407407407,
+      "energyAfter": 148292.82407407407
+    },
+    {
+      "kmh": 100,
+      "angle": 0,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 593171.2962962963
+    },
+    {
+      "kmh": 100,
+      "angle": 15,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 555817.985419535
+    },
+    {
+      "kmh": 100,
+      "angle": 30,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 453766.8422733079
+    },
+    {
+      "kmh": 100,
+      "angle": 45,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 314362.38825031935
+    },
+    {
+      "kmh": 100,
+      "angle": 60,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 174957.93422733087
+    },
+    {
+      "kmh": 100,
+      "angle": 90,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 35553.4802043423
+    },
+    {
+      "kmh": 100,
+      "angle": 135,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 314362.3882503193
+    },
+    {
+      "kmh": 100,
+      "angle": 180,
+      "energyBefore": 593171.2962962963,
+      "energyAfter": 593171.2962962963
+    },
+    {
+      "kmh": 220,
+      "angle": 0,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 2870949.0740740737
+    },
+    {
+      "kmh": 220,
+      "angle": 15,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 2690159.0494305487
+    },
+    {
+      "kmh": 220,
+      "angle": 30,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 2196231.51660281
+    },
+    {
+      "kmh": 220,
+      "angle": 45,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 1521513.9591315454
+    },
+    {
+      "kmh": 220,
+      "angle": 60,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 846796.4016602812
+    },
+    {
+      "kmh": 220,
+      "angle": 90,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 172078.84418901656
+    },
+    {
+      "kmh": 220,
+      "angle": 135,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 1521513.9591315447
+    },
+    {
+      "kmh": 220,
+      "angle": 180,
+      "energyBefore": 2870949.0740740737,
+      "energyAfter": 2870949.0740740737
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Speed loss stays inside the §8.13 band for every severity tier",
+      "pass": true
+    },
+    {
+      "name": "A light tap keeps the car driveable instead of killing all speed",
+      "pass": true
+    },
+    {
+      "name": "Severity never falls as approach speed rises",
+      "pass": true
+    },
+    {
+      "name": "A receding surface produces no impact, no damage and no event (§7.3)",
+      "pass": true
+    },
+    {
+      "name": "A parallel surface scrapes instead of hitting (§7.3 zero approach)",
+      "pass": true
+    },
+    {
+      "name": "collideWith uses relative velocity, not absolute speed (§7.3)",
+      "pass": true
+    },
+    {
+      "name": "Mass ratio decides how much a rival impact hurts (§8.3)",
+      "pass": true
+    },
+    {
+      "name": "Each collision type uses its own coefficient (§8.2)",
+      "pass": true
+    },
+    {
+      "name": "Traffic contact keeps more speed than an identical wall hit (§8.2)",
+      "pass": true
+    },
+    {
+      "name": "A square head-on hit adds no rotation, a glancing hit does (§8.1)",
+      "pass": true
+    },
+    {
+      "name": "Sustained wall contact resolves as one impact plus a scrape, not an impact per frame",
+      "pass": true
+    },
+    {
+      "name": "Sliding along a wall raises the scrape level without registering an impact",
+      "pass": true
+    },
+    {
+      "name": "Impact direction maps to the right damage zone (§8.4)",
+      "pass": true
+    },
+    {
+      "name": "Zone damage propagates to the mechanical components (§8.6)",
+      "pass": true
+    },
+    {
+      "name": "Low-speed wall scraping never totals the car (§8.5)",
+      "pass": true
+    },
+    {
+      "name": "Damage state only walks upward during a race (§7.10)",
+      "pass": true
+    },
+    {
+      "name": "Respawning mid-race keeps the damage, restarting clears it (§7.10)",
+      "pass": true
+    },
+    {
+      "name": "A totalled car cuts power until the recovery window ends (§8.8)",
+      "pass": true
+    },
+    {
+      "name": "Repair tiers behave as specified (§8.11)",
+      "pass": true
+    },
+    {
+      "name": "§25 collision matrix leaves physics stable and the car recoverable",
+      "pass": true
+    },
+    {
+      "name": "Collision constants match the directive",
+      "pass": true
+    },
+    {
+      "name": "Every car declares a mass so rival impacts can be weighed (§7.3)",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-09-10T13:07:36.860Z",
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Scenario 1: Racing line apex tracking during high-speed corners",
+      "pass": true
+    },
+    {
+      "name": "Scenario 2: AI rival holds racing line and blocks drafting player behind",
+      "pass": true
+    },
+    {
+      "name": "Scenario 3: Retaliation and rage state trigger upon collision impact",
+      "pass": true
+    },
+    {
+      "name": "Scenario 4: High-speed cornering oversteer mistake model with self-recovery",
+      "pass": true
+    },
+    {
+      "name": "Scenario 5: Dynamic traffic lane changes between outer and inner lanes",
+      "pass": true
+    },
+    {
+      "name": "Scenario 6: Traffic intersection yielding at city road grid coordinates",
+      "pass": true
+    },
+    {
+      "name": "Scenario 7: Heat point accumulation and level multipliers (0..5)",
+      "pass": true
+    },
+    {
+      "name": "Scenario 8: High Heat victory multiplier scales gross rewards and records career stats",
+      "pass": true
+    },
+    {
+      "name": "Scenario 9: Busted at high heat zeroes gross rewards, cuts REP to 25% and applies towing fee",
+      "pass": true
+    },
+    {
+      "name": "Scenario 10: 14-actor simulation step benchmark completes in < 1.2 ms per frame",
+      "pass": true
+    }
+  ]
+}

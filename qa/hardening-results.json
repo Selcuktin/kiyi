@@ -1,0 +1,90 @@
+{
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "name": "v1, v2 and exported v3 import through the actual Progress API",
+      "pass": true
+    },
+    {
+      "name": "v2 migrates to v3 without losing settings, currency or fleet",
+      "pass": true
+    },
+    {
+      "name": "Rejected import is atomic and does not mutate valid current state",
+      "pass": true
+    },
+    {
+      "name": "Future live save cannot be overwritten by collect or manual save",
+      "pass": true
+    },
+    {
+      "name": "Recovery does not replace valid backup with corrupted live bytes",
+      "pass": true
+    },
+    {
+      "name": "Unsupported future backup also remains protected",
+      "pass": true
+    },
+    {
+      "name": "Corrupt unrecoverable live payload is quarantined before overwrite",
+      "pass": true
+    },
+    {
+      "name": "Full storage preserves old live and backup values",
+      "pass": true
+    },
+    {
+      "name": "Condition survives save, sanitize, switch and reload without cross-car damage",
+      "pass": true
+    },
+    {
+      "name": "Totalled state at 70+ survives persistence instead of downgrading",
+      "pass": true
+    },
+    {
+      "name": "Malicious or nonfinite condition is bounded and never NaN",
+      "pass": true
+    },
+    {
+      "name": "Damage rejects invalid zones, infinities and negatives",
+      "pass": true
+    },
+    {
+      "name": "Paid repair exact cost, no duplicate charge and no negative balance",
+      "pass": true
+    },
+    {
+      "name": "Starter recovery never creates credits or fully repairs and cannot repeat at medium",
+      "pass": true
+    },
+    {
+      "name": "Assist cannot repair another car or bypass an affordable paid repair",
+      "pass": true
+    },
+    {
+      "name": "Engine damage reduces measured acceleration",
+      "pass": true
+    },
+    {
+      "name": "Body damage increases coast-down drag",
+      "pass": true
+    },
+    {
+      "name": "Steering component reduces response but does not lock control",
+      "pass": true
+    },
+    {
+      "name": "Suspension component lowers grip alignment speed",
+      "pass": true
+    },
+    {
+      "name": "Totalled cannot regain engine power, nitro or reverse after recovery ends",
+      "pass": true
+    },
+    {
+      "name": "Localized deformation keeps valid topology and does not mutate clean mesh",
+      "pass": true
+    }
+  ]
+}

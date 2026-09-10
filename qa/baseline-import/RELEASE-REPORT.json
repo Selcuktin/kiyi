@@ -1,0 +1,14 @@
+{
+  "version": "kiyi-2.0.0",
+  "core_checks": 30,
+  "v2_physics_camera_ai_checks": 15,
+  "browser_regression_checks": 15,
+  "all_passed": true,
+  "environment": "Linux Chromium / SwiftShader; Windows and physical devices not tested",
+  "notes": [
+    "Real keyboard and CDP touch inputs. Finish/reward flows use controlled spatial fixtures. Gamepad is mocked.",
+    "New AI completes ordered 2, 3 and 4 lap races in deterministic simulation.",
+    "Nitro exhaustion lock, release deceleration, fixed camera projection and render interpolation unit tests pass.",
+    "Earlier interactive development checks covered full nitro depletion, live camera coordinate samples, goal claims, save export/import and preview rotation."
+  ]
+}

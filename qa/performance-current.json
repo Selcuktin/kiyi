@@ -1,0 +1,3657 @@
+{
+  "method": "1280x800 low quality. 90 render callbacks with actual WebGL draws per scenario (polling RAF callbacks excluded). Chrome SwiftShader software graphics. JS callback duration includes synchronous driver work; not separate GPU time. No device FPS certification.",
+  "builds": {
+    "baseline": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "free": {
+        "bufferAllocBytes": 2606604,
+        "stats": {
+          "draws": 13,
+          "triangles": 23309,
+          "particles": 0,
+          "spawned": 0,
+          "dropped": 0
+        }
+      },
+      "circuit": {
+        "bufferAllocBytes": 2953932,
+        "stats": {
+          "draws": 32,
+          "triangles": 29559,
+          "particles": 0,
+          "spawned": 0,
+          "dropped": 0
+        }
+      }
+    },
+    "candidate": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+      "version": "WebGL 1.0 (OpenGL ES 2.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "free": {
+        "bufferAllocBytes": 2837292,
+        "stats": {
+          "draws": 20,
+          "triangles": 25464,
+          "particles": 0,
+          "spawned": 0,
+          "dropped": 0
+        }
+      },
+      "circuit": {
+        "bufferAllocBytes": 3184620,
+        "stats": {
+          "draws": 40,
+          "triangles": 31734,
+          "particles": 0,
+          "spawned": 0,
+          "dropped": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 0,
+      "timestamp": 2091.9,
+      "callbackMs": 113.69999999999709,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4136233
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 1,
+      "timestamp": 2191.9,
+      "callbackMs": 2.1999999999970896,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4223021
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 2,
+      "timestamp": 2208.6,
+      "callbackMs": 0.19999999999708962,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4248893
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 3,
+      "timestamp": 2225.3,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4267201
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 4,
+      "timestamp": 2508.6,
+      "callbackMs": 0.8000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4349953
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 5,
+      "timestamp": 2675.3,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4419017
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 6,
+      "timestamp": 2808.6,
+      "callbackMs": 0.6000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4487929
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 7,
+      "timestamp": 2941.9,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4556965
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 8,
+      "timestamp": 3258.6,
+      "callbackMs": 0.8000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4627753
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 9,
+      "timestamp": 3291.9,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4664869
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 10,
+      "timestamp": 3425.2,
+      "callbackMs": 0.5999999999912689,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4733681
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 11,
+      "timestamp": 3591.9,
+      "callbackMs": 3.8000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4819481
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 12,
+      "timestamp": 3725.2,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4847325
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 13,
+      "timestamp": 3858.6,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4875169
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 14,
+      "timestamp": 4025.3,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4903025
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 15,
+      "timestamp": 4175.3,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4930869
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 16,
+      "timestamp": 4325.2,
+      "callbackMs": 0.6999999999970896,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4958701
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 17,
+      "timestamp": 4475.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 4986545
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 18,
+      "timestamp": 4625.2,
+      "callbackMs": 0.5999999999912689,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5018317
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 19,
+      "timestamp": 4775.2,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5041873
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 20,
+      "timestamp": 4925.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5065397
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 21,
+      "timestamp": 5058.5,
+      "callbackMs": 0.6999999999970896,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5088921
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 22,
+      "timestamp": 5208.5,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5112445
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 23,
+      "timestamp": 5358.5,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5135969
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 24,
+      "timestamp": 5491.8,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5159493
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 25,
+      "timestamp": 5641.8,
+      "callbackMs": 0.6000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5183017
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 26,
+      "timestamp": 5791.8,
+      "callbackMs": 0.8000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5207217
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 27,
+      "timestamp": 5925.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5230237
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 28,
+      "timestamp": 6075.1,
+      "callbackMs": 0.3000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5253257
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 29,
+      "timestamp": 6225.1,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5276313
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 30,
+      "timestamp": 6375.2,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5303229
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 31,
+      "timestamp": 6525.1,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5327097
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 32,
+      "timestamp": 6658.4,
+      "callbackMs": 2,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5350117
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 33,
+      "timestamp": 6808.4,
+      "callbackMs": 0.3000000000029104,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5373765
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 34,
+      "timestamp": 6958.4,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5396797
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 35,
+      "timestamp": 7091.8,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5420977
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 36,
+      "timestamp": 7241.7,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5443997
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 37,
+      "timestamp": 7391.7,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5467713
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 38,
+      "timestamp": 7525.1,
+      "callbackMs": 0.40000000000873115,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5490733
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 39,
+      "timestamp": 7675.1,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5513765
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 40,
+      "timestamp": 7825.1,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5536785
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 41,
+      "timestamp": 7975.1,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5559821
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 42,
+      "timestamp": 8108.4,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5582841
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 43,
+      "timestamp": 8258.4,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5611961
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 44,
+      "timestamp": 8525,
+      "callbackMs": 2,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5634813
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 45,
+      "timestamp": 8558.3,
+      "callbackMs": 1.8999999999941792,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5650437
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 46,
+      "timestamp": 8708.4,
+      "callbackMs": 0.40000000002328306,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5672953
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 47,
+      "timestamp": 8858.4,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5695469
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 48,
+      "timestamp": 9241.7,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5717985
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 49,
+      "timestamp": 9375,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5741301
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 50,
+      "timestamp": 9391.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5750613
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 51,
+      "timestamp": 9425,
+      "callbackMs": 0.20000000001164153,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5762309
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 52,
+      "timestamp": 9575,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5784597
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 53,
+      "timestamp": 9941.6,
+      "callbackMs": 1,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5806921
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 54,
+      "timestamp": 10091.6,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5829269
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 55,
+      "timestamp": 10108.3,
+      "callbackMs": 0.29999999998835847,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5838581
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 56,
+      "timestamp": 10125,
+      "callbackMs": 0.29999999998835847,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5847881
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 57,
+      "timestamp": 10258.3,
+      "callbackMs": 1.8000000000174623,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5870193
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 58,
+      "timestamp": 10408.3,
+      "callbackMs": 0.3000000000174623,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5892529
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 59,
+      "timestamp": 10541.6,
+      "callbackMs": 2.1000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5914865
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 60,
+      "timestamp": 10791.6,
+      "callbackMs": 1.2000000000116415,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5937201
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 61,
+      "timestamp": 10841.6,
+      "callbackMs": 2.6000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5951317
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 62,
+      "timestamp": 10974.9,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5973629
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 63,
+      "timestamp": 11241.6,
+      "callbackMs": 0.40000000002328306,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 5995965
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 64,
+      "timestamp": 11258.3,
+      "callbackMs": 1.3000000000174623,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6005289
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 65,
+      "timestamp": 11391.6,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6027625
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 66,
+      "timestamp": 11541.6,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6049973
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 67,
+      "timestamp": 11691.5,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6072297
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 68,
+      "timestamp": 11824.9,
+      "callbackMs": 0.6999999999825377,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6094653
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 69,
+      "timestamp": 11991.6,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6116989
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 70,
+      "timestamp": 12408.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6139325
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 71,
+      "timestamp": 12441.5,
+      "callbackMs": 0.20000000001164153,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6151033
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 72,
+      "timestamp": 12458.2,
+      "callbackMs": 0.20000000001164153,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6160357
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 73,
+      "timestamp": 12724.9,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6182693
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 74,
+      "timestamp": 12974.9,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6205029
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 75,
+      "timestamp": 13108.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6228301
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 76,
+      "timestamp": 13124.9,
+      "callbackMs": 1,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6237613
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 77,
+      "timestamp": 13141.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6246925
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 78,
+      "timestamp": 13291.5,
+      "callbackMs": 0.40000000002328306,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6269261
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 79,
+      "timestamp": 13558.2,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6291597
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 80,
+      "timestamp": 13791.5,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6313945
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 81,
+      "timestamp": 13808.1,
+      "callbackMs": 0.1999999999825377,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6320873
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 82,
+      "timestamp": 14108.2,
+      "callbackMs": 0.5,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6343249
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 83,
+      "timestamp": 14341.4,
+      "callbackMs": 0.5999999999767169,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6366153
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 84,
+      "timestamp": 14374.8,
+      "callbackMs": 0.8999999999941792,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6380257
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 85,
+      "timestamp": 14391.5,
+      "callbackMs": 0.10000000000582077,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6389581
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 86,
+      "timestamp": 14408.1,
+      "callbackMs": 0.3000000000174623,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6399925
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 87,
+      "timestamp": 14874.8,
+      "callbackMs": 0.39999999999417923,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6422261
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 88,
+      "timestamp": 14908.1,
+      "callbackMs": 0.20000000001164153,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6433981
+    },
+    {
+      "build": "baseline",
+      "mode": "free",
+      "sample": 89,
+      "timestamp": 14924.7,
+      "callbackMs": 0.1999999999825377,
+      "draws": 14,
+      "uploadBytes": 0,
+      "heapBytes": 6440909
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 0,
+      "timestamp": 22057.8,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4716473
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 1,
+      "timestamp": 22224.5,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4792973
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 2,
+      "timestamp": 22524.5,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4864489
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 3,
+      "timestamp": 22557.8,
+      "callbackMs": 0.39999999999417923,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4896017
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 4,
+      "timestamp": 22707.8,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4967521
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 5,
+      "timestamp": 22874.5,
+      "callbackMs": 2.1000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 5039013
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 6,
+      "timestamp": 23041.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3683252
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 7,
+      "timestamp": 23174.4,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3754756
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 8,
+      "timestamp": 23324.5,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3827760
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 9,
+      "timestamp": 23491.1,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4061392
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 10,
+      "timestamp": 23657.7,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3967364
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 11,
+      "timestamp": 23807.8,
+      "callbackMs": 0.5999999999767169,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4025404
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 12,
+      "timestamp": 23974.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4084464
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 13,
+      "timestamp": 24274.4,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4143228
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 14,
+      "timestamp": 24557.7,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4201500
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 15,
+      "timestamp": 24574.3,
+      "callbackMs": 0.3000000000174623,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4221420
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 16,
+      "timestamp": 24724.4,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4279676
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 17,
+      "timestamp": 24757.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4306788
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 18,
+      "timestamp": 24907.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4365200
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 19,
+      "timestamp": 25424.3,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4423452
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 20,
+      "timestamp": 25441,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4443360
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 21,
+      "timestamp": 25474.4,
+      "callbackMs": 1.3999999999941792,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4470472
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 22,
+      "timestamp": 25624.3,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3367640
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 23,
+      "timestamp": 25657.7,
+      "callbackMs": 0.3000000000174623,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3401944
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 24,
+      "timestamp": 25791,
+      "callbackMs": 1,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3462436
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 25,
+      "timestamp": 25924.3,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3519624
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 26,
+      "timestamp": 26307.7,
+      "callbackMs": 0.39999999999417923,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3574348
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 27,
+      "timestamp": 26341,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3593408
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 28,
+      "timestamp": 26357.6,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3612456
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 29,
+      "timestamp": 26524.4,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3665636
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 30,
+      "timestamp": 26674.4,
+      "callbackMs": 1,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3720888
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 31,
+      "timestamp": 26907.7,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3767936
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 32,
+      "timestamp": 26941,
+      "callbackMs": 0.3000000000174623,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3791300
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 33,
+      "timestamp": 27507.6,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3838344
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 34,
+      "timestamp": 27524.3,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3856384
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 35,
+      "timestamp": 27640.9,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3903420
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 36,
+      "timestamp": 27674.3,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3926796
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 37,
+      "timestamp": 27707.6,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3952548
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 38,
+      "timestamp": 27840.9,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3999588
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 39,
+      "timestamp": 28224.2,
+      "callbackMs": 0.5999999999767169,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4046636
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 40,
+      "timestamp": 28390.9,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4097956
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 41,
+      "timestamp": 28407.6,
+      "callbackMs": 0.39999999999417923,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4115276
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 42,
+      "timestamp": 28424.2,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4132608
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 43,
+      "timestamp": 28590.9,
+      "callbackMs": 1.900000000023283,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4187212
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 44,
+      "timestamp": 28740.9,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3390024
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 45,
+      "timestamp": 28874.3,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3431036
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 46,
+      "timestamp": 29007.5,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3472048
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 47,
+      "timestamp": 29157.6,
+      "callbackMs": 0.9000000000232831,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3514732
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 48,
+      "timestamp": 29307.5,
+      "callbackMs": 1.7999999999883585,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3560820
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 49,
+      "timestamp": 29474.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3606916
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 50,
+      "timestamp": 29624.2,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3653020
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 51,
+      "timestamp": 29774.2,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3699456
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 52,
+      "timestamp": 29940.8,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3745532
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 53,
+      "timestamp": 30090.9,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3791596
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 54,
+      "timestamp": 30257.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3837684
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 55,
+      "timestamp": 30424.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3884048
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 56,
+      "timestamp": 30574.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3930112
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 57,
+      "timestamp": 30724.1,
+      "callbackMs": 2.2999999999883585,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3976164
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 58,
+      "timestamp": 30890.8,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4022228
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 59,
+      "timestamp": 31057.4,
+      "callbackMs": 2.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3351540
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 60,
+      "timestamp": 31224.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3397620
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 61,
+      "timestamp": 31374.1,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3445172
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 62,
+      "timestamp": 31524.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3491224
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 63,
+      "timestamp": 31690.8,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3351024
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 64,
+      "timestamp": 31840.7,
+      "callbackMs": 1.1000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3399636
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 65,
+      "timestamp": 31990.8,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3446328
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 66,
+      "timestamp": 32140.8,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3492900
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 67,
+      "timestamp": 32307.4,
+      "callbackMs": 0.5999999999767169,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3538964
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 68,
+      "timestamp": 32457.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3586000
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 69,
+      "timestamp": 32624.1,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3632076
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 70,
+      "timestamp": 32774.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3678156
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 71,
+      "timestamp": 32924.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3724220
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 72,
+      "timestamp": 33107.4,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3770284
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 73,
+      "timestamp": 33407.4,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3816348
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 74,
+      "timestamp": 33707.4,
+      "callbackMs": 1.3000000000174623,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3862428
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 75,
+      "timestamp": 33724,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3878844
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 76,
+      "timestamp": 33840.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3924884
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 77,
+      "timestamp": 34024,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3970936
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 78,
+      "timestamp": 34040.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3987340
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 79,
+      "timestamp": 34307.4,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4033392
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 80,
+      "timestamp": 34340.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4055272
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 81,
+      "timestamp": 34490.7,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4101328
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 82,
+      "timestamp": 34640.6,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 4147396
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 83,
+      "timestamp": 34790.7,
+      "callbackMs": 0.5,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3390196
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 84,
+      "timestamp": 34924,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3436236
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 85,
+      "timestamp": 35073.9,
+      "callbackMs": 0.5999999999767169,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3482288
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 86,
+      "timestamp": 35340.7,
+      "callbackMs": 0.6999999999825377,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3544712
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 87,
+      "timestamp": 35523.9,
+      "callbackMs": 0.7000000000116415,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3608860
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 88,
+      "timestamp": 35790.6,
+      "callbackMs": 0.6000000000058208,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3673576
+    },
+    {
+      "build": "baseline",
+      "mode": "circuit",
+      "sample": 89,
+      "timestamp": 35807.2,
+      "callbackMs": 0.40000000002328306,
+      "draws": 33,
+      "uploadBytes": 0,
+      "heapBytes": 3693028
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 0,
+      "timestamp": 1443.7,
+      "callbackMs": 119.10000000000582,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 12596870
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 1,
+      "timestamp": 1577.1,
+      "callbackMs": 1.6999999999825377,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 13060702
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 2,
+      "timestamp": 1743.7,
+      "callbackMs": 2.5,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 13394182
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 3,
+      "timestamp": 1910.3,
+      "callbackMs": 1.1999999999825377,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 13751786
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 4,
+      "timestamp": 2077,
+      "callbackMs": 0.8999999999941792,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 14077554
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 5,
+      "timestamp": 2227,
+      "callbackMs": 1.8999999999941792,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 14246806
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 6,
+      "timestamp": 2510.4,
+      "callbackMs": 1,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 14457878
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 7,
+      "timestamp": 2643.6,
+      "callbackMs": 0.8999999999941792,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 14789870
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 8,
+      "timestamp": 2777,
+      "callbackMs": 1,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 15112534
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 9,
+      "timestamp": 2943.7,
+      "callbackMs": 1.400000000023283,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 15438634
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 10,
+      "timestamp": 2960.4,
+      "callbackMs": 1.7000000000116415,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 15500010
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 11,
+      "timestamp": 3110.3,
+      "callbackMs": 1.1000000000058208,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 15807242
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 12,
+      "timestamp": 3377,
+      "callbackMs": 1,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 16102550
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 13,
+      "timestamp": 3393.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 16148914
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 14,
+      "timestamp": 3543.7,
+      "callbackMs": 0.6999999999825377,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 16268378
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 15,
+      "timestamp": 3693.6,
+      "callbackMs": 0.7000000000116415,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 16391002
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 16,
+      "timestamp": 3826.9,
+      "callbackMs": 0.7999999999883585,
+      "draws": 26,
+      "uploadBytes": 0,
+      "heapBytes": 16509746
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 17,
+      "timestamp": 3977,
+      "callbackMs": 0.7999999999883585,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 16630314
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 18,
+      "timestamp": 4126.9,
+      "callbackMs": 1,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 16749462
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 19,
+      "timestamp": 4393.6,
+      "callbackMs": 0.6999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 16867278
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 20,
+      "timestamp": 4426.9,
+      "callbackMs": 0.39999999999417923,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 16913362
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 21,
+      "timestamp": 4576.9,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17031130
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 22,
+      "timestamp": 4710.2,
+      "callbackMs": 0.8000000000174623,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17148898
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 23,
+      "timestamp": 4843.6,
+      "callbackMs": 0.6999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17266630
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 24,
+      "timestamp": 4993.6,
+      "callbackMs": 0.7999999999883585,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17384326
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 25,
+      "timestamp": 5143.5,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17509110
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 26,
+      "timestamp": 5293.6,
+      "callbackMs": 0.6999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 17602906
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 27,
+      "timestamp": 5443.5,
+      "callbackMs": 0.7000000000116415,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 3745450
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 28,
+      "timestamp": 5593.6,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 3840310
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 29,
+      "timestamp": 5876.9,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 3924126
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 30,
+      "timestamp": 6026.8,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4013730
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 31,
+      "timestamp": 6043.5,
+      "callbackMs": 0.39999999999417923,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4035226
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 32,
+      "timestamp": 6193.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4110310
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 33,
+      "timestamp": 6343.5,
+      "callbackMs": 0.7000000000116415,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4185410
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 34,
+      "timestamp": 6460.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4260494
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 35,
+      "timestamp": 6610.1,
+      "callbackMs": 1.1999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4335554
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 36,
+      "timestamp": 6760.1,
+      "callbackMs": 1.8000000000174623,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4411346
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 37,
+      "timestamp": 6910.1,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4491086
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 38,
+      "timestamp": 7060.2,
+      "callbackMs": 0.8999999999941792,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4577318
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 39,
+      "timestamp": 7343.5,
+      "callbackMs": 0.7000000000116415,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4663546
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 40,
+      "timestamp": 7476.8,
+      "callbackMs": 0.7000000000116415,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4753514
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 41,
+      "timestamp": 7510.2,
+      "callbackMs": 0.40000000002328306,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4788666
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 42,
+      "timestamp": 7643.4,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4874886
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 43,
+      "timestamp": 7793.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 4961106
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 44,
+      "timestamp": 7926.8,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5051538
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 45,
+      "timestamp": 8326.8,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5139470
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 46,
+      "timestamp": 8343.4,
+      "callbackMs": 0.29999999998835847,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5160330
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 47,
+      "timestamp": 8360.1,
+      "callbackMs": 1.599999999976717,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5181198
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 48,
+      "timestamp": 8510.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5256234
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 49,
+      "timestamp": 8760.1,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5331246
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 50,
+      "timestamp": 8876.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5406246
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 51,
+      "timestamp": 8910.1,
+      "callbackMs": 0.40000000002328306,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5448198
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 52,
+      "timestamp": 9060.1,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5523246
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 53,
+      "timestamp": 9210.1,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5598282
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 54,
+      "timestamp": 9326.7,
+      "callbackMs": 0.6999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5673318
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 55,
+      "timestamp": 9476.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5748346
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 56,
+      "timestamp": 9626.7,
+      "callbackMs": 0.8999999999941792,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5823370
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 57,
+      "timestamp": 9776.7,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5909562
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 58,
+      "timestamp": 9926.7,
+      "callbackMs": 0.39999999999417923,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 5984418
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 59,
+      "timestamp": 10193.4,
+      "callbackMs": 3,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6059214
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 60,
+      "timestamp": 10226.7,
+      "callbackMs": 0.3000000000174623,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6090438
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 61,
+      "timestamp": 10376.7,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6165258
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 62,
+      "timestamp": 10526.7,
+      "callbackMs": 2.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6240078
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 63,
+      "timestamp": 10643.4,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6314910
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 64,
+      "timestamp": 10926.7,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6389718
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 65,
+      "timestamp": 11060,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6464502
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 66,
+      "timestamp": 11193.3,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6539286
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 67,
+      "timestamp": 11226.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6570510
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 68,
+      "timestamp": 11376.6,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6645354
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 69,
+      "timestamp": 11743.3,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6720150
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 70,
+      "timestamp": 11776.7,
+      "callbackMs": 0.3000000000174623,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6751374
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 71,
+      "timestamp": 11793.3,
+      "callbackMs": 0.40000000002328306,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6772042
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 72,
+      "timestamp": 11943.3,
+      "callbackMs": 1.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 6846874
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 73,
+      "timestamp": 12276.6,
+      "callbackMs": 0.8999999999941792,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7004818
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 74,
+      "timestamp": 12443.2,
+      "callbackMs": 0.7999999999883585,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7259522
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 75,
+      "timestamp": 12459.9,
+      "callbackMs": 1.1000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7311142
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 76,
+      "timestamp": 12493.3,
+      "callbackMs": 0.39999999999417923,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7402330
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 77,
+      "timestamp": 12626.6,
+      "callbackMs": 4,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7656910
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 78,
+      "timestamp": 12776.6,
+      "callbackMs": 1.1000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7758590
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 79,
+      "timestamp": 12893.2,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7842390
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 80,
+      "timestamp": 13043.3,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 7926186
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 81,
+      "timestamp": 13193.3,
+      "callbackMs": 1.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8010330
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 82,
+      "timestamp": 13343.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8095326
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 83,
+      "timestamp": 13593.3,
+      "callbackMs": 0.5,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8180878
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 84,
+      "timestamp": 13626.5,
+      "callbackMs": 0.39999999999417923,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8215534
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 85,
+      "timestamp": 13776.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8300518
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 86,
+      "timestamp": 13926.6,
+      "callbackMs": 2,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8385518
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 87,
+      "timestamp": 14059.8,
+      "callbackMs": 0.5999999999767169,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8470514
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 88,
+      "timestamp": 14193.2,
+      "callbackMs": 0.6999999999825377,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8555522
+    },
+    {
+      "build": "candidate",
+      "mode": "free",
+      "sample": 89,
+      "timestamp": 14343.2,
+      "callbackMs": 1.099999999976717,
+      "draws": 20,
+      "uploadBytes": 0,
+      "heapBytes": 8640494
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 0,
+      "timestamp": 22626.2,
+      "callbackMs": 2.2999999999883585,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4706057
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 1,
+      "timestamp": 22642.8,
+      "callbackMs": 0.29999999998835847,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4746881
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 2,
+      "timestamp": 22792.9,
+      "callbackMs": 0.8999999999941792,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4931269
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 3,
+      "timestamp": 22959.5,
+      "callbackMs": 0.7999999999883585,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3692053
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 4,
+      "timestamp": 23092.8,
+      "callbackMs": 1.5,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3861793
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 5,
+      "timestamp": 23259.5,
+      "callbackMs": 1.7999999999883585,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4028141
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 6,
+      "timestamp": 23426.2,
+      "callbackMs": 2.8000000000174623,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4191245
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 7,
+      "timestamp": 23576.1,
+      "callbackMs": 0.6999999999825377,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4354329
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 8,
+      "timestamp": 24009.5,
+      "callbackMs": 1.1999999999825377,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3682825
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 9,
+      "timestamp": 24026.1,
+      "callbackMs": 0.5,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3719937
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 10,
+      "timestamp": 24092.8,
+      "callbackMs": 0.7000000000116415,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3833817
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 11,
+      "timestamp": 24242.8,
+      "callbackMs": 0.7999999999883585,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3996769
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 12,
+      "timestamp": 24392.8,
+      "callbackMs": 0.8999999999941792,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4159801
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 13,
+      "timestamp": 24559.5,
+      "callbackMs": 0.8000000000174623,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 4322953
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 14,
+      "timestamp": 24709.4,
+      "callbackMs": 2.599999999976717,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3650777
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 15,
+      "timestamp": 24876.1,
+      "callbackMs": 0.8000000000174623,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3813981
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 16,
+      "timestamp": 25042.8,
+      "callbackMs": 2.3999999999941792,
+      "draws": 45,
+      "uploadBytes": 0,
+      "heapBytes": 3974753
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 17,
+      "timestamp": 25209.4,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4119869
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 18,
+      "timestamp": 25376.1,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4265153
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 19,
+      "timestamp": 25526.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4410269
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 20,
+      "timestamp": 25692.8,
+      "callbackMs": 3.5,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3651273
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 21,
+      "timestamp": 25842.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3796005
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 22,
+      "timestamp": 26009.4,
+      "callbackMs": 1.099999999976717,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3943201
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 23,
+      "timestamp": 26159.4,
+      "callbackMs": 1,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4086869
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 24,
+      "timestamp": 26326,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4230521
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 25,
+      "timestamp": 26476,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4374205
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 26,
+      "timestamp": 26642.7,
+      "callbackMs": 3.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3654961
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 27,
+      "timestamp": 26792.7,
+      "callbackMs": 1.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3798701
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 28,
+      "timestamp": 26959.4,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3942377
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 29,
+      "timestamp": 27109.4,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4086045
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 30,
+      "timestamp": 27409.4,
+      "callbackMs": 1,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4230641
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 31,
+      "timestamp": 27542.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4374425
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 32,
+      "timestamp": 27576,
+      "callbackMs": 0.29999999998835847,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3567505
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 33,
+      "timestamp": 27742.7,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3711229
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 34,
+      "timestamp": 27892.7,
+      "callbackMs": 1.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3892345
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 35,
+      "timestamp": 28159.4,
+      "callbackMs": 0.7999999999883585,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3999793
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 36,
+      "timestamp": 28192.6,
+      "callbackMs": 0.39999999999417923,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4052201
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 37,
+      "timestamp": 28342.7,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4185977
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 38,
+      "timestamp": 28759.3,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4319761
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 39,
+      "timestamp": 28775.9,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4351881
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 40,
+      "timestamp": 28926,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3655673
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 41,
+      "timestamp": 28959.2,
+      "callbackMs": 0.39999999999417923,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3707557
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 42,
+      "timestamp": 29092.6,
+      "callbackMs": 0.8000000000174623,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3841353
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 43,
+      "timestamp": 29242.6,
+      "callbackMs": 1.8000000000174623,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3975201
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 44,
+      "timestamp": 29376,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4109393
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 45,
+      "timestamp": 29542.6,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4247413
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 46,
+      "timestamp": 29692.6,
+      "callbackMs": 1.099999999976717,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4386205
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 47,
+      "timestamp": 30025.9,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3665285
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 48,
+      "timestamp": 30042.6,
+      "callbackMs": 0.5,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3697385
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 49,
+      "timestamp": 30225.9,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3802625
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 50,
+      "timestamp": 30375.9,
+      "callbackMs": 1.599999999976717,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3879529
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 51,
+      "timestamp": 30525.9,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3956397
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 52,
+      "timestamp": 30675.9,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4033349
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 53,
+      "timestamp": 30842.6,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4110281
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 54,
+      "timestamp": 31009.2,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4187185
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 55,
+      "timestamp": 31159.2,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4264177
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 56,
+      "timestamp": 31459.2,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4341129
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 57,
+      "timestamp": 31725.8,
+      "callbackMs": 1.3999999999941792,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4424977
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 58,
+      "timestamp": 31742.5,
+      "callbackMs": 1.2000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3596501
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 59,
+      "timestamp": 31792.5,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3640333
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 60,
+      "timestamp": 31959.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3712953
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 61,
+      "timestamp": 32225.8,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3785585
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 62,
+      "timestamp": 32492.5,
+      "callbackMs": 1.7999999999883585,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3858233
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 63,
+      "timestamp": 32509.1,
+      "callbackMs": 0.29999999998835847,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3880077
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 64,
+      "timestamp": 32559.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3923945
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 65,
+      "timestamp": 32842.5,
+      "callbackMs": 0.5,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3996601
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 66,
+      "timestamp": 32959.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4069217
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 67,
+      "timestamp": 33259.1,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4141837
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 68,
+      "timestamp": 33292.5,
+      "callbackMs": 0.5,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4174245
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 69,
+      "timestamp": 33325.8,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4208517
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 70,
+      "timestamp": 33475.7,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4281161
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 71,
+      "timestamp": 33742.4,
+      "callbackMs": 0.7999999999883585,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4353809
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 72,
+      "timestamp": 33759,
+      "callbackMs": 0.39999999999417923,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4375665
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 73,
+      "timestamp": 33925.8,
+      "callbackMs": 0.6999999999825377,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4448297
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 74,
+      "timestamp": 34075.8,
+      "callbackMs": 0.6000000000058208,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3681969
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 75,
+      "timestamp": 34342.4,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3754637
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 76,
+      "timestamp": 34642.4,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3830037
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 77,
+      "timestamp": 34659,
+      "callbackMs": 0.3000000000174623,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3851893
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 78,
+      "timestamp": 34675.7,
+      "callbackMs": 0.29999999998835847,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3873749
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 79,
+      "timestamp": 34842.3,
+      "callbackMs": 0.8999999999941792,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 3947165
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 80,
+      "timestamp": 34975.7,
+      "callbackMs": 0.7999999999883585,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4021909
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 81,
+      "timestamp": 35109.1,
+      "callbackMs": 0.7000000000116415,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4096665
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 82,
+      "timestamp": 35392.3,
+      "callbackMs": 0.7999999999883585,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4172309
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 83,
+      "timestamp": 35425.7,
+      "callbackMs": 0.40000000002328306,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4206445
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 84,
+      "timestamp": 35575.7,
+      "callbackMs": 0.5999999999767169,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4281597
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 85,
+      "timestamp": 35742.3,
+      "callbackMs": 0.6000000000058208,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 4356881
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 86,
+      "timestamp": 35875.7,
+      "callbackMs": 0.7000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 4432213
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 87,
+      "timestamp": 36025.7,
+      "callbackMs": 1.2000000000116415,
+      "draws": 39,
+      "uploadBytes": 0,
+      "heapBytes": 3658393
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 88,
+      "timestamp": 36175.6,
+      "callbackMs": 1.1000000000058208,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 3728481
+    },
+    {
+      "build": "candidate",
+      "mode": "circuit",
+      "sample": 89,
+      "timestamp": 36342.3,
+      "callbackMs": 0.7999999999883585,
+      "draws": 40,
+      "uploadBytes": 0,
+      "heapBytes": 3798557
+    }
+  ]
+}

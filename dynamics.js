@@ -1,0 +1,205 @@
+/* KIYI shared-physics moving actors. MIT. Owner: AI/Traffic.
+ * Legacy systems.Rivals remains available as the regression reference.
+ * Actors choose inputs; only core.Vehicle and core.resolvePair move them.
+ */
+(function(root){'use strict';
+const C=root.KiyiCore||(typeof require!=='undefined'?require('./core'):null);
+const S=root.KiyiSystems||(typeof require!=='undefined'?require('./systems'):null);
+const AI_PROFILES={
+ MARTI:{aggression:.50,mistakeChance:.001,defenseDist:18,overtake:true},
+ AKINTI:{aggression:.85,mistakeChance:.003,defenseDist:24,overtake:true},
+ FENER:{aggression:.25,mistakeChance:.0005,defenseDist:14,overtake:true},
+ 'TRAFİK':{aggression:.05,mistakeChance:0,defenseDist:0,overtake:false,isTraffic:true}
+};
+
+class Driver {
+ constructor(spec, distance, lane, max, name, color, laps=0, profile={}){
+  this.spec=spec;this.lane=lane;this.baseLane=lane;this.targetLane=lane;
+  this.max=max;this.name=name;this.color=color;
+  const pDef=AI_PROFILES[name]||AI_PROFILES['TRAFİK'];
+  this.profile={
+   aggression:profile.aggression??pDef.aggression,
+   mistakeChance:profile.mistakeChance??pDef.mistakeChance,
+   defenseDist:profile.defenseDist??pDef.defenseDist,
+   overtake:profile.overtake??pDef.overtake,
+   isTraffic:profile.isTraffic??!!pDef.isTraffic,
+   ...profile
+  };
+  this.vehicle=new C.Vehicle(spec);this.vehicle.reset(S.pathAt(distance,lane));this.state=this.vehicle.s;
+  this.previous={...this.state};this.renderState={...this.state};this.view={name,spec,color,state:this.renderState};
+  this.input={throttle:0,brake:0,steer:0,handbrake:false,nitro:false};
+  this.stuck=0;this.reversing=0;this.distance=distance;this.aiState='CRUISE';
+  this.lastImpacts=0;this.rageTimer=0;this.mistakeTimer=0;this.mistakeSteer=0;
+  this.laneTimer=4+Math.random()*4;this.yieldTimer=0;
+  this.race=laps?new C.Race('circuit',laps):null;if(this.race){this.race.status='running';this.race.countdown=0;}
+ }
+ step(dt,world,player,others){
+  Object.assign(this.previous,this.state);
+  const p=this.state, v=Math.abs(p.speed);this.distance=S.projectPath(p);
+
+  // Retaliation / rage state when taking impacts
+  if(this.vehicle.damage.impacts>this.lastImpacts){
+   this.lastImpacts=this.vehicle.damage.impacts;
+   if(!this.profile.isTraffic)this.rageTimer=5.0;
+  }
+  if(this.rageTimer>0)this.rageTimer=Math.max(0,this.rageTimer-dt);
+
+  // Dynamic traffic lane change logic
+  if(this.profile.isTraffic){
+   this.laneTimer-=dt;
+   if(this.laneTimer<=0){
+    this.laneTimer=5+Math.random()*5;
+    const cand=(this.targetLane<-3.5)?-2.2:-5.0;
+    let blocked=false;
+    if(player&&Math.hypot(player.x-p.x,player.z-p.z)<12)blocked=true;
+    if(!blocked&&others){for(const o of others){if(o!==this&&Math.hypot(o.state.x-p.x,o.state.z-p.z)<14){blocked=true;break;}}}
+    if(!blocked)this.targetLane=cand;
+   }
+  }
+
+  // Racing line apex calculation for racers
+  let desiredLane=this.targetLane;
+  const near0=S.pathAt(this.distance,0),far0=S.pathAt(this.distance+Math.max(15,v*1.4),0);
+  const curveTurn=C.wrap(far0.yaw-near0.yaw);
+  if(!this.profile.isTraffic&&Math.abs(curveTurn)>.06){
+   // Inside clipping on turn apex (positive lane is right, negative is left)
+   const apex=curveTurn>0?1.0:-1.0;
+   desiredLane=C.clamp(this.baseLane+apex,-2.5,2.5);
+  }
+
+  // Defensive blocking against drafting player behind
+  if(player&&!this.profile.isTraffic){
+   const playerDist=S.projectPath(player),gap=this.distance-playerDist;
+   if(gap>1&&gap<(this.rageTimer>0?22:this.profile.defenseDist)){
+    const pr=S.pathAt(playerDist,0);
+    const pdx=player.x-pr.x,pdz=player.z-pr.z;
+    const rfx=Math.sin(pr.yaw),rfz=-Math.cos(pr.yaw);
+    const playerSide=pdx*(-rfz)-pdz*(-rfx);
+    const defW=this.rageTimer>0?.8:this.profile.aggression*.65;
+    if(defW>.25){
+     desiredLane=C.mix(desiredLane,C.clamp(playerSide,-2.5,2.5),defW);
+     this.aiState='DEFEND';
+    }
+   }
+  }
+
+  // Smooth lane approach
+  const minL=this.profile.isTraffic?-5.2:-2.5, maxL=this.profile.isTraffic?-2.2:2.5;
+  this.targetLane=C.mix(this.targetLane,this.baseLane,dt*.2);
+  this.lane=C.clamp(C.mix(this.lane,desiredLane,dt*(this.profile.isTraffic?1.2:2.2)),minL,maxL);
+
+  const near=S.pathAt(this.distance,this.lane),far=S.pathAt(this.distance+Math.max(15,v*1.4),this.lane);
+  const look=Math.max(5,Math.min(13,4+v*.33)),target=S.pathAt(this.distance+look,this.lane);
+  const dx=target.x-p.x,dz=target.z-p.z,dist=Math.max(1,Math.hypot(dx,dz)),angle=C.wrap(Math.atan2(dx,-dz)-p.yaw);
+  const curve=Math.abs(C.wrap(far.yaw-near.yaw));
+
+  const effAgg=this.rageTimer>0?Math.min(1,this.profile.aggression+.3):this.profile.aggression;
+  let speed=curve>.12?(9.5+effAgg*2.0):(this.max+(this.rageTimer>0?2:0));
+  if(Math.abs(angle)>.7)speed=Math.min(speed,7);
+  if(this.aiState!=='DEFEND')this.aiState=this.rageTimer>0?'RAGE':curve>.12?'BRAKE_FOR_TURN':'CRUISE';
+
+  const fx=Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=Math.sin(p.yaw);
+  const avoid=q=>{
+   if(!q||q===p||Math.abs((q.y||0)-p.y)>2)return;
+   const x=q.x-p.x,z=q.z-p.z,forward=x*fx+z*fz,side=Math.abs(x*rx+z*rz);
+   if(forward>0&&forward<7+v*.65&&side<2.3){
+    speed=Math.min(speed,Math.max(0,(forward-5)*.7));
+    this.aiState='YIELD';
+    if(this.profile.overtake&&v>2.5){
+     const pass=(x*rx+z*rz)>0?-1.5:1.5;
+     this.targetLane=C.clamp(this.baseLane+pass,-2.5,2.5);
+     this.aiState='OVERTAKE';
+    }
+   }
+  };
+  avoid(player);for(const other of others)avoid(other.state);
+
+  // Intersection yielding for traffic at city road grid coordinates
+  if(this.profile.isTraffic&&C.ROADS){
+   const nearIntersection=C.ROADS.some(r=>Math.abs(p.x-r)<12)&&C.ROADS.some(r=>Math.abs(p.z-r)<12);
+   if(nearIntersection){
+    const crossing=player&&Math.hypot(player.x-p.x,player.z-p.z)<18;
+    if(crossing){speed=Math.min(speed,4.5);this.aiState='INTERSECTION_YIELD';}
+   }
+  }
+
+  const offroad=Math.hypot(p.x-near.x,p.z-near.z)>8;
+  if(v<.8&&speed>2&&(!this.race||this.race.status==='running'))this.stuck+=dt;else this.stuck=0;
+  if(this.stuck>2&&offroad){this.reversing=1.6;this.stuck=0;}
+
+  // Cornering mistake / oversteer model under high speed load
+  if(this.mistakeTimer<=0&&this.profile.mistakeChance>0&&curve>.12&&v>10&&Math.abs(this.lane)<=2.5){
+   if(Math.random()<this.profile.mistakeChance){
+    this.mistakeTimer=.30;
+    this.mistakeSteer=(Math.random()>.5?1:-1)*.18;
+   }
+  }
+  const i=this.input;
+  i.steer=C.clamp(Math.atan(2*Math.sin(angle)*2.7/dist)*(1+v*.034)/.53,-1,1);
+  if(this.mistakeTimer>0){
+   this.mistakeTimer-=dt;
+   i.steer=C.clamp(i.steer+this.mistakeSteer,-1,1);
+   if(this.aiState==='CRUISE'||this.aiState==='BRAKE_FOR_TURN')this.aiState='OVERSTEER';
+   if(Math.hypot(p.x-near.x,p.z-near.z)>2.5)this.mistakeTimer=0;
+  }
+  i.throttle=speed>v+.5?1:0;
+  i.brake=v>speed+1?C.clamp((v-speed)/5,0,1):0;
+  if(this.reversing>0){this.reversing-=dt;i.throttle=0;i.brake=1;i.steer=-i.steer;this.aiState='RECOVERY';}
+  if(this.race&&this.race.status!=='running'){
+   i.throttle=p.speed<-.1?1:0;
+   i.brake=p.speed>.1?1:0;
+   if(Math.abs(p.speed)<=.1){p.speed=0;p.vx=0;p.vz=0;}
+   this.aiState='FINISHED';
+  }
+  this.vehicle.step(i,dt,world);
+ }
+ advance(dt){if(this.race)this.race.advance(dt,this.previous,this.state);}
+ render(alpha){S.interpolateInto(this.previous,this.state,alpha,this.renderState);return this.view;}
+}
+class PhysicalRivals {
+ constructor(laps=2){this.bots=[new Driver(C.CARS[0],9,-2.5,27,'MARTI','#e4d7b6',laps),new Driver(C.CARS[1],19,2.5,30,'AKINTI','#59ced6',laps),new Driver(C.CARS[2],29,0,25,'FENER','#acd97a',laps)];this.views=this.bots.map(b=>b.view);}
+ step(dt,world,player,traffic=[]){for(const b of this.bots)b.step(dt,world,player,this.bots);}
+ advance(dt){for(const b of this.bots)b.advance(dt);}
+ position(race,player){return S.Rivals.prototype.position.call(this,race,player);}
+ render(alpha){for(const b of this.bots)b.render(alpha);return this.views;}
+}
+/* Fixed pool, independent from race ranking. No spawn per frame and no offscreen teleport. */
+class Traffic {
+ constructor(){this.cars=[new Driver(C.CARS[0],140,-5,11,'TRAFİK','#a6b2ac'),new Driver(C.CARS[1],380,-5,12,'TRAFİK','#a6b2ac'),new Driver(C.CARS[2],620,-5,10,'TRAFİK','#a6b2ac')];this.views=this.cars.map(b=>b.view);}
+ step(dt,world,player,rivals=[]){for(const b of this.cars)b.step(dt,world,player,this.cars);}
+ render(alpha){for(const b of this.cars)b.render(alpha);return this.views;}
+}
+function collisions(player,rivals,traffic){
+ const bots=rivals?rivals.bots:EMPTY,cars=traffic?traffic.cars:EMPTY;
+ for(let i=0;i<bots.length;i++){C.resolvePair(player,bots[i].vehicle);for(let j=i+1;j<bots.length;j++)C.resolvePair(bots[i].vehicle,bots[j].vehicle);for(const t of cars)C.resolvePair(bots[i].vehicle,t.vehicle,C.COLLISION.VEHICLE_TRAFFIC);}
+ for(let i=0;i<cars.length;i++){C.resolvePair(player,cars[i].vehicle,C.COLLISION.VEHICLE_TRAFFIC);for(let j=i+1;j<cars.length;j++)C.resolvePair(cars[i].vehicle,cars[j].vehicle,C.COLLISION.VEHICLE_TRAFFIC);}
+}
+function checkSlipstream(playerVehicle, others, dt) {
+  if (!playerVehicle || !playerVehicle.s || !others || !others.length) return false;
+  const s = playerVehicle.s;
+  const fx = Math.sin(s.yaw), fz = -Math.cos(s.yaw);
+  let inSlipstream = false;
+  for (let i = 0; i < others.length; i++) {
+    const o = others[i];
+    const os = o.state || o.s || o;
+    if (!os) continue;
+    const dx = os.x - s.x, dz = os.z - s.z, dist = Math.hypot(dx, dz);
+    if (dist >= 2.5 && dist <= 14.0) {
+      const dot = (dx / dist) * fx + (dz / dist) * fz;
+      if (dot > 0.86) {
+        const oSpeed = Math.abs(os.speed || 0);
+        if (oSpeed > 10.0) {
+          inSlipstream = true;
+          s.speed = Math.min(s.speed + 2.5 * dt, (playerVehicle.spec?.speed || 48) * 1.15);
+          s.nitro = Math.min(100, s.nitro + 15 * dt);
+          break;
+        }
+      }
+    }
+  }
+  s.drafting = inSlipstream;
+  return inSlipstream;
+}
+
+const EMPTY=[];const api={Driver,PhysicalRivals,Traffic,collisions,AI_PROFILES,checkSlipstream};root.KiyiDynamics=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);

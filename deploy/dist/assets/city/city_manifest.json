@@ -1,0 +1,184 @@
+{
+  "version": "1.0.0",
+  "generator": "KIYI Blender MCP City Pipeline",
+  "palette_size": 20,
+  "assets": {
+    "SM_Road_Straight": {
+      "category": "road",
+      "triangles": 62,
+      "vertices": 60,
+      "bounds": [
+        -12.0,
+        -20.0,
+        0.01,
+        12.0,
+        20.0,
+        0.17
+      ],
+      "dimensions": [
+        24.0,
+        40.0,
+        0.16
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Road_Intersection": {
+      "category": "road",
+      "triangles": 434,
+      "vertices": 292,
+      "bounds": [
+        -12.0,
+        -12.0,
+        0.02,
+        12.0,
+        12.0,
+        0.03
+      ],
+      "dimensions": [
+        24.0,
+        24.0,
+        0.01
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Road_Ramp": {
+      "category": "road",
+      "triangles": 4,
+      "vertices": 6,
+      "bounds": [
+        -12.0,
+        -12.5,
+        0.0,
+        12.0,
+        12.5,
+        3.4
+      ],
+      "dimensions": [
+        24.0,
+        25.0,
+        3.4
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Bldg_Commercial_High": {
+      "category": "building",
+      "triangles": 348,
+      "vertices": 232,
+      "bounds": [
+        -10.6,
+        -10.6,
+        0.0,
+        10.6,
+        10.6,
+        63.5
+      ],
+      "dimensions": [
+        21.2,
+        21.2,
+        63.5
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Bldg_Residential_Mid": {
+      "category": "building",
+      "triangles": 264,
+      "vertices": 176,
+      "bounds": [
+        -8.3,
+        -8.3,
+        0.0,
+        8.3,
+        8.3,
+        24.8
+      ],
+      "dimensions": [
+        16.6,
+        16.6,
+        24.8
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Bldg_Industrial_Warehouse": {
+      "category": "building",
+      "triangles": 42,
+      "vertices": 30,
+      "bounds": [
+        -14.0,
+        -9.0,
+        0.0,
+        14.0,
+        9.1,
+        12.5
+      ],
+      "dimensions": [
+        28.0,
+        18.1,
+        12.5
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Prop_StreetLight": {
+      "category": "prop",
+      "triangles": 38,
+      "vertices": 28,
+      "bounds": [
+        -0.09,
+        -0.2,
+        0.0,
+        2.6,
+        0.2,
+        6.5
+      ],
+      "dimensions": [
+        2.69,
+        0.4,
+        6.5
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Prop_ConcreteBarrier": {
+      "category": "prop",
+      "triangles": 72,
+      "vertices": 48,
+      "bounds": [
+        -0.325,
+        -2.0,
+        0.0,
+        0.325,
+        2.0,
+        0.825
+      ],
+      "dimensions": [
+        0.65,
+        4.0,
+        0.82
+      ],
+      "material": "M_City_Master"
+    },
+    "SM_Prop_HarborRailing": {
+      "category": "prop",
+      "triangles": 60,
+      "vertices": 40,
+      "bounds": [
+        -0.05,
+        -2.05,
+        0.0,
+        0.05,
+        2.05,
+        1.04
+      ],
+      "dimensions": [
+        0.1,
+        4.1,
+        1.04
+      ],
+      "material": "M_City_Master"
+    }
+  },
+  "summary": {
+    "total_assets": 9,
+    "total_triangles": 1324,
+    "total_vertices": 912,
+    "draw_call_target": 1
+  }
+}

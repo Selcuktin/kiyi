@@ -1,0 +1,338 @@
+{
+  "version": "1.0.0",
+  "generator": "KIYI Blender MCP Vehicle & Tuning Pipeline",
+  "palette_size": 12,
+  "assets": {
+    "SM_Veh_Coupe_Body": {
+      "category": "vehicle",
+      "triangles": 72,
+      "vertices": 48,
+      "bounds": [
+        -1.04,
+        0.16,
+        -2.225,
+        1.04,
+        1.325,
+        2.225
+      ],
+      "dimensions": [
+        2.08,
+        1.17,
+        4.45
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Veh_Muscle_Body": {
+      "category": "vehicle",
+      "triangles": 72,
+      "vertices": 48,
+      "bounds": [
+        -1.17,
+        0.29,
+        -2.475,
+        1.17,
+        1.245,
+        2.475
+      ],
+      "dimensions": [
+        2.34,
+        0.96,
+        4.95
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Veh_Hyper_Body": {
+      "category": "vehicle",
+      "triangles": 60,
+      "vertices": 40,
+      "bounds": [
+        -1.1,
+        0.15,
+        -2.04,
+        1.1,
+        1.06,
+        2.075
+      ],
+      "dimensions": [
+        2.2,
+        0.91,
+        4.11
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Spoiler_T1": {
+      "category": "tuning_spoiler",
+      "triangles": 12,
+      "vertices": 8,
+      "bounds": [
+        -0.825,
+        0.01,
+        -0.12,
+        0.825,
+        0.11,
+        0.12
+      ],
+      "dimensions": [
+        1.65,
+        0.1,
+        0.24
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Spoiler_T2": {
+      "category": "tuning_spoiler",
+      "triangles": 60,
+      "vertices": 40,
+      "bounds": [
+        -0.94,
+        0.01,
+        -0.21,
+        0.94,
+        0.49,
+        0.21
+      ],
+      "dimensions": [
+        1.88,
+        0.48,
+        0.42
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Spoiler_T3": {
+      "category": "tuning_spoiler",
+      "triangles": 72,
+      "vertices": 48,
+      "bounds": [
+        -1.065,
+        0.01,
+        -0.28,
+        1.065,
+        0.79,
+        0.28
+      ],
+      "dimensions": [
+        2.13,
+        0.78,
+        0.56
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Bumper_T1": {
+      "category": "tuning_bumper",
+      "triangles": 24,
+      "vertices": 16,
+      "bounds": [
+        -0.94,
+        -0.08,
+        -1.21,
+        0.94,
+        0.11,
+        1.175
+      ],
+      "dimensions": [
+        1.88,
+        0.19,
+        2.38
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Bumper_T2": {
+      "category": "tuning_bumper",
+      "triangles": 48,
+      "vertices": 32,
+      "bounds": [
+        -1.08,
+        -0.1,
+        -1.29,
+        1.08,
+        0.18,
+        1.25
+      ],
+      "dimensions": [
+        2.16,
+        0.28,
+        2.54
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Bumper_T3": {
+      "category": "tuning_bumper",
+      "triangles": 72,
+      "vertices": 48,
+      "bounds": [
+        -1.14,
+        -0.1,
+        -1.44,
+        1.14,
+        0.26,
+        1.39
+      ],
+      "dimensions": [
+        2.28,
+        0.36,
+        2.83
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Wheel_T1": {
+      "category": "tuning_wheel",
+      "triangles": 24,
+      "vertices": 16,
+      "bounds": [
+        -0.14,
+        -0.39,
+        -0.39,
+        0.15,
+        0.39,
+        0.39
+      ],
+      "dimensions": [
+        0.29,
+        0.78,
+        0.78
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Wheel_T2": {
+      "category": "tuning_wheel",
+      "triangles": 36,
+      "vertices": 24,
+      "bounds": [
+        -0.16,
+        -0.41,
+        -0.41,
+        0.16,
+        0.41,
+        0.41
+      ],
+      "dimensions": [
+        0.32,
+        0.82,
+        0.82
+      ],
+      "material": "M_Vehicle_Master"
+    },
+    "SM_Part_Wheel_T3": {
+      "category": "tuning_wheel",
+      "triangles": 36,
+      "vertices": 24,
+      "bounds": [
+        -0.17,
+        -0.42,
+        -0.42,
+        0.17,
+        0.42,
+        0.42
+      ],
+      "dimensions": [
+        0.34,
+        0.84,
+        0.84
+      ],
+      "material": "M_Vehicle_Master"
+    }
+  },
+  "sockets": {
+    "SM_Veh_Coupe_Body": {
+      "rear_deck": [
+        0.0,
+        0.95,
+        2.2
+      ],
+      "front_bumper": [
+        0.0,
+        0.35,
+        -2.25
+      ],
+      "wheel_fl": [
+        -0.98,
+        0.405,
+        -1.35
+      ],
+      "wheel_fr": [
+        0.98,
+        0.405,
+        -1.35
+      ],
+      "wheel_rl": [
+        -0.98,
+        0.405,
+        1.34
+      ],
+      "wheel_rr": [
+        0.98,
+        0.405,
+        1.34
+      ]
+    },
+    "SM_Veh_Muscle_Body": {
+      "rear_deck": [
+        0.0,
+        0.9,
+        2.45
+      ],
+      "front_bumper": [
+        0.0,
+        0.38,
+        -2.48
+      ],
+      "wheel_fl": [
+        -1.06,
+        0.415,
+        -1.52
+      ],
+      "wheel_fr": [
+        1.06,
+        0.415,
+        -1.52
+      ],
+      "wheel_rl": [
+        -1.06,
+        0.415,
+        1.49
+      ],
+      "wheel_rr": [
+        1.06,
+        0.415,
+        1.49
+      ]
+    },
+    "SM_Veh_Hyper_Body": {
+      "rear_deck": [
+        0.0,
+        1.05,
+        2.02
+      ],
+      "front_bumper": [
+        0.0,
+        0.3,
+        -2.04
+      ],
+      "wheel_fl": [
+        -1.01,
+        0.445,
+        -1.26
+      ],
+      "wheel_fr": [
+        1.01,
+        0.445,
+        -1.26
+      ],
+      "wheel_rl": [
+        -1.01,
+        0.445,
+        1.25
+      ],
+      "wheel_rr": [
+        1.01,
+        0.445,
+        1.25
+      ]
+    }
+  },
+  "summary": {
+    "total_assets": 12,
+    "total_triangles": 588,
+    "total_vertices": 392
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "The schema declares its version and the current build is v3 (§22)",
+      "pass": true
+    },
+    {
+      "name": "A v1 save migrates forward without losing progress (§22)",
+      "pass": true
+    },
+    {
+      "name": "Migration refuses saves from the future instead of corrupting them",
+      "pass": true
+    },
+    {
+      "name": "sanitize migrates first, then clamps everything (§22)",
+      "pass": true
+    },
+    {
+      "name": "Loading a v1 save upgrades it on disk and records where it came from",
+      "pass": true
+    },
+    {
+      "name": "A corrupt save is recovered from the backup, never silently wiped (§22)",
+      "pass": true
+    },
+    {
+      "name": "A corrupt save with no usable backup falls back to a clean start",
+      "pass": true
+    },
+    {
+      "name": "A save from a newer build is treated as unreadable, not as garbage data",
+      "pass": true
+    },
+    {
+      "name": "Saving keeps the previous payload as a backup (§22 backup -> validate -> recover)",
+      "pass": true
+    },
+    {
+      "name": "Progress still works with no storage at all",
+      "pass": true
+    },
+    {
+      "name": "Round-tripping an exported save preserves it exactly",
+      "pass": true
+    }
+  ]
+}

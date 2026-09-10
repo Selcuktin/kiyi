@@ -1,0 +1,861 @@
+{
+  "scenarios": 176,
+  "impacts": 111,
+  "samples": [
+    {
+      "speed": 20,
+      "angle": 0,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 3.51
+    },
+    {
+      "speed": 20,
+      "angle": 0,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.53
+    },
+    {
+      "speed": 20,
+      "angle": 0,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.11
+    },
+    {
+      "speed": 20,
+      "angle": 0,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.88
+    },
+    {
+      "speed": 20,
+      "angle": 15,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 3.28
+    },
+    {
+      "speed": 20,
+      "angle": 15,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.36
+    },
+    {
+      "speed": 20,
+      "angle": 15,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.97
+    },
+    {
+      "speed": 20,
+      "angle": 15,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.69
+    },
+    {
+      "speed": 20,
+      "angle": 30,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.64
+    },
+    {
+      "speed": 20,
+      "angle": 30,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.9
+    },
+    {
+      "speed": 20,
+      "angle": 30,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.58
+    },
+    {
+      "speed": 20,
+      "angle": 30,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.16
+    },
+    {
+      "speed": 20,
+      "angle": 45,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.76
+    },
+    {
+      "speed": 20,
+      "angle": 45,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.26
+    },
+    {
+      "speed": 20,
+      "angle": 45,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 1.44
+    },
+    {
+      "speed": 50,
+      "angle": 0,
+      "type": "VEHICLE_STATIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 15.97
+    },
+    {
+      "speed": 50,
+      "angle": 0,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 11.5
+    },
+    {
+      "speed": 50,
+      "angle": 0,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 9.58
+    },
+    {
+      "speed": 50,
+      "angle": 0,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 13.1
+    },
+    {
+      "speed": 50,
+      "angle": 15,
+      "type": "VEHICLE_STATIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 14.9
+    },
+    {
+      "speed": 50,
+      "angle": 15,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 10.73
+    },
+    {
+      "speed": 50,
+      "angle": 15,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 8.94
+    },
+    {
+      "speed": 50,
+      "angle": 15,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 12.22
+    },
+    {
+      "speed": 50,
+      "angle": 30,
+      "type": "VEHICLE_STATIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 11.98
+    },
+    {
+      "speed": 50,
+      "angle": 30,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 8.63
+    },
+    {
+      "speed": 50,
+      "angle": 30,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 3.95
+    },
+    {
+      "speed": 50,
+      "angle": 30,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 9.82
+    },
+    {
+      "speed": 50,
+      "angle": 45,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 4.39
+    },
+    {
+      "speed": 50,
+      "angle": 45,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 3.16
+    },
+    {
+      "speed": 50,
+      "angle": 45,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 2.64
+    },
+    {
+      "speed": 50,
+      "angle": 45,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "FRONT",
+      "lossPct": 15,
+      "damage": 3.6
+    },
+    {
+      "speed": 50,
+      "angle": 60,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 2.2
+    },
+    {
+      "speed": 50,
+      "angle": 60,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 1.58
+    },
+    {
+      "speed": 50,
+      "angle": 60,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 1.32
+    },
+    {
+      "speed": 50,
+      "angle": 60,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 1.8
+    },
+    {
+      "speed": 100,
+      "angle": 0,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 70.28
+    },
+    {
+      "speed": 100,
+      "angle": 0,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 78,
+      "damage": 34.5
+    },
+    {
+      "speed": 100,
+      "angle": 0,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 78,
+      "damage": 28.75
+    },
+    {
+      "speed": 100,
+      "angle": 0,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 78,
+      "damage": 39.29
+    },
+    {
+      "speed": 100,
+      "angle": 15,
+      "type": "VEHICLE_STATIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 70,
+      "damage": 44.71
+    },
+    {
+      "speed": 100,
+      "angle": 15,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 70,
+      "damage": 32.19
+    },
+    {
+      "speed": 100,
+      "angle": 15,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 70,
+      "damage": 26.82
+    },
+    {
+      "speed": 100,
+      "angle": 15,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 70,
+      "damage": 36.66
+    },
+    {
+      "speed": 100,
+      "angle": 30,
+      "type": "VEHICLE_STATIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 35.94
+    },
+    {
+      "speed": 100,
+      "angle": 30,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 25.88
+    },
+    {
+      "speed": 100,
+      "angle": 30,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 40,
+      "damage": 14.38
+    },
+    {
+      "speed": 100,
+      "angle": 30,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 29.47
+    },
+    {
+      "speed": 100,
+      "angle": 45,
+      "type": "VEHICLE_STATIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 32.6,
+      "damage": 15.97
+    },
+    {
+      "speed": 100,
+      "angle": 45,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 32.6,
+      "damage": 11.5
+    },
+    {
+      "speed": 100,
+      "angle": 45,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 32.6,
+      "damage": 9.58
+    },
+    {
+      "speed": 100,
+      "angle": 45,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 32.6,
+      "damage": 13.1
+    },
+    {
+      "speed": 100,
+      "angle": 60,
+      "type": "VEHICLE_STATIC",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 4.39
+    },
+    {
+      "speed": 100,
+      "angle": 60,
+      "type": "VEHICLE_WORLD",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 3.16
+    },
+    {
+      "speed": 100,
+      "angle": 60,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 2.64
+    },
+    {
+      "speed": 100,
+      "angle": 60,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 3.6
+    },
+    {
+      "speed": 150,
+      "angle": 0,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 105.42
+    },
+    {
+      "speed": 150,
+      "angle": 0,
+      "type": "VEHICLE_WORLD",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 75.9
+    },
+    {
+      "speed": 150,
+      "angle": 0,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 78,
+      "damage": 43.12
+    },
+    {
+      "speed": 150,
+      "angle": 0,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 86.44
+    },
+    {
+      "speed": 150,
+      "angle": 15,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 98.36
+    },
+    {
+      "speed": 150,
+      "angle": 15,
+      "type": "VEHICLE_WORLD",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 70.82
+    },
+    {
+      "speed": 150,
+      "angle": 15,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 70,
+      "damage": 40.24
+    },
+    {
+      "speed": 150,
+      "angle": 15,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 80.65
+    },
+    {
+      "speed": 150,
+      "angle": 30,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 79.06
+    },
+    {
+      "speed": 150,
+      "angle": 30,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 38.81
+    },
+    {
+      "speed": 150,
+      "angle": 30,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 32.34
+    },
+    {
+      "speed": 150,
+      "angle": 30,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 54.8,
+      "damage": 44.2
+    },
+    {
+      "speed": 150,
+      "angle": 45,
+      "type": "VEHICLE_STATIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 35.94
+    },
+    {
+      "speed": 150,
+      "angle": 45,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 25.88
+    },
+    {
+      "speed": 150,
+      "angle": 45,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "FRONT",
+      "lossPct": 32.6,
+      "damage": 14.38
+    },
+    {
+      "speed": 150,
+      "angle": 45,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 29.47
+    },
+    {
+      "speed": 150,
+      "angle": 60,
+      "type": "VEHICLE_STATIC",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 11.98
+    },
+    {
+      "speed": 150,
+      "angle": 60,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 8.63
+    },
+    {
+      "speed": 150,
+      "angle": 60,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "LIGHT",
+      "zone": "RIGHT",
+      "lossPct": 14.6,
+      "damage": 3.95
+    },
+    {
+      "speed": 150,
+      "angle": 60,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 9.82
+    },
+    {
+      "speed": 220,
+      "angle": 0,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 154.61
+    },
+    {
+      "speed": 220,
+      "angle": 0,
+      "type": "VEHICLE_WORLD",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 111.32
+    },
+    {
+      "speed": 220,
+      "angle": 0,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 92.77
+    },
+    {
+      "speed": 220,
+      "angle": 0,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 126.78
+    },
+    {
+      "speed": 220,
+      "angle": 15,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 144.25
+    },
+    {
+      "speed": 220,
+      "angle": 15,
+      "type": "VEHICLE_WORLD",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 103.86
+    },
+    {
+      "speed": 220,
+      "angle": 15,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 86.55
+    },
+    {
+      "speed": 220,
+      "angle": 15,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 118.29
+    },
+    {
+      "speed": 220,
+      "angle": 30,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 115.96
+    },
+    {
+      "speed": 220,
+      "angle": 30,
+      "type": "VEHICLE_WORLD",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 83.49
+    },
+    {
+      "speed": 220,
+      "angle": 30,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 69.58
+    },
+    {
+      "speed": 220,
+      "angle": 30,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 95.09
+    },
+    {
+      "speed": 220,
+      "angle": 45,
+      "type": "VEHICLE_STATIC",
+      "severity": "TOTAL",
+      "zone": "FRONT",
+      "lossPct": 90,
+      "damage": 77.31
+    },
+    {
+      "speed": 220,
+      "angle": 45,
+      "type": "VEHICLE_WORLD",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 37.95
+    },
+    {
+      "speed": 220,
+      "angle": 45,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 31.62
+    },
+    {
+      "speed": 220,
+      "angle": 45,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "HEAVY",
+      "zone": "FRONT",
+      "lossPct": 50,
+      "damage": 43.22
+    },
+    {
+      "speed": 220,
+      "angle": 60,
+      "type": "VEHICLE_STATIC",
+      "severity": "HEAVY",
+      "zone": "RIGHT",
+      "lossPct": 50,
+      "damage": 26.35
+    },
+    {
+      "speed": 220,
+      "angle": 60,
+      "type": "VEHICLE_WORLD",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 12.65
+    },
+    {
+      "speed": 220,
+      "angle": 60,
+      "type": "VEHICLE_TRAFFIC",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 10.54
+    },
+    {
+      "speed": 220,
+      "angle": 60,
+      "type": "VEHICLE_VEHICLE",
+      "severity": "MEDIUM",
+      "zone": "RIGHT",
+      "lossPct": 20,
+      "damage": 14.41
+    }
+  ]
+}
