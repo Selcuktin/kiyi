@@ -250,7 +250,13 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
 .garage-pr-box strong{font-size:16px;color:#fbbf24;font-weight:900}
 .pr-upgrade-delta{font-size:12px;color:#86efac;font-weight:800}
 .card-pr{position:absolute;top:10px;right:10px;background:rgba(15,23,42,.85);border:1px solid rgba(251,191,36,.5);color:#fbbf24;font-weight:900;font-size:11px;padding:3px 8px;border-radius:8px}
-.mode-pr-badge{display:inline-block;font-size:9px;color:#fde047;background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.35);padding:2px 6px;border-radius:6px;margin-top:4px;font-weight:800}
+.mode-pr-badge{display:inline-block;font-size:9px;color:#fde047;background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.35);padding:2px 6px;border-radius:6px;font-weight:800}
+.mode-top{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:2px}
+.mode-top span:first-child{font-size:12px;font-weight:800;letter-spacing:.06em;color:#38bdf8}
+.mode{transition:all .18s ease;border-radius:10px;border:1.5px solid rgba(88,121,130,.5)}
+.mode:hover{border-color:#38bdf8;transform:translateY(-1px);background:rgba(18,52,65,.9)}
+.mode[aria-pressed=true]{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(15,23,42,.85))!important;border-color:#fbbf24!important;box-shadow:0 0 16px rgba(245,158,11,.35);transform:scale(1.02)}
+.mode[aria-pressed=true] strong{color:#fef08a}
 </style></head><body data-driving="false"><button id="adminBtn" class="admin-btn" aria-label="Yönetici ve Test Paneli">⚡ ADMIN</button>
 <div id="adminModal" class="admin-modal" hidden>
   <div class="admin-panel">
