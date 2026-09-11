@@ -9,6 +9,10 @@ const AI_PROFILES={
  MARTI:{aggression:.50,mistakeChance:.001,defenseDist:18,overtake:true},
  AKINTI:{aggression:.85,mistakeChance:.003,defenseDist:24,overtake:true},
  FENER:{aggression:.25,mistakeChance:.0005,defenseDist:14,overtake:true},
+ 'DEMİR':{aggression:.88,mistakeChance:.0004,defenseDist:22,overtake:true},
+ 'SİREN':{aggression:.92,mistakeChance:.0002,defenseDist:26,overtake:true},
+ 'FIRTINA':{aggression:.95,mistakeChance:.0001,defenseDist:28,overtake:true},
+ 'GÖLGE':{aggression:.98,mistakeChance:0,defenseDist:32,overtake:true},
  'TRAFİK':{aggression:.05,mistakeChance:0,defenseDist:0,overtake:false,isTraffic:true}
 };
 
@@ -157,7 +161,21 @@ class Driver {
  render(alpha){S.interpolateInto(this.previous,this.state,alpha,this.renderState);return this.view;}
 }
 class PhysicalRivals {
- constructor(laps=2){this.bots=[new Driver(C.CARS[0],9,-2.5,27,'MARTI','#e4d7b6',laps),new Driver(C.CARS[1],19,2.5,30,'AKINTI','#59ced6',laps),new Driver(C.CARS[2],29,0,25,'FENER','#acd97a',laps)];this.views=this.bots.map(b=>b.view);}
+ constructor(laps=2, bossConfig=null){
+  let bots=[new Driver(C.CARS[0],9,-2.5,27,'MARTI','#e4d7b6',laps),new Driver(C.CARS[1],19,2.5,30,'AKINTI','#59ced6',laps),new Driver(C.CARS[2],29,0,25,'FENER','#acd97a',laps)];
+  if(bossConfig&&(bossConfig.name||bossConfig.boss)){
+   const bName=(bossConfig.name||bossConfig.boss||'DEMİR').toLocaleUpperCase('tr-TR');
+   const bCar=bossConfig.car||bossConfig.bossCar||'kivilcim';
+   const bColor=bossConfig.color||bossConfig.bossColor||'#d90429';
+   const bSpec=C.CARS.find(c=>c.id===bCar)||C.CARS[0];
+   const bossDriver=new Driver(bSpec,29,0,32,bName,bColor,laps,{aggression:0.95,mistakeChance:0.0001,defenseDist:28,overtake:true,isBoss:true});
+   bossDriver.isBoss=true;
+   bots=[bossDriver,new Driver(C.CARS[0],9,-2.5,27,'MARTI','#e4d7b6',laps),new Driver(C.CARS[1],19,2.5,29,'AKINTI','#59ced6',laps)];
+   this.bossDriver=bossDriver;
+  }
+  this.bots=bots;
+  this.views=this.bots.map(b=>b.view);
+ }
  step(dt,world,player,traffic=[]){for(const b of this.bots)b.step(dt,world,player,this.bots);}
  advance(dt){for(const b of this.bots)b.advance(dt);}
  position(race,player){return S.Rivals.prototype.position.call(this,race,player);}
