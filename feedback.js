@@ -436,6 +436,113 @@
 		}
 	}
 
+	/* Procedural WebAudio Radio Engine (KIYI FM) — 3 Stations + Zero External Assets */
+	class KiyiRadio {
+		constructor(audioCtx = null) {
+			this.audioCtx = audioCtx
+			this.stations = [
+				{ id: 'synthwave', name: 'KIYI FM — NIGHT GLOW', bpm: 124, scale: [130.81, 146.83, 155.56, 174.61, 196.00, 220.00, 246.94, 261.63], bassPattern: [0, 0, 4, 4, 3, 3, 5, 5], leadPattern: [7, 4, 2, 4, 5, 4, 3, 2] },
+				{ id: 'darksynth', name: 'OUTLAW BEATS — PURSUIT', bpm: 132, scale: [110.00, 123.47, 130.81, 146.83, 164.81, 174.61, 196.00, 220.00], bassPattern: [0, 0, 0, 3, 0, 0, 5, 4], leadPattern: [0, 3, 5, 7, 6, 5, 3, 1] },
+				{ id: 'chillwave', name: 'TOUGE DREAMS — MIDNIGHT MIST', bpm: 96, scale: [146.83, 164.81, 174.61, 196.00, 220.00, 246.94, 261.63, 293.66], bassPattern: [0, 2, 4, 2, 5, 4, 2, 0], leadPattern: [4, 6, 7, 6, 4, 2, 1, 0] },
+				{ id: 'off', name: 'RADYO: KAPALI', bpm: 0, scale: [], bassPattern: [], leadPattern: [] }
+			]
+			this.currentStation = 0
+			this.timer = null
+			this.step = 0
+			this.volume = 0.35
+			this.muted = false
+			this.active = false
+			this.gainNode = null
+		}
+
+		setAudioContext(ctx) {
+			this.audioCtx = ctx
+			if (ctx && !this.gainNode) {
+				try {
+					this.gainNode = ctx.createGain()
+					this.gainNode.gain.setValueAtTime(this.muted ? 0 : this.volume, ctx.currentTime)
+					this.gainNode.connect(ctx.destination)
+				} catch {}
+			}
+		}
+
+		start() {
+			if (this.active) return
+			this.active = true
+			this.step = 0
+			this.scheduleNext()
+		}
+
+		stop() {
+			this.active = false
+			if (this.timer) {
+				clearTimeout(this.timer)
+				this.timer = null
+			}
+		}
+
+		cycleStation() {
+			this.currentStation = (this.currentStation + 1) % this.stations.length
+			this.step = 0
+			const st = this.stations[this.currentStation]
+			if (st.id === 'off') {
+				this.stop()
+			} else {
+				if (!this.active) this.start()
+			}
+			return st
+		}
+
+		getStation() {
+			return this.stations[this.currentStation]
+		}
+
+		scheduleNext() {
+			if (!this.active) return
+			const st = this.stations[this.currentStation]
+			if (!st || st.id === 'off' || !st.bpm) return
+			const stepDuration = 60 / st.bpm / 4
+			this.playStep(this.step, st)
+			this.step = (this.step + 1) % 16
+			this.timer = setTimeout(() => this.scheduleNext(), Math.max(10, stepDuration * 1000))
+		}
+
+		playStep(stepIndex, st) {
+			if (this.muted || !this.audioCtx || this.audioCtx.state !== 'running' || !this.gainNode) return
+			try {
+				const now = this.audioCtx.currentTime
+				const bassNoteIndex = st.bassPattern[Math.floor(stepIndex / 2) % st.bassPattern.length]
+				const bassFreq = st.scale[bassNoteIndex] || 130.81
+				if (stepIndex % 2 === 0) {
+					const osc = this.audioCtx.createOscillator()
+					const g = this.audioCtx.createGain()
+					osc.type = st.id === 'darksynth' ? 'sawtooth' : 'triangle'
+					osc.frequency.setValueAtTime(bassFreq * 0.5, now)
+					g.gain.setValueAtTime(this.volume * 0.4, now)
+					g.gain.exponentialRampToValueAtTime(0.001, now + 0.16)
+					osc.connect(g)
+					g.connect(this.gainNode)
+					osc.start(now)
+					osc.stop(now + 0.18)
+				}
+				if (stepIndex % 4 === 1 || stepIndex % 4 === 3) {
+					const leadNoteIndex = st.leadPattern[stepIndex % st.leadPattern.length]
+					const leadFreq = (st.scale[leadNoteIndex] || 261.63) * 2
+					const osc = this.audioCtx.createOscillator()
+					const g = this.audioCtx.createGain()
+					osc.type = st.id === 'chillwave' ? 'sine' : 'sawtooth'
+					osc.frequency.setValueAtTime(leadFreq, now)
+					g.gain.setValueAtTime(this.volume * 0.22, now)
+					g.gain.exponentialRampToValueAtTime(0.001, now + 0.12)
+					osc.connect(g)
+					g.connect(this.gainNode)
+					osc.start(now)
+					osc.stop(now + 0.14)
+				}
+			} catch {}
+		}
+	}
+
 	const api = {
 		EVENTS,
 		SHAKE,
@@ -449,6 +556,7 @@
 		Bus,
 		Shake,
 		AudioSynthesizer,
+		KiyiRadio,
 	}
 	root.KiyiFeedback = api
 	if (typeof module !== 'undefined') module.exports = api

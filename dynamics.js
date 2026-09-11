@@ -189,7 +189,20 @@ class Traffic {
 }
 function collisions(player,rivals,traffic){
  const bots=rivals?rivals.bots:EMPTY,cars=traffic?traffic.cars:EMPTY;
- for(let i=0;i<bots.length;i++){C.resolvePair(player,bots[i].vehicle);for(let j=i+1;j<bots.length;j++)C.resolvePair(bots[i].vehicle,bots[j].vehicle);for(const t of cars)C.resolvePair(bots[i].vehicle,t.vehicle,C.COLLISION.VEHICLE_TRAFFIC);}
+ for(let i=0;i<bots.length;i++){
+  const prevImp=bots[i].vehicle?.damage?.impacts||0;
+  C.resolvePair(player,bots[i].vehicle);
+  if(player?.s&&Math.abs(player.s.speed)>16&&bots[i].vehicle?.damage?.impacts>prevImp){
+   if(!bots[i].takedownTimer||bots[i].takedownTimer<=0){
+    bots[i].takedownTimer=3.5;
+    player.s.takedowns=(player.s.takedowns||0)+1;
+    player.s.lastTakedown={name:bots[i].name,time:Date.now()};
+    player.s.nitro=Math.min(100,(player.s.nitro||0)+40);
+   }
+  }
+  for(let j=i+1;j<bots.length;j++)C.resolvePair(bots[i].vehicle,bots[j].vehicle);
+  for(const t of cars)C.resolvePair(bots[i].vehicle,t.vehicle,C.COLLISION.VEHICLE_TRAFFIC);
+ }
  for(let i=0;i<cars.length;i++){C.resolvePair(player,cars[i].vehicle,C.COLLISION.VEHICLE_TRAFFIC);for(let j=i+1;j<cars.length;j++)C.resolvePair(cars[i].vehicle,cars[j].vehicle,C.COLLISION.VEHICLE_TRAFFIC);}
 }
 function checkSlipstream(playerVehicle, others, dt) {

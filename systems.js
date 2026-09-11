@@ -3,11 +3,15 @@
 function interpolate(a,b,t){t=C.clamp(t,0,1);const p={...b};for(const k of['x','y','z','speed','steer','nitro'])p[k]=C.mix(a[k]||0,b[k]||0,t);for(const k of['yaw','wheelSpin'])p[k]=(a[k]||0)+C.wrap((b[k]||0)-(a[k]||0))*t;return p;}
 /* CAM-01 — parametric collision shake layered on the existing stable camera (§7.6, §39).
    The shake only displaces the eye; the look target follows at 35% so the car stays framed. */
-class StableCamera{constructor(){this.yaw=0;this.initialized=false;this.fov=58;this.shake=new F.Shake();}
+class StableCamera{constructor(){this.yaw=0;this.initialized=false;this.fov=58;this.shake=new F.Shake();this.mode=0;}
 reset(){this.initialized=false;this.shake.reset();}
+cycleMode(){this.mode=(this.mode+1)%3;return this.mode;}
+setMode(m){this.mode=Math.max(0,m%3);return this.mode;}
 impact(profile,scale=1){return this.shake.trigger(profile,scale);}
 update(p,dt,portrait=false,menu=false,reduced=false){this.fov=portrait?67:58;if(menu){this.initialized=false;this.shake.reset();return{eye:[p.x+7,4.6+p.y,p.z+10],target:[p.x-14,p.y+1.4,p.z-6],fov:this.fov,shake:{x:0,y:0,active:false}};}if(!this.initialized||reduced){this.yaw=p.yaw;this.initialized=true;}else this.yaw=C.wrap(this.yaw+C.wrap(p.yaw-this.yaw)*(1-Math.exp(-9*C.clamp(dt,0,.1))));const fx=Math.sin(this.yaw),fz=-Math.cos(this.yaw),d=portrait?11.4:10.7;
 this.shake.update(dt);const sx=reduced?0:this.shake.x,sy=reduced?0:this.shake.y,rx=Math.cos(this.yaw),rz=Math.sin(this.yaw);
+if(this.mode===1){const dClose=portrait?7.4:6.8;return{eye:[p.x-fx*dClose+rx*sx,p.y+3.4+sy,p.z-fz*dClose+rz*sx],target:[p.x+fx*6+rx*sx*.35,p.y+1.2+sy*.35,p.z+fz*6+rz*sx*.35],fov:this.fov,shake:{x:sx,y:sy,active:this.shake.active}};}
+if(this.mode===2){return{eye:[p.x+fx*0.8+rx*sx*.5,p.y+1.18+sy*.5,p.z+fz*0.8+rz*sx*.5],target:[p.x+fx*25+rx*sx*.1,p.y+1.1+sy*.1,p.z+fz*25+rz*sx*.1],fov:this.fov+4,shake:{x:sx,y:sy,active:this.shake.active}};}
 return{eye:[p.x-fx*d+rx*sx,p.y+5.6+sy,p.z-fz*d+rz*sx],target:[p.x+fx*7+rx*sx*.35,p.y+1+sy*.35,p.z+fz*7+rz*sx*.35],fov:this.fov,shake:{x:sx,y:sy,active:this.shake.active}};}}
 const pts=[[5,146],[5,-70]];function arc(cx,cz,start){for(let i=1;i<=16;i++){const a=start+i*Math.PI/32;pts.push([cx+10*Math.cos(a),cz+10*Math.sin(a)]);}}arc(15,-70,Math.PI);pts.push([150,-80]);arc(150,-70,Math.PI*1.5);pts.push([160,150]);arc(150,150,0);pts.push([15,160]);arc(15,150,Math.PI/2);pts.push([5,146]);const segments=[];let length=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);segments.push({a,b,start:length,length:d});length+=d;}
 function pathAt(distance,lane=0){let s=((distance%length)+length)%length;const g=segments.find(x=>s<x.start+x.length)||segments.at(-1),t=C.clamp((s-g.start)/g.length,0,1),dx=(g.b[0]-g.a[0])/g.length,dz=(g.b[1]-g.a[1])/g.length;return{x:C.mix(g.a[0],g.b[0],t)-dz*lane,z:C.mix(g.a[1],g.b[1],t)+dx*lane,y:0,yaw:Math.atan2(dx,-dz)};}
