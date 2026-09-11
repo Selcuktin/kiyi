@@ -200,6 +200,67 @@ function menuRefresh(){
     else if(progress.rep<1200&&tierEl.value==='3')tierEl.value='2';
   }
   renderChapters();
+  renderNextGoal(progress);
+}
+function getNextGoal(prog){
+  const beaten=prog.data.career?.beatenBosses||[];
+  const rep=prog.rep;
+  const coins=prog.data.coins;
+  const curCar=prog.data.selected;
+  const pr=prog.getPR?prog.getPR(curCar):calcPR(curCar,prog.data.upgrades[curCar]);
+  if(!beaten.includes('kizil_liman')&&!beaten.includes('DEMİR')){
+    return{sub:'BÖLÜM 1 · KIZIL LİMAN',title:'⚔️ DEMİR DÜELLOSU',desc:"Kızıl Liman rıhtımında Demir'e meydan oku ve Bakır Hat vizesini kap.",btnText:'⚔️ DEMİR İLE DÜELLOYA BAŞLA ➔',action:'boss_0'};
+  }
+  if(rep<400){
+    const need=400-rep;
+    return{sub:'BÖLÜM 2 VİZESİ · BAKIR HAT',title:`⚡ BAKIR HAT VİZESİ (${rep}/400 REP)`,desc:`Bakır Hat'a geçmek için ${need} REP gerekiyor. Pist yarışlarında podyum gör ve rozet topla.`,btnText:'⚡ PİST YARIŞINA BAŞLA ➔',action:'race_circuit'};
+  }
+  if(!beaten.includes('bakir_hat')&&!beaten.includes('SİREN')){
+    return{sub:'BÖLÜM 2 · BAKIR HAT',title:'⚔️ SİREN DÜELLOSU',desc:"Bakır Hat otoyolunda Siren ile kapış ve Çam Sırtı vizesini aç.",btnText:'⚔️ SİREN İLE DÜELLOYA BAŞLA ➔',action:'boss_1'};
+  }
+  const canUpg=prog.canUpgrade(curCar);
+  if(canUpg.ok&&coins>=canUpg.cost){
+    return{sub:'ATÖLYE & PERFORMANS',title:`🔧 MOTOR GÜNCELLEMESİ (${pr} PR)`,desc:`Aracının gücünü artırarak sonraki liglere hazırlan (${canUpg.cost} Kredi).`,btnText:'🔧 GARAJA GİT VE YÜKSELT ➔',action:'garage'};
+  }
+  if(rep<1200){
+    const need=1200-rep;
+    return{sub:'BÖLÜM 3 VİZESİ · ÇAM SIRTI',title:`⚡ ÇAM SIRTI VİZESİ (${rep}/1200 REP)`,desc:`Dağ touge rotalarına geçiş için ${need} REP topla.`,btnText:'🏎️ TOUGE DRIFT YARIŞI ➔',action:'race_drift'};
+  }
+  if(!beaten.includes('cam_sirti')&&!beaten.includes('KARASU')){
+    return{sub:'BÖLÜM 3 · ÇAM SIRTI',title:'⚔️ KARASU DÜELLOSU',desc:'Çam Sırtı zirvesinde Karasu ile kapış.',btnText:'⚔️ KARASU İLE DÜELLOYA BAŞLA ➔',action:'boss_2'};
+  }
+  return{sub:'BÖLÜM 4 · TERSANE KOYU',title:'👑 KIYI EFSANESİ ŞAMPİYONLUĞU',desc:'Tüm şehir sokaklarının mutlak şampiyonu olmak için son düelloyu kazan.',btnText:'👑 FİNAL DÜELLOSU ➔',action:'boss_3'};
+}
+function renderNextGoal(prog){
+  const goal=getNextGoal(prog);
+  if(!goal)return;
+  for(const prefix of['menu','result']){
+    const sub=$(`${prefix}NextGoalSub`),title=$(`${prefix}NextGoalTitle`),desc=$(`${prefix}NextGoalDesc`),btn=$(`${prefix}NextGoalBtn`);
+    if(sub)sub.textContent=goal.sub;
+    if(title)title.textContent=goal.title;
+    if(desc)desc.textContent=goal.desc;
+    if(btn){
+      btn.textContent=goal.btnText;
+      btn.onclick=()=>{if(progress.data.sound)synth.playClick();executeNextGoal(goal.action);};
+    }
+  }
+}
+function executeNextGoal(action){
+  if(!action)return;
+  if(action.startsWith('boss_')){
+    const chIdx=parseInt(action.split('_')[1],10);
+    progress.activeChapter=chIdx;
+    isBossDuelActive=true;
+    start();
+  }else if(action==='garage'){
+    garage();
+    show('garage');
+  }else if(action.startsWith('race_')){
+    const m=action.split('_')[1];
+    isBossDuelActive=false;
+    choose(m);
+    start();
+  }
 }
 function choose(id){mode=id;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===id)));$('lapWrap').hidden=id!=='circuit'&&id!=='elimination'&&id!=='drift';if($('tierWrap'))$('tierWrap').hidden=id==='free';$('modeNote').hidden=id==='circuit';const old=progress.data.records[progress.key()];$('modeNote').textContent=id==='free'?'12 rozetin izini sür.':id==='sprint'?'Her kapı +7 saniye.':id==='trial'?(old?'En iyi: '+C.formatTime(old.time):'İlk temiz turun hayaletin olacak.'):(C.MODES[id]?.sub||'');}
 function garage(){const d=progress.data;$('wallet').textContent=d.coins+' kredi · '+progress.rep+' REP · '+d.badges.length+'/12 rozet · '+(C.TIERS[progress.tier-1]?.name||'SOKAK');
@@ -242,7 +303,7 @@ function start(){
   heat.recompute();
   const bossCfg=isBoss?{name:activeCh.boss,car:activeCh.bossCar,color:activeCh.bossColor,isBoss:true}:null;
   rivals=(raceMode==='circuit'||raceMode==='elimination'||raceMode==='outrun')?new KiyiDynamics.PhysicalRivals(race.laps,bossCfg):null;
-  traffic=raceMode==='trial'?null:new KiyiDynamics.Traffic();
+  traffic=raceMode==='trial'?null:new KiyiDynamics.Traffic(8);
   if(raceMode==='trial'&&vehicle.damage.total>0)race.valid=false;
   if(raceMode!=='free'&&trackGates&&trackGates.length){
     const g=trackGates[0];
@@ -256,10 +317,11 @@ function toMenu(){
   if(hintFadeTimer){clearTimeout(hintFadeTimer);hintFadeTimer=0;}
   const h=$('hint');if(h)h.style.opacity='1';
   if($('bossHUD'))$('bossHUD').hidden=true;
+  if(synth&&synth.stopSiren)synth.stopSiren();
   saveCondition();race=null;heat=null;rivals=null;traffic=null;ghost=null;vehicle.reset(C.START,true);
   show('menu');menuRefresh();choose(mode);$('toast').hidden=true;toastEnd=0;
 }
-function pause(){if(!overlay&&race&&['running','countdown'].includes(race.status)){saveCondition();if($('forfeit'))$('forfeit').hidden=race.mode==='free';show('pause')}}
+function pause(){if(!overlay&&race&&['running','countdown'].includes(race.status)){if(synth&&synth.stopSiren)synth.stopSiren();saveCondition();if($('forfeit'))$('forfeit').hidden=race.mode==='free';show('pause')}}
 function finish(isForfeit=false,isBusted=false){
   if(rivals)race.position=rivals.position(race,vehicle.s);
   const win=race.status==='finished',wrecked=vehicle.damage.stateIndex>=4;
@@ -377,7 +439,8 @@ function finish(isForfeit=false,isBusted=false){
     }
     $('resultMsg').textContent+=' Hasar: '+state+(repair?' · yarış sonrası bakım uygulandı.':' · garajda onarım gerekiyor.');
   }
-  damageChanged();saveCondition();audio.beep();menuRefresh();
+  if(synth&&synth.stopSiren)synth.stopSiren();
+  damageChanged();saveCondition();audio.beep();menuRefresh();renderNextGoal(progress);
 }
 function reset(){if(!race||!race.respawn())return;vehicle.reset(race.lastSafe,true);if(vehicle.damage.stateIndex>=4){toast('Servis dışı araç yola dönüşle onarılmaz.');}if(race.status==='failed'){finish();return}show(null);toast(race.mode==='free'?'Yola döndün.':race.mode==='trial'?'Tur kayıt dışı · temiz tur için yeniden başla.':'Yola dönüldü · 3 saniye ceza.')}
 function handleEvents(es){for(const e of es){if(e==='checkpoint')audio.beep();if(e==='go'){lastCountdownStep=0;if(progress.data.sound)synth.playCountdown(0,true);}if(e==='lap')toast('TUR '+(race.completedLaps+1)+' / '+race.laps);if(e==='radar'){const spd=Math.round(race.traps?.at(-1)||0);toast('RADAR: '+spd+' km/h');flashScreen();showEventBanner('📸 FOTO-RADAR: '+spd+' KM/S!','#00f0ff');}if(e==='elimination')toast('BİR ARAÇ ELENDİ! KALAN: '+race.aliveCars);if(e==='finish'||e==='fail')finish()}}
@@ -398,7 +461,7 @@ for(const ev of dSnap.events){
 }feedback();if(vehicle.s.boost&&renderer&&!progress.data.settings.reducedVfx&&!renderer.reduced){renderer.particles.nitroTrail(vehicle.s.x,vehicle.s.y,vehicle.s.z,vehicle.s.yaw);}if(race.mode==='trial'&&vehicle.damage.total>0)race.valid=false;smokeTimer+=dt;if(!overlay&&Math.abs(vehicle.s.speed)>3&&$('hint')&&!hintFadeTimer){
   hintFadeTimer=setTimeout(()=>{const h=$('hint');if(h)h.style.opacity='0';},3000);
 }
-if(smokeTimer>=.15){smokeTimer=0;if(vehicle.damage.stateIndex>=3&&!progress.data.settings.reducedVfx&&!renderer.reduced){const s=vehicle.s;renderer.particles.burst(s.x+Math.sin(s.yaw)*1.5,s.y+.75,s.z-Math.cos(s.yaw)*1.5,0,1,0,vehicle.damage.stateIndex===4?2:1,.15);}}if(conditionDirty&&(conditionSaveTime+=dt)>=.75){saveCondition();conditionSaveTime=0;}if(heat){if(Math.abs(vehicle.s.speed)>35)heat.addInfraction('SPEEDING',dt*6);if(vehicle.s.contacts?.length>0){for(const c of vehicle.s.contacts)if(c.damage>0)heat.addInfraction('COLLISION',c.damage*1.5);}const nearPursuer=rivals?rivals.bots.some(b=>Math.hypot(b.state.x-vehicle.s.x,b.state.z-vehicle.s.z)<14):false;heat.step(dt,Math.abs(vehicle.s.speed),vehicle.damage.stateIndex,nearPursuer);if(heat.busted){race.status='failed';finish(false,true);return;}}if(vehicle.damage.stateIndex>=4){totalledTimer+=dt;if(totalledTimer>=1.2){race.status='failed';finish();return;}}}const es=race.advance(dt,before,vehicle.s,rivals);if(race.status!=='countdown')recordFrame();handleEvents(es);if(overlay)return;for(const b of C.PICKUPS)if(vehicle.s.y<3&&Math.hypot(b.x-vehicle.s.x,b.z-vehicle.s.z)<4.2&&progress.collect(b.id)){toast('ROZET '+progress.data.badges.length+'/12 · +40 KREDİ');audio.beep()}if(C.GRAFFITI)for(const g of C.GRAFFITI)if(vehicle.s.y<3&&Math.hypot(g.x-vehicle.s.x,g.z-vehicle.s.z)<4.2&&progress.collect(g.id)){toast('GRAFİTİ: '+g.name+' · +75 KREDİ');audio.beep()}ghost=record?C.ghostAt(record.frames,race.elapsed):null}
+if(smokeTimer>=.15){smokeTimer=0;if(vehicle.damage.stateIndex>=3&&!progress.data.settings.reducedVfx&&!renderer.reduced){const s=vehicle.s;renderer.particles.burst(s.x+Math.sin(s.yaw)*1.5,s.y+.75,s.z-Math.cos(s.yaw)*1.5,0,1,0,vehicle.damage.stateIndex===4?2:1,.15);}}if(conditionDirty&&(conditionSaveTime+=dt)>=.75){saveCondition();conditionSaveTime=0;}if(heat){if(Math.abs(vehicle.s.speed)>35)heat.addInfraction('SPEEDING',dt*6);if(vehicle.s.contacts?.length>0){for(const c of vehicle.s.contacts)if(c.damage>0)heat.addInfraction('COLLISION',c.damage*1.5);}let policeDist=Infinity;if(traffic&&traffic.cars){if(heat.pursuit&&!traffic.cars.some(c=>c.profile?.isPolice)){const pCar=traffic.cars[1]||traffic.cars[0];if(pCar&&!pCar.isPolice){pCar.name='POLİS';pCar.color='#ffffff';pCar.profile=KiyiDynamics.AI_PROFILES.POLIS;pCar.isPolice=true;}}for(const b of traffic.cars){if(b.profile?.isPolice||b.isPolice){const d=Math.hypot(b.state.x-vehicle.s.x,b.state.z-vehicle.s.z);if(d<policeDist)policeDist=d;}}}const nearPursuer=(rivals?rivals.bots.some(b=>Math.hypot(b.state.x-vehicle.s.x,b.state.z-vehicle.s.z)<14):false)||(policeDist<14);heat.step(dt,Math.abs(vehicle.s.speed),vehicle.damage.stateIndex,nearPursuer);if(heat.pursuit&&Number.isFinite(policeDist)&&policeDist<85&&progress.data.sound&&!overlay){synth.setSirenIntensity(Math.max(0,1-policeDist/75));}else{synth.setSirenIntensity(0);}if(heat.busted){if(synth&&synth.stopSiren)synth.stopSiren();race.status='failed';finish(false,true);return;}}if(vehicle.damage.stateIndex>=4){totalledTimer+=dt;if(totalledTimer>=1.2){race.status='failed';finish();return;}}}const es=race.advance(dt,before,vehicle.s,rivals);if(race.status!=='countdown')recordFrame();handleEvents(es);if(overlay)return;for(const b of C.PICKUPS)if(vehicle.s.y<3&&Math.hypot(b.x-vehicle.s.x,b.z-vehicle.s.z)<4.2&&progress.collect(b.id)){toast('ROZET '+progress.data.badges.length+'/12 · +40 KREDİ');audio.beep()}if(C.GRAFFITI)for(const g of C.GRAFFITI)if(vehicle.s.y<3&&Math.hypot(g.x-vehicle.s.x,g.z-vehicle.s.z)<4.2&&progress.collect(g.id)){toast('GRAFİTİ: '+g.name+' · +75 KREDİ');audio.beep()}ghost=record?C.ghostAt(record.frames,race.elapsed):null}
 const ctx=$('map').getContext('2d');function map(){ctx.clearRect(0,0,356,356);ctx.save();ctx.beginPath();ctx.arc(178,178,177,0,7);ctx.clip();ctx.fillStyle='#122f39';ctx.fillRect(0,0,356,356);ctx.translate(178,178);ctx.scale(.72,.72);ctx.fillStyle='#235363';ctx.fillRect(-250,-250,38,500);ctx.strokeStyle='#668084';ctx.lineWidth=20;ctx.beginPath();for(const v of C.ROADS){ctx.moveTo(v,-210);ctx.lineTo(v,210);ctx.moveTo(-210,v);ctx.lineTo(210,v)}ctx.stroke();if(race.mode!=='free'){ctx.strokeStyle='#edbd7a';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(5,146);for(const g of race.gates)ctx.lineTo(g.x,g.z);ctx.stroke();if(race.target){ctx.fillStyle='#96f1e8';ctx.beginPath();ctx.arc(race.target.x,race.target.z,8,0,7);ctx.fill()}}for(const b of C.PICKUPS)if(!progress.data.badges.includes(b.id)){ctx.fillStyle='#f4c26a';ctx.save();ctx.translate(b.x,b.z);ctx.rotate(Math.PI/4);ctx.fillRect(-4,-4,8,8);ctx.restore()}if(traffic)for(const bot of traffic.cars){ctx.fillStyle='#c2c7c4';ctx.fillRect(bot.state.x-3,bot.state.z-3,6,6);}if(rivals)for(const bot of rivals.bots){ctx.fillStyle=bot.color;ctx.beginPath();ctx.arc(bot.state.x,bot.state.z,6,0,7);ctx.fill();}if(ghost){ctx.fillStyle='#90eef2';ctx.beginPath();ctx.arc(ghost.x,ghost.z,6,0,7);ctx.fill()}ctx.translate(vehicle.s.x,vehicle.s.z);ctx.rotate(vehicle.s.yaw);ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(9,10);ctx.lineTo(0,6);ctx.lineTo(-9,10);ctx.closePath();ctx.fillStyle='#fff1d2';ctx.strokeStyle='#102b32';ctx.lineWidth=3;ctx.stroke();ctx.fill();ctx.restore()}
 function hud(now){
 const dh=$('driftHUD');

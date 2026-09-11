@@ -848,6 +848,78 @@
 				}
 			} catch {}
 		}
+
+		startSiren() {
+			const ctx = this._getContext()
+			if (!ctx || this.sirenActive) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				this.sirenActive = true
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				const osc = ctx.createOscillator()
+				const gain = ctx.createGain()
+				osc.type = 'sawtooth'
+				osc.frequency.setValueAtTime(750, now)
+
+				// LFO frequency sweep: authentic analog siren sweep between 650Hz and 950Hz
+				const lfo = ctx.createOscillator()
+				const lfoGain = ctx.createGain()
+				lfo.frequency.setValueAtTime(1.2, now)
+				lfoGain.gain.setValueAtTime(160, now)
+				lfo.connect(osc.frequency)
+
+				const filter = ctx.createBiquadFilter()
+				filter.type = 'lowpass'
+				filter.frequency.setValueAtTime(1400, now)
+
+				gain.gain.setValueAtTime(0, now)
+				osc.connect(filter)
+				filter.connect(gain)
+				gain.connect(dest)
+
+				lfo.start(now)
+				osc.start(now)
+
+				this.sirenOsc = osc
+				this.sirenLfo = lfo
+				this.sirenGain = gain
+			} catch {}
+		}
+
+		setSirenIntensity(intensity) {
+			const level = clamp(Number.isFinite(intensity) ? intensity : 0, 0, 1)
+			this.sirenIntensity = level
+			if (level > 0.05 && !this.sirenActive) {
+				this.startSiren()
+			} else if (level <= 0.02 && this.sirenActive) {
+				this.stopSiren()
+				return
+			}
+			if (this.sirenGain && this.audioCtx && this.sirenActive) {
+				const targetVol = this.muted ? 0 : Math.min(0.065, level * 0.055)
+				this.sirenGain.gain.setTargetAtTime(targetVol, this.audioCtx.currentTime, 0.06)
+			}
+		}
+
+		stopSiren() {
+			if (!this.sirenActive) return
+			this.sirenActive = false
+			if (this.sirenGain && this.audioCtx) {
+				try {
+					this.sirenGain.gain.setTargetAtTime(0, this.audioCtx.currentTime, 0.04)
+				} catch {}
+			}
+			const o = this.sirenOsc, l = this.sirenLfo, g = this.sirenGain
+			this.sirenOsc = null
+			this.sirenLfo = null
+			this.sirenGain = null
+			setTimeout(() => {
+				try { o?.stop(); l?.stop(); o?.disconnect(); l?.disconnect(); g?.disconnect(); } catch {}
+			}, 60)
+		}
 	}
 
 	/* Procedural WebAudio Radio Engine (KIYI FM) — 3 Stations + Zero External Assets */
@@ -991,6 +1063,9 @@
 		playVictory() { return this._getSynth().playVictory() }
 		playCountdown(step = 3, isGo = false) { return this._getSynth().playCountdown(step, isGo) }
 		playLevelUp() { return this._getSynth().playLevelUp() }
+		startSiren() { return this._getSynth().startSiren() }
+		setSirenIntensity(intensity) { return this._getSynth().setSirenIntensity(intensity) }
+		stopSiren() { return this._getSynth().stopSiren() }
 	}
 
 	const uiAudio = new KiyiUiAudio()

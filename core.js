@@ -20,11 +20,11 @@ const DRIFT = Object.freeze({
   CLIPPING_ZONE_BONUS: 1200
 });
 
-const gate=(x,z,nx,nz)=>({x,z,nx,nz,half:11.6});
+const gate=(x,z,nx,nz,half=11.6)=>({x,z,nx,nz,half});
 const TRACK_KIZIL_LIMAN = [
   gate(5, 85, 0, -1), gate(5, 15, 0, -1), gate(-65, -5, -1, 0),
   gate(-85, -65, 0, -1), gate(-145, -85, -1, 0), gate(-160, -145, 0, -1),
-  gate(-160, 85, 0, 1), gate(-80, 145, 1, 0), gate(5, 145, 1, 0)
+  gate(-160, 85, 0, 1, 55), gate(-80, 145, 1, 0), gate(5, 145, 1, 0)
 ];
 const TRACK_BAKIR_HAT = [
   gate(5, 70, 0, -1), gate(5, -60, 0, -1), gate(70, -80, 1, 0),
@@ -221,7 +221,8 @@ const GRAFFITI=[
   {id:'graffiti-10',x:125,z:-125,district:'Tersane Koyu',name:'Hız Radarı 03'},
   {id:'graffiti-11',x:165,z:-175,district:'Tersane Koyu',name:'Körfez Çeliği'}
 ];
-const onRoad=(x,z)=>ROADS.some(v=>Math.abs(x-v)<=12||Math.abs(z-v)<=12);
+const SHORTCUT_KIZIL_LIMAN = { entry: {x: -160, z: 20}, dock: {x: -205, z: 75}, exit: {x: -160, z: 135} };
+const onRoad=(x,z)=>ROADS.some(v=>Math.abs(x-v)<=12||Math.abs(z-v)<=12)||(x>=-214&&x<=-152&&z>=16&&z<=142);
 function groundAt(x,z){
   if(x>=-85&&x<=-75&&z>=20&&z<=45)return (45-z)/25*3.4;
   if(x>50&&z>50){
@@ -544,5 +545,5 @@ finish(race,frames,options={}){
 }
 function ghostAt(frames,t){if(!frames?.length||t<frames[0][0]||t>frames.at(-1)[0])return null;let lo=0,hi=frames.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(frames[m][0]<=t)lo=m;else hi=m;}const a=frames[lo],b=frames[hi],k=clamp((t-a[0])/(b[0]-a[0]||1),0,1);return{x:mix(a[1],b[1],k),z:mix(a[2],b[2],k),y:mix(a[3],b[3],k),yaw:a[4]+wrap(b[4]-a[4])*k};}
 function formatTime(seconds){const s=Math.max(0,seconds||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(Math.floor((s-Math.floor(s))*100)).padStart(2,'0');}
-const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
+const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,SHORTCUT_KIZIL_LIMAN,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
