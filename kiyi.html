@@ -224,6 +224,55 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
 .paint.neon-swatch{border-radius:50%;width:26px;height:26px;border:2px solid rgba(255,255,255,.4);cursor:pointer;transition:transform .15s ease}
 .paint.neon-swatch[aria-pressed="true"]{transform:scale(1.25);border-color:#fff;box-shadow:0 0 14px currentColor}
 .drive.aux.radio-btn,.drive.aux.cam-btn{width:46px;height:46px;border-radius:50%;background:rgba(15,23,42,.7);border:1.5px solid rgba(148,163,184,.4);color:#bae6fd;font-size:16px;font-weight:800}
+
+/* AAA Podium & Star Rating Styles */
+.podium-panel{max-width:480px;background:rgba(10,24,34,.92);backdrop-filter:blur(16px);border:1.5px solid rgba(251,191,36,.4);box-shadow:0 0 40px rgba(0,0,0,.8),0 0 20px rgba(251,191,36,.2);padding:24px;border-radius:20px;text-align:center}
+.kicker-badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;padding:4px 14px;border-radius:12px;background:rgba(251,191,36,.18);color:#fbbf24;border:1px solid rgba(251,191,36,.5);margin-bottom:8px;text-transform:uppercase}
+.podium-title{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:0 0 12px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.stars-row{display:flex;justify-content:center;gap:20px;margin:16px 0}
+.star-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.star-slot{width:56px;height:56px;border-radius:50%;background:rgba(15,23,42,.75);border:2px solid rgba(148,163,184,.3);color:rgba(148,163,184,.4);font-size:32px;display:grid;place-items:center;transition:all .3s cubic-bezier(.17,.89,.32,1.28)}
+.star-slot.earned{border-color:#fbbf24;background:radial-gradient(circle at 30% 30%,#fef08a 0%,#f59e0b 80%);color:#0b1320;box-shadow:0 0 24px rgba(251,191,36,.8),0 0 8px #fbbf24;transform:scale(1.15);animation:starPop .4s ease-out}
+@keyframes starPop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1.15);opacity:1}}
+.star-item small{font-size:10px;font-weight:700;color:#94a3b8;max-width:85px;line-height:1.2}
+.podium-counters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;background:rgba(15,23,42,.6);padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.counter-box small{font-size:10px;color:#94a3b8;letter-spacing:.06em;display:block}
+.reward-counter-val{font-size:26px;font-weight:900;color:#facc15;text-shadow:0 0 16px rgba(250,204,21,.5);font-variant-numeric:tabular-nums}
+.rep-counter-val{font-size:24px;font-weight:900;color:#38bdf8;text-shadow:0 0 16px rgba(56,189,248,.5);font-variant-numeric:tabular-nums}
+.podium-msg{font-size:13px;color:#cbd5e1;line-height:1.4;margin:10px 0}
+.breakdown-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.breakdown-tag{font-size:11px;background:rgba(30,41,59,.7);border:1px solid rgba(148,163,184,.25);padding:4px 10px;border-radius:10px;color:#94a3b8}
+.breakdown-tag b{color:#f8fafc}
+.pulse-btn{position:relative;background:linear-gradient(135deg,#f59e0b,#d97706);border:2px solid #fbbf24;color:#0b1320;font-weight:900;letter-spacing:.04em;animation:pulseGlow 2s infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 15px rgba(245,158,11,.4)}50%{box-shadow:0 0 30px rgba(245,158,11,.8),0 0 10px #fbbf24}}
+
+/* Level Up Celebration Modal */
+.level-up-overlay{position:fixed;inset:0;background:rgba(5,13,18,.92);backdrop-filter:blur(14px);display:grid;place-items:center;z-index:10000}
+.level-up-card{position:relative;background:radial-gradient(circle at 50% 30%,rgba(30,58,71,.95) 0%,rgba(10,24,34,.98) 100%);border:2px solid #fbbf24;box-shadow:0 0 50px rgba(251,191,36,.4),0 20px 40px rgba(0,0,0,.8);border-radius:24px;padding:32px;max-width:420px;width:calc(100% - 32px);text-align:center;overflow:hidden}
+.level-up-badge-ring{width:90px;height:90px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#d97706);border:3px solid #fef08a;box-shadow:0 0 30px rgba(251,191,36,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0b1320}
+.level-up-trophy{font-size:32px;line-height:1}
+.level-up-num{font-size:22px;font-weight:900}
+.level-up-card h2{font-size:30px;font-weight:900;color:#fbbf24;margin:0 0 6px;text-shadow:0 0 20px rgba(251,191,36,.6)}
+.level-up-card h3{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;letter-spacing:.05em}
+.level-up-card p{font-size:13px;color:#cbd5e1;background:rgba(15,23,42,.8);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;margin:0 0 20px}
+
+/* Driver Profile & PR Badges */
+.driver-profile{display:flex;flex-direction:column;gap:4px;background:rgba(15,23,42,.6);border:1px solid rgba(56,189,248,.3);border-radius:12px;padding:6px 12px;margin-bottom:12px}
+.driver-badge{display:flex;justify-content:space-between;align-items:center}
+.driver-level-tag{background:#0284c7;color:#fff;font-weight:900;font-size:11px;padding:2px 8px;border-radius:8px;letter-spacing:.05em}
+.driver-title{font-size:12px;font-weight:800;color:#bae6fd}
+.driver-xp-wrap{height:6px;background:rgba(15,23,42,.9);border-radius:3px;overflow:hidden;border:1px solid rgba(56,189,248,.2)}
+.driver-xp-bar{height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8);box-shadow:0 0 8px #38bdf8;transition:width .4s ease}
+.meta-left{display:flex;align-items:center;gap:10px}
+.pr-badge{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(217,119,6,.2));border:1.5px solid rgba(251,191,36,.6);border-radius:10px;padding:2px 8px;display:inline-flex;align-items:baseline;gap:5px;box-shadow:0 0 10px rgba(245,158,11,.2)}
+.pr-badge small{font-size:9px;color:#fbbf24;font-weight:800;letter-spacing:.05em}
+.pr-badge strong{font-size:14px;color:#fff;font-weight:900}
+.garage-pr-box{margin-top:6px;display:inline-flex;align-items:baseline;gap:8px;background:rgba(15,23,42,.7);border:1px solid rgba(251,191,36,.4);border-radius:12px;padding:4px 12px}
+.garage-pr-box small{font-size:10px;color:#94a3b8;font-weight:700}
+.garage-pr-box strong{font-size:16px;color:#fbbf24;font-weight:900}
+.pr-upgrade-delta{font-size:12px;color:#86efac;font-weight:800}
+.card-pr{position:absolute;top:10px;right:10px;background:rgba(15,23,42,.85);border:1px solid rgba(251,191,36,.5);color:#fbbf24;font-weight:900;font-size:11px;padding:3px 8px;border-radius:8px}
+.mode-pr-badge{display:inline-block;font-size:9px;color:#fde047;background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.35);padding:2px 6px;border-radius:6px;margin-top:4px;font-weight:800}
 </style></head><body data-driving="false"><button id="adminBtn" class="admin-btn" aria-label="Yönetici ve Test Paneli">⚡ ADMIN</button>
 <div id="adminModal" class="admin-modal" hidden>
   <div class="admin-panel">
@@ -307,11 +356,12 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
     </div>
   </div>
 </div><div id="countdown" class="countdown" hidden>3</div><div id="toast" class="toast" role="status" hidden></div>
-<section id="menu" class="overlay menu" aria-label="Ana menü"><div class="menu-inner"><div class="eyebrow">AÇIK ŞEHİR / ARCADE YARIŞ</div><h1>KIYI <span class="edition">02</span></h1><p class="tagline">Bir şehir. Kendi rotan.</p><div class="career-wrap"><div class="career-header"><span class="career-title">KARİYER BÖLGELERİ</span><button id="bossDuelBtn" class="boss-duel-toggle" aria-pressed="false" type="button"><span class="boss-duel-icon">⚡</span><span id="bossDuelLabel">BOSS DÜELLOSU</span></button></div><div id="chapterGrid" class="chapter-grid" role="radiogroup" aria-label="Kariyer Bölgeleri"></div></div><div id="modeGrid" class="modes"></div><div class="settings"><span id="modeNote">12 rozetin izini sür.</span><label id="tierWrap" hidden>LİG <select id="raceTier" aria-label="Yarış ligi"><option value="1">Tier 1 · Sokak</option><option value="2">Tier 2 · Gece Yarı-Pro</option><option value="3">Tier 3 · Outlaw</option></select></label><label id="lapWrap" hidden>TUR <select id="laps" aria-label="Tur sayısı"><option>2</option><option>3</option><option>4</option></select></label><label>GRAFİK <select id="quality" aria-label="Grafik kalitesi"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label></div><div class="actions"><button id="play" class="primary"><span>SÜRÜŞE BAŞLA</span><span>↗</span></button><button id="garageOpen">GARAJ</button></div><div class="meta"><span id="carName">PHOENIX 455 '71</span><b><span id="coins">0</span> KREDİ · <span id="rep">0</span> REP</b></div><button class="goal-summary" id="goalsOpen" aria-label="Hedefler ve ödüller">HEDEFLER</button><div class="note"><span>Tek oyunculu · Çevrimdışı</span><span id="saveStatus">Bu tarayıcıda yerel kayıt</span></div></div><div class="scene-label"><small>KIYI ŞEHRİ / 3 BÖLGE</small><strong>Bakır Hat</strong><p>Bir sonraki virajda başka bir hikâye.</p></div></section>
-<section id="garage" class="overlay" hidden aria-label="Garaj"><div class="panel garage"><div class="garage-head"><div><div class="caps">KOLEKSİYONUN</div><h2>Garaj</h2><p id="wallet">0 kredi</p></div><button class="icon" id="garageClose" aria-label="Garajı kapat">×</button></div><p class="preview-tip">Modelleri çevirmek için üzerlerinde sürükle.</p><div id="cars" class="cars"></div><div class="garage-tools"><div id="paints" class="paints"><span>GÖVDE</span></div><div id="neons" class="paints"><span>GÖVDE ALTI NEON</span></div><div class="upgrade"><span id="level">MOTOR / SEVİYE 0 / 3</span><button id="upgrade" class="primary">YÜKSELT · 150</button></div></div><section class="condition-panel" aria-label="Araç kondisyonu"><div><strong id="condition">TEMİZ</strong><p id="conditionNote"></p></div><div class="repair-actions"><button id="repair">TAM ONARIM</button><button id="assistRepair" hidden>KISMİ YOL DESTEĞİ · ÜCRETSİZ</button></div></section><fieldset class="comfort"><legend>Sürüş geri bildirimi</legend><label><input id="reduceVfx" type="checkbox"> Azaltılmış efektler</label><label><input id="hapticsSetting" type="checkbox"> Titreşim</label><label><input id="autoGasSetting" type="checkbox"> Otomatik Gaz</label><label>Kamera sarsıntısı <select id="shakeSetting"><option value="0">Kapalı</option><option value="0.5">Az</option><option value="1">Normal</option></select></label></fieldset><div class="garage-note">Tüm krediler oyun içidir. Satın alma veya hesap gerekmez. Gelişim yalnız bu tarayıcıda saklanır.</div></div></section>
+<section id="menu" class="overlay menu" aria-label="Ana menü"><div class="menu-inner"><div class="driver-profile"><div class="driver-badge"><span class="driver-level-tag" id="driverLevelTag">LVL 1</span><span class="driver-title" id="driverTitle">SOKAK ÇAYLAĞI</span></div><div class="driver-xp-wrap"><div class="driver-xp-bar" id="driverXpBar" style="width:0%"></div></div></div><div class="eyebrow">AÇIK ŞEHİR / ARCADE YARIŞ</div><h1>KIYI <span class="edition">02</span></h1><p class="tagline">Bir şehir. Kendi rotan.</p><div class="career-wrap"><div class="career-header"><span class="career-title">KARİYER BÖLGELERİ</span><button id="bossDuelBtn" class="boss-duel-toggle" aria-pressed="false" type="button"><span class="boss-duel-icon">⚡</span><span id="bossDuelLabel">BOSS DÜELLOSU</span></button></div><div id="chapterGrid" class="chapter-grid" role="radiogroup" aria-label="Kariyer Bölgeleri"></div></div><div id="modeGrid" class="modes"></div><div class="settings"><span id="modeNote">12 rozetin izini sür.</span><label id="tierWrap" hidden>LİG <select id="raceTier" aria-label="Yarış ligi"><option value="1">Tier 1 · Sokak</option><option value="2">Tier 2 · Gece Yarı-Pro</option><option value="3">Tier 3 · Outlaw</option></select></label><label id="lapWrap" hidden>TUR <select id="laps" aria-label="Tur sayısı"><option>2</option><option>3</option><option>4</option></select></label><label>GRAFİK <select id="quality" aria-label="Grafik kalitesi"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label></div><div class="actions"><button id="play" class="primary"><span>SÜRÜŞE BAŞLA</span><span>↗</span></button><button id="garageOpen">GARAJ</button></div><div class="meta"><div class="meta-left"><span id="carName">PHOENIX 455 '71</span><div class="pr-badge"><small>GÜÇ</small><strong id="carPR">PR 285</strong></div></div><b><span id="coins">0</span> KREDİ · <span id="rep">0</span> REP</b></div><button class="goal-summary" id="goalsOpen" aria-label="Hedefler ve ödüller">HEDEFLER</button><div class="note"><span>Tek oyunculu · Çevrimdışı</span><span id="saveStatus">Bu tarayıcıda yerel kayıt</span></div></div><div class="scene-label"><small>KIYI ŞEHRİ / 3 BÖLGE</small><strong>Bakır Hat</strong><p>Bir sonraki virajda başka bir hikâye.</p></div></section>
+<section id="garage" class="overlay" hidden aria-label="Garaj"><div class="panel garage"><div class="garage-head"><div><div class="caps">KOLEKSİYONUN</div><h2>Garaj</h2><p id="wallet">0 kredi</p><div class="garage-pr-box"><small>ARAÇ GÜCÜ</small><strong id="garageCarPR">PR 285</strong><span class="pr-upgrade-delta" id="prUpgradeDelta" hidden>+35 PR</span></div></div><button class="icon" id="garageClose" aria-label="Garajı kapat">×</button></div><p class="preview-tip">Modelleri çevirmek için üzerlerinde sürükle.</p><div id="cars" class="cars"></div><div class="garage-tools"><div id="paints" class="paints"><span>GÖVDE</span></div><div id="neons" class="paints"><span>GÖVDE ALTI NEON</span></div><div class="upgrade"><span id="level">MOTOR / SEVİYE 0 / 3</span><button id="upgrade" class="primary">YÜKSELT · 150</button></div></div><section class="condition-panel" aria-label="Araç kondisyonu"><div><strong id="condition">TEMİZ</strong><p id="conditionNote"></p></div><div class="repair-actions"><button id="repair">TAM ONARIM</button><button id="assistRepair" hidden>KISMİ YOL DESTEĞİ · ÜCRETSİZ</button></div></section><fieldset class="comfort"><legend>Sürüş geri bildirimi</legend><label><input id="reduceVfx" type="checkbox"> Azaltılmış efektler</label><label><input id="hapticsSetting" type="checkbox"> Titreşim</label><label><input id="autoGasSetting" type="checkbox"> Otomatik Gaz</label><label>Kamera sarsıntısı <select id="shakeSetting"><option value="0">Kapalı</option><option value="0.5">Az</option><option value="1">Normal</option></select></label></fieldset><div class="garage-note">Tüm krediler oyun içidir. Satın alma veya hesap gerekmez. Gelişim yalnız bu tarayıcıda saklanır.</div></div></section>
 <section id="goals" class="overlay" hidden aria-label="Hedefler ve ödüller"><div class="panel goals-panel"><div class="garage-head"><div><div class="caps">BİR SONRAKİ HEDEFİN</div><h2>Şehir ligi</h2><p>Topla. Yarış. Yeni araçlarını aç.</p></div><button id="goalsClose" class="icon" aria-label="Hedefleri kapat">×</button></div><div id="goalList"></div><div class="save-actions"><button id="exportSave">KAYDI DIŞA AKTAR</button><button id="importSave">KAYDI İÇE AKTAR</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><p class="garage-note">Ödüller bir kez alınır. Kayıt dosyası cihazlar arasında elle taşınabilir.</p></div></section>
 <section id="pause" class="overlay" hidden aria-label="Duraklatıldı"><div class="panel"><div class="caps">BİR NEFES ARASI</div><h2>Şehir bekler.</h2><p>Sürüş ve yarış saati duraklatıldı.</p><div class="stack"><button id="resume" class="primary">SÜRÜŞE DÖN</button><button id="forfeit" style="background:#402020;border-color:#b44d42;color:#ffd7d2">PES ET / GÜVENLİ ÇEKİLME</button><button id="reset">YOLA DÖN · R</button><button id="quit">YARIŞI BIRAK / ANA MENÜ</button></div></div></section>
-<section id="result" class="overlay" hidden aria-label="Yarış sonucu"><div class="panel"><div class="caps" id="resultKicker">ROTA TAMAMLANDI</div><h2 id="resultTitle">ROTA SENİN.</h2><p id="resultMsg"></p><div class="stats"><div><small>TOPLAM SÜRE</small><strong id="resultTime">00:00.00</strong></div><div><small id="rewardLabel">NET KAZANÇ</small><strong id="reward">+0</strong></div><div><small>BRÜT ÖDÜL / TAMİR</small><strong id="resultBreakdown" style="font-size:18px;color:#bad3d4">+0 / -0</strong></div><div><small>KAZANILAN İTİBAR</small><strong id="resultRep" style="font-size:18px;color:#96f1e8">+0 REP</strong></div></div><div class="stack"><button id="retry" class="primary">YENİDEN YARIŞ</button><button id="resultClose">ANA MENÜ</button></div></div></section>
+<section id="result" class="overlay" hidden aria-label="Yarış sonucu"><div class="panel podium-panel"><div class="kicker-badge" id="resultKicker">ROTA TAMAMLANDI</div><h2 class="podium-title" id="resultTitle">ROTA SENİN.</h2><div class="stars-row" id="resultStars"><div class="star-item"><div class="star-slot" data-star="1">★</div><small id="starDesc1">Rotayı Tamamla</small></div><div class="star-item"><div class="star-slot" data-star="2">★</div><small id="starDesc2">Podyum Hedefi</small></div><div class="star-item"><div class="star-slot" data-star="3">★</div><small id="starDesc3">Temiz Sürüş</small></div></div><div class="podium-counters"><div class="counter-box"><small>KAZANILAN KREDİ</small><strong class="reward-counter-val" id="rewardCounter">+0 KR</strong></div><div class="counter-box"><small>KAZANILAN İTİBAR</small><strong class="rep-counter-val" id="repCounter">+0 REP</strong></div></div><p class="podium-msg" id="resultMsg"></p><div class="breakdown-tags"><span class="breakdown-tag">SÜRE: <b id="resultTime">00:00.00</b></span><span class="breakdown-tag">BRÜT / TAMİR: <b id="resultBreakdown">+0 / -0</b></span><span class="breakdown-tag">POLİS ISI BONUSU: <b id="resultHeatBonus">x1.0</b></span></div><span id="reward" hidden>+0</span><span id="resultRep" hidden>+0 REP</span><div class="stack podium-actions"><button id="resultClaimBtn" class="primary pulse-btn">ÖDÜLÜ TOPLA & DEVAM ET ➔</button><button id="retry" class="secondary">YENİDEN YARIŞ ↺</button><button id="resultClose" style="display:none">ANA MENÜ</button></div></div></section>
+<div id="levelUpModal" class="level-up-overlay" hidden><div class="level-up-card"><div class="level-up-badge-ring"><span class="level-up-trophy">🏆</span><div class="level-up-num" id="newLevelNum">5</div></div><h2>SEVİYE ATLADIN!</h2><h3 id="newLevelTitle">VİRAJ USTASI</h3><p id="levelUpBonusText">KAZANILAN BONUS: +2,500 KR & YENİ GARAJ PARÇASI</p><button id="levelUpCloseBtn" class="primary pulse-btn">HARİKA! ➔</button></div></div>
 <section id="fatal" class="overlay" hidden aria-label="Oyun açılamadı"><div class="panel"><div class="caps">3B GÖRÜNÜM AÇILAMADI</div><h2>Bir tarayıcı değişikliği.</h2><p id="errorText">Güncel Chrome veya Edge ile aç.</p><button id="reload" class="primary">YENİDEN YÜKLE</button></div></section><div id="eventBanner" class="event-banner" hidden></div><div id="flashOverlay" class="flash-overlay" hidden></div><div id="announce" class="sr" aria-live="polite"></div><noscript>Oynamak için JavaScript açık olmalıdır.</noscript>
 <script>/* KIYI original game logic. MIT. */
 (function(root){'use strict';
@@ -595,6 +645,7 @@ const ev={type,severity,severityName:SEVERITY_NAMES[severity],approachSpeed:appr
 s.contacts.push(ev);return ev;}
 class Vehicle{constructor(spec=CARS[0],level=0,tuning=null){this.spec=spec;this.level=level;this.tuning=tuning;this.damage=new Damage();this.reset();}reset(p=START,keepDamage=false){this.s={x:p.x,z:p.z,y:p.y||0,yaw:p.yaw||0,speed:0,steer:0,vx:0,vz:0,vy:0,nitro:100,boost:false,slip:0,distance:0,impact:0,reverseHold:0,nitroLocked:false,wheelSpin:0,braking:false,contacts:[],contactCooldown:0,recovery:0,scrape:0,lastSeverity:0};if(!this.damage)this.damage=new Damage();if(!keepDamage)this.damage.reset();}tune(spec,level,tuning=null){this.spec=spec;this.level=clamp(level|0,0,3);if(tuning!==undefined)this.tuning=tuning;}
 get mass(){const w=Number.isFinite(this.tuning?.weight)?this.tuning.weight:this.level;return Math.round((this.spec.mass||1200)*(1-w*0.045));}
+get pr(){return calculatePR(this.spec.id,this.level,this.tuning);}
 /* Public collision API. Rival/traffic gameplay wiring is PHASE 1; the response path is live and unit tested. */
 collide(type,nx,nz,massRatio=1,rvx,rvz){const d=Math.hypot(nx,nz)||1;return contact(this,type,nx/d,nz/d,massRatio,rvx,rvz);}
 collideWith(other,otherMass=1200,type=COLLISION.VEHICLE_VEHICLE){const s=this.s,dx=s.x-other.x,dz=s.z-other.z,d=Math.hypot(dx,dz)||1;return contact(this,type,dx/d,dz/d,otherMass/(this.mass+otherMass),s.vx-(other.vx||0),s.vz-(other.vz||0));}
@@ -628,9 +679,114 @@ class Race{constructor(mode='free',laps=3,tier=1,customGates=null,chapterIndex=0
 class Heat{constructor(){this.reset();}reset(){this.points=0;this.level=0;this.multiplier=1.0;this.pursuit=false;this.bustMeter=0;this.busted=false;this.infractions=[];}addInfraction(type,amount=15){this.points=clamp(this.points+amount,0,600);this.recompute();this.infractions.push({type,amount,time:Date.now()});if(this.infractions.length>20)this.infractions.shift();}recompute(){const thresholds=[0,50,120,220,350,500];const mults=[1.0,1.2,1.5,2.0,2.5,3.5];let lvl=0;for(let i=1;i<thresholds.length;i++){if(this.points>=thresholds[i])lvl=i;}this.level=lvl;this.multiplier=mults[lvl];this.pursuit=lvl>=1;}step(dt,playerSpeed=0,damageStateIndex=0,nearPolice=false){if(playerSpeed>35){this.points=clamp(this.points+dt*4.5,0,600);this.recompute();}if(this.pursuit){if(damageStateIndex>=4||(nearPolice&&playerSpeed<3.0)){this.bustMeter=clamp(this.bustMeter+dt*0.45,0,1);if(this.bustMeter>=1.0){this.busted=true;}}else{this.bustMeter=Math.max(0,this.bustMeter-dt*0.20);}}}}
 /* ARCH-03 — versioned save schema with forward migration (§22). v1 saves are upgraded, never dropped. */
 const SAVE_VERSION=3,SAVE_KEY='kiyi-save-v1',BACKUP_KEY='kiyi-save-backup',TUNING_PARTS=['engine','tires','weight','brakes','spoiler','bumper','wheels'];
-function defaults(){return{version:SAVE_VERSION,coins:0,owned:['kivilcim'],selected:'kivilcim',paint:0,upgrades:{kivilcim:0,akim:0,yanki:0},tuning:{kivilcim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},akim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},yanki:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0}},badges:[],graffiti:[],neonColor:'#00f0ff',records:{},wins:0,sound:true,quality:'auto',claims:[],career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0},settings:{reducedVfx:false,shake:1,haptics:true,autoGas:false},repairs:0,fleetVersion:1,fleet:{},currency:{credits:0,rep:0},progression:{rep:0,tier:1,heat:0,highestTier:1},garage:{tier:1,unlockedUpgrades:1}};}
-function migrate(raw){if(!raw||typeof raw!=='object'||!Number.isFinite(raw.version))return null;if(raw.version>SAVE_VERSION)return null;let out=raw;if(out.version===1)out={...out,version:2,settings:{reducedVfx:false,shake:1,haptics:true},repairs:0};if(out.version===2)out={...out,version:3,fleetVersion:1,fleet:out.fleet||{}};return out.version===SAVE_VERSION?out:null;}
-function sanitize(input){const d=defaults(),raw=migrate(input);if(!raw)return d;const ids=CARS.map(c=>c.id);d.coins=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):0;d.owned=[...new Set(['kivilcim',...(Array.isArray(raw.owned)?raw.owned.filter(id=>ids.includes(id)):[])])];d.selected=d.owned.includes(raw.selected)?raw.selected:'kivilcim';d.paint=clamp(Number.isFinite(raw.paint)?Math.floor(raw.paint):0,0,3);for(const id of ids)d.upgrades[id]=clamp(Number.isFinite(raw.upgrades?.[id])?Math.floor(raw.upgrades[id]):0,0,3);d.tuning={};for(const id of ids){d.tuning[id]={};const base=d.upgrades[id]||0,rawT=raw.tuning?.[id]||{};for(const p of TUNING_PARTS)d.tuning[id][p]=clamp(Number.isFinite(rawT[p])?Math.floor(rawT[p]):base,0,3);}d.badges=[...new Set(Array.isArray(raw.badges)?raw.badges.filter(id=>PICKUPS.some(p=>p.id===id)||BOSS_BADGES.includes(id)):[])];d.graffiti=[...new Set(Array.isArray(raw.graffiti)?raw.graffiti.filter(id=>GRAFFITI.some(g=>g.id===id)):[])];d.neonColor=typeof raw.neonColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(raw.neonColor)?raw.neonColor:'#00f0ff';d.wins=Number.isFinite(raw.wins)?clamp(Math.floor(raw.wins),0,1e5):0;d.sound=raw.sound!==false;d.quality=['low','high','auto'].includes(raw.quality)?raw.quality:'auto';d.claims=[...new Set(Array.isArray(raw.claims)?raw.claims.filter(x=>['first-finish','explorer','podium','clean-trial'].includes(x)):[])];for(const k of['podiums','cleanTrials','maxHeat','policeEscapes'])d.career[k]=Number.isFinite(raw.career?.[k])?clamp(Math.floor(raw.career[k]),0,100000):0;d.career.beatenBosses=Array.isArray(raw.career?.beatenBosses)?[...new Set(raw.career.beatenBosses.filter(b=>typeof b==='string'))]:[];d.career.activeChapter=clamp(Number.isFinite(raw.career?.activeChapter)?Math.floor(raw.career.activeChapter):0,0,3);d.settings={reducedVfx:raw.settings?.reducedVfx===true,shake:clamp(Number.isFinite(raw.settings?.shake)?raw.settings.shake:1,0,1),haptics:raw.settings?.haptics!==false,autoGas:raw.settings?.autoGas===true};d.repairs=Number.isFinite(raw.repairs)?clamp(Math.floor(raw.repairs),0,1e5):0;for(const id of ids){if(raw.fleet?.[id])d.fleet[id]=new Damage().load(raw.fleet[id]).snapshot();}const rep=Number.isFinite(raw.currency?.rep)?clamp(Math.floor(raw.currency.rep),0,1e6):Number.isFinite(raw.progression?.rep)?clamp(Math.floor(raw.progression.rep),0,1e6):0;const credits=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):Number.isFinite(raw.currency?.credits)?clamp(Math.floor(raw.currency.credits),0,1e6):0;d.coins=credits;d.currency={credits:d.coins,rep};const calcTier=rep>=1200?3:rep>=400?2:1;const tier=clamp(Number.isFinite(raw.progression?.tier)?Math.floor(raw.progression.tier):calcTier,1,3);const highestTier=clamp(Number.isFinite(raw.progression?.highestTier)?Math.floor(raw.progression.highestTier):Math.max(tier,calcTier),1,3);d.progression={rep,tier,heat:0,highestTier};d.garage={tier:clamp(Number.isFinite(raw.garage?.tier)?Math.floor(raw.garage.tier):tier,1,3),unlockedUpgrades:clamp(Number.isFinite(raw.garage?.unlockedUpgrades)?Math.floor(raw.garage.unlockedUpgrades):tier,1,3)};if(raw.records&&typeof raw.records==='object')for(const[key,r]of Object.entries(raw.records).slice(0,12)){if(!/^arcade-3\|harbor-1\|(?:kivilcim|akim|yanki)\|[0-3]$/.test(key)||!r||!Number.isFinite(r.time)||r.time<=0||r.time>3600||!Array.isArray(r.frames)||r.frames.length<2||r.frames.length>3000)continue;let last=-1;const ok=r.frames.every(f=>Array.isArray(f)&&f.length===5&&f.every(Number.isFinite)&&f[0]>=last&&(last=f[0])>=0&&Math.abs(f[1])<=300&&Math.abs(f[2])<=300&&f[3]>=0&&f[3]<100&&Math.abs(f[4])<=Math.PI+.01);if(ok&&r.frames[0][0]===0&&Math.abs(last-r.time)<=.3)d.records[key]={time:r.time,frames:r.frames};}return d;}
+const DRIVER_TITLES=[
+  {minLevel:50,title:'Sokak Kralı'},
+  {minLevel:30,title:'Touge Efsanesi'},
+  {minLevel:20,title:'Asfalt Hakimi'},
+  {minLevel:10,title:'Viraj Ustası'},
+  {minLevel:5,title:'Geceyarısı Yarışçısı'},
+  {minLevel:1,title:'Sokak Çaylağı'}
+];
+function getDriverLevel(rep){
+  const safeRep=Math.max(0,Number.isFinite(rep)?Math.floor(rep):0);
+  const level=1+Math.min(49,Math.floor(Math.sqrt(safeRep/25)));
+  const matched=DRIVER_TITLES.find(t=>level>=t.minLevel);
+  const title=matched?matched.title:'Sokak Çaylağı';
+  const baseRep=25*Math.pow(level-1,2);
+  const nextRep=level<50?25*Math.pow(level,2):baseRep;
+  const currentXp=level<50?(safeRep-baseRep):Math.max(0,safeRep-baseRep);
+  const nextXp=level<50?(nextRep-baseRep):0;
+  const progressPct=nextXp>0?Math.min(100,Math.max(0,Math.round((currentXp/nextXp)*100))):100;
+  return{level,title,currentXp,nextXp,progressPct};
+}
+const PART_PR_WEIGHTS={engine:.30,tires:.20,weight:.18,brakes:.12,spoiler:.10,bumper:.05,wheels:.05};
+const CAR_PR_DELTAS={kivilcim:155,akim:170,yanki:185};
+function calculatePR(carId,upgrades=0,tuning=null){
+  const spec=(typeof carId==='object'&&carId)?carId:(CARS.find(c=>c.id===carId)||CARS[0]);
+  const basePR=Math.round(0.6763*(spec.speed*spec.accel)+19.526*(spec.grip*spec.steering)-223.07);
+  let partRatio=0;
+  for(const part of TUNING_PARTS){
+    const lvl=clamp((tuning&&Number.isFinite(tuning[part]))?tuning[part]:(Number.isFinite(upgrades)?upgrades:0),0,3);
+    partRatio+=(lvl/3)*(PART_PR_WEIGHTS[part]||(1/TUNING_PARTS.length));
+  }
+  const maxBonus=CAR_PR_DELTAS[spec.id]!==undefined?CAR_PR_DELTAS[spec.id]:(155+(basePR-285)*(30/180));
+  return Math.round(basePR+maxBonus*partRatio);
+}
+function evaluateRaceStars(race,vehicleDamage,options={}){
+  const isFinished=race?.status==='finished'||race?.mode==='free';
+  const isRivalMode=['circuit','elimination'].includes(race?.mode)||(race?.mode==='outrun'&&Number.isFinite(race?.position));
+  let star1=isFinished;
+  if(star1&&isRivalMode&&Number.isFinite(race?.position)){
+    star1=race.position>=1&&race.position<=3;
+  }
+  let star2=false;
+  const mode=race?.mode||'sprint';
+  if(mode==='circuit'){
+    star2=isFinished&&race?.position===1;
+  }else if(mode==='sprint'){
+    star2=isFinished&&((race?.remaining??0)>=5);
+  }else if(mode==='drift'){
+    const driftScore=options.driftScore||options.driftPoints||race?.driftScore||race?.driftPoints||0;
+    const targetDrift=options.targetDrift||race?.targetDrift||20000;
+    star2=isFinished&&(driftScore>=targetDrift);
+  }else if(mode==='speedtrap'){
+    const totalSpeed=race?.totalTrapSpeed||options.totalSpeed||0;
+    star2=isFinished&&(totalSpeed>=450);
+  }else if(mode==='elimination'){
+    star2=isFinished&&race?.position===1;
+  }else if(mode==='outrun'){
+    const lead=Number.isFinite(race?.leadDistance)?race.leadDistance:0;
+    const target=Number.isFinite(race?.outrunTarget)?race.outrunTarget:150;
+    star2=isFinished&&(lead>=target);
+  }else if(mode==='free'){
+    const badgeCount=Array.isArray(options.badges)?options.badges.length
+      :(Array.isArray(race?.badges)?race.badges.length
+      :(Number.isFinite(options.badgesCount)?options.badgesCount
+      :(Number.isFinite(options.badges)?options.badges
+      :(Number.isFinite(options.collectedBadges)?options.collectedBadges
+      :(Number.isFinite(options.badgesCollected)?options.badgesCollected
+      :(Array.isArray(options.progress?.data?.badges)?options.progress.data.badges.length:0))))));
+    star2=badgeCount>=4;
+  }else{
+    star2=isFinished&&(race?.valid!==false);
+  }
+  const damageObj=vehicleDamage!==undefined?vehicleDamage:(options.damage||options.vehicleDamage||null);
+  let totalDamage=0;
+  if(typeof damageObj==='number'){
+    totalDamage=damageObj;
+  }else if(damageObj&&typeof damageObj==='object'){
+    if(Number.isFinite(damageObj.total))totalDamage=damageObj.total;
+    else if(damageObj.damage&&Number.isFinite(damageObj.damage.total))totalDamage=damageObj.damage.total;
+    else if(Number.isFinite(damageObj.condition))totalDamage=100-damageObj.condition;
+  }else if(Number.isFinite(options.damage)){
+    totalDamage=options.damage;
+  }else if(Number.isFinite(options.condition)){
+    totalDamage=100-options.condition;
+  }
+  const star3=isFinished&&(totalDamage<=25);
+  const count=(star1?1:0)+(star2?1:0)+(star3?1:0);
+  const star2Reason=(function(m,pass){
+    switch(m){
+      case 'circuit':return pass?'1. sırada zafer kazanıldı':'Yarışı 1. sırada kazan';
+      case 'sprint':return pass?'5s+ süre avantajıyla bitirildi':'En az 5s süre avantajı sağla';
+      case 'drift':return pass?'Hedef drift puanına ulaşıldı':'Hedef drift puanına ulaş';
+      case 'speedtrap':return pass?'450+ km/h toplam radar hızına ulaşıldı':'Toplam 450 km/h radar hızını geç';
+      case 'elimination':return pass?'Yarış lideri olarak hayatta kalındı':'Yarışı 1. sırada tamamla';
+      case 'outrun':return pass?'Rakibe 150m+ fark atıldı':'Rakibe 150m fark atarak nakavt et';
+      case 'free':return pass?'En az 4 rozet toplandı':'En az 4 rozet topla';
+      default:return pass?'Performans hedefi başarıldı':'Performans hedefini tamamla';
+    }
+  })(mode,star2);
+  const reasons=[
+    star1?'Yarış başarıyla tamamlandı':(isRivalMode?'Yarışı podyumda bitir':'Yarışı tamamla'),
+    star2Reason,
+    star3?'Araç hasarı %25 altında korundu':'Yarışı %25 veya daha az hasarla bitir'
+  ];
+  return{star1:!!star1,star2:!!star2,star3:!!star3,count,reasons};
+}
+function defaults(){return{version:SAVE_VERSION,coins:0,owned:['kivilcim'],selected:'kivilcim',paint:0,upgrades:{kivilcim:0,akim:0,yanki:0},tuning:{kivilcim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},akim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},yanki:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0}},badges:[],graffiti:[],neonColor:'#00f0ff',records:{},wins:0,sound:true,quality:'auto',claims:[],career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null},settings:{reducedVfx:false,shake:1,haptics:true,autoGas:false},repairs:0,fleetVersion:1,fleet:{},currency:{credits:0,rep:0},progression:{rep:0,tier:1,heat:0,highestTier:1},garage:{tier:1,unlockedUpgrades:1}};}
+function migrate(raw){if(!raw||typeof raw!=='object'||!Number.isFinite(raw.version))return null;if(raw.version>SAVE_VERSION)return null;let out=raw;if(out.version===1)out={...out,version:2,settings:{reducedVfx:false,shake:1,haptics:true},repairs:0};if(out.version===2)out={...out,version:3,fleetVersion:1,fleet:out.fleet||{}};if(out.version===3){const car=out.career||{};out={...out,career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null,...car,stars:car.stars||{},driverLevel:car.driverLevel||1,driverXp:car.driverXp||0,daily:car.daily||null}};}return out.version===SAVE_VERSION?out:null;}
+function sanitize(input){const d=defaults(),raw=migrate(input);if(!raw)return d;const ids=CARS.map(c=>c.id);d.coins=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):0;d.owned=[...new Set(['kivilcim',...(Array.isArray(raw.owned)?raw.owned.filter(id=>ids.includes(id)):[])])];d.selected=d.owned.includes(raw.selected)?raw.selected:'kivilcim';d.paint=clamp(Number.isFinite(raw.paint)?Math.floor(raw.paint):0,0,3);for(const id of ids)d.upgrades[id]=clamp(Number.isFinite(raw.upgrades?.[id])?Math.floor(raw.upgrades[id]):0,0,3);d.tuning={};for(const id of ids){d.tuning[id]={};const base=d.upgrades[id]||0,rawT=raw.tuning?.[id]||{};for(const p of TUNING_PARTS)d.tuning[id][p]=clamp(Number.isFinite(rawT[p])?Math.floor(rawT[p]):base,0,3);}d.badges=[...new Set(Array.isArray(raw.badges)?raw.badges.filter(id=>PICKUPS.some(p=>p.id===id)||BOSS_BADGES.includes(id)):[])];d.graffiti=[...new Set(Array.isArray(raw.graffiti)?raw.graffiti.filter(id=>GRAFFITI.some(g=>g.id===id)):[])];d.neonColor=typeof raw.neonColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(raw.neonColor)?raw.neonColor:'#00f0ff';d.wins=Number.isFinite(raw.wins)?clamp(Math.floor(raw.wins),0,1e5):0;d.sound=raw.sound!==false;d.quality=['low','high','auto'].includes(raw.quality)?raw.quality:'auto';d.claims=[...new Set(Array.isArray(raw.claims)?raw.claims.filter(x=>['first-finish','explorer','podium','clean-trial'].includes(x)):[])];for(const k of['podiums','cleanTrials','maxHeat','policeEscapes'])d.career[k]=Number.isFinite(raw.career?.[k])?clamp(Math.floor(raw.career[k]),0,100000):0;d.career.beatenBosses=Array.isArray(raw.career?.beatenBosses)?[...new Set(raw.career.beatenBosses.filter(b=>typeof b==='string'))]:[];d.career.activeChapter=clamp(Number.isFinite(raw.career?.activeChapter)?Math.floor(raw.career.activeChapter):0,0,3);d.career.stars=(raw.career?.stars&&typeof raw.career.stars==='object'&&!Array.isArray(raw.career.stars))?{...raw.career.stars}:{};for(const[k,v]of Object.entries(d.career.stars)){if(Number.isFinite(v))d.career.stars[k]=clamp(Math.floor(v),0,3);else delete d.career.stars[k];}const dl=getDriverLevel(Number.isFinite(raw.currency?.rep)?raw.currency.rep:Number.isFinite(raw.progression?.rep)?raw.progression.rep:0);d.career.driverLevel=Number.isFinite(raw.career?.driverLevel)?clamp(Math.floor(raw.career.driverLevel),1,50):dl.level;d.career.driverXp=Number.isFinite(raw.career?.driverXp)?clamp(Math.floor(raw.career.driverXp),0,1e9):dl.currentXp;d.career.daily=(raw.career?.daily&&typeof raw.career.daily==='object')?raw.career.daily:null;d.settings={reducedVfx:raw.settings?.reducedVfx===true,shake:clamp(Number.isFinite(raw.settings?.shake)?raw.settings.shake:1,0,1),haptics:raw.settings?.haptics!==false,autoGas:raw.settings?.autoGas===true};d.repairs=Number.isFinite(raw.repairs)?clamp(Math.floor(raw.repairs),0,1e5):0;for(const id of ids){if(raw.fleet?.[id])d.fleet[id]=new Damage().load(raw.fleet[id]).snapshot();}const rep=Number.isFinite(raw.currency?.rep)?clamp(Math.floor(raw.currency.rep),0,1e6):Number.isFinite(raw.progression?.rep)?clamp(Math.floor(raw.progression.rep),0,1e6):0;const credits=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):Number.isFinite(raw.currency?.credits)?clamp(Math.floor(raw.currency.credits),0,1e6):0;d.coins=credits;d.currency={credits:d.coins,rep};const calcTier=rep>=1200?3:rep>=400?2:1;const tier=clamp(Number.isFinite(raw.progression?.tier)?Math.floor(raw.progression.tier):calcTier,1,3);const highestTier=clamp(Number.isFinite(raw.progression?.highestTier)?Math.floor(raw.progression.highestTier):Math.max(tier,calcTier),1,3);d.progression={rep,tier,heat:0,highestTier};d.garage={tier:clamp(Number.isFinite(raw.garage?.tier)?Math.floor(raw.garage.tier):tier,1,3),unlockedUpgrades:clamp(Number.isFinite(raw.garage?.unlockedUpgrades)?Math.floor(raw.garage.unlockedUpgrades):tier,1,3)};if(raw.records&&typeof raw.records==='object')for(const[key,r]of Object.entries(raw.records).slice(0,12)){if(!/^arcade-3\|harbor-1\|(?:kivilcim|akim|yanki)\|[0-3]$/.test(key)||!r||!Number.isFinite(r.time)||r.time<=0||r.time>3600||!Array.isArray(r.frames)||r.frames.length<2||r.frames.length>3000)continue;let last=-1;const ok=r.frames.every(f=>Array.isArray(f)&&f.length===5&&f.every(Number.isFinite)&&f[0]>=last&&(last=f[0])>=0&&Math.abs(f[1])<=300&&Math.abs(f[2])<=300&&f[3]>=0&&f[3]<100&&Math.abs(f[4])<=Math.PI+.01);if(ok&&r.frames[0][0]===0&&Math.abs(last-r.time)<=.3)d.records[key]={time:r.time,frames:r.frames};}return d;}
 class Progress{constructor(storage=null){this.storage=storage;this.persisted=!!storage;this.loadError=false;this.recovered=false;this.migratedFrom=0;this.writeBlocked=false;this.preservedInvalid=false;
 const read=key=>{const text=storage?.getItem(key);if(!text)return null;const raw=JSON.parse(text);if(Number.isFinite(raw?.version)&&raw.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))throw Error('Invalid save');return raw;};
 let raw=null;try{raw=read(SAVE_KEY);}catch{this.loadError=true;try{raw=read(BACKUP_KEY);if(raw)this.recovered=true;}catch{raw=null;}}if(raw&&raw.version<SAVE_VERSION)this.migratedFrom=raw.version;this.data=sanitize(raw);if(this.writeBlocked)this.persisted=false;if(raw&&this.migratedFrom&&!this.writeBlocked)this.save();}
@@ -642,14 +798,18 @@ defeatBoss(chapterIdxOrId){let ch=typeof chapterIdxOrId==='number'?CHAPTERS[chap
 get coins(){return this.data.coins;}
 set coins(v){this.data.coins=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e9);if(this.data.currency)this.data.currency.credits=this.data.coins;}
 get rep(){return this.data.currency?.rep||0;}
-set rep(v){const n=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e6);if(this.data.currency)this.data.currency.rep=n;if(this.data.progression){this.data.progression.rep=n;const t=n>=1200?3:n>=400?2:1;this.data.progression.tier=t;this.data.progression.highestTier=Math.max(this.data.progression.highestTier||1,t);if(this.data.garage)this.data.garage.tier=t;}}
+set rep(v){const n=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e6);if(this.data.currency)this.data.currency.rep=n;if(this.data.progression){this.data.progression.rep=n;const t=n>=1200?3:n>=400?2:1;this.data.progression.tier=t;this.data.progression.highestTier=Math.max(this.data.progression.highestTier||1,t);if(this.data.garage)this.data.garage.tier=t;}if(this.data.career){const dl=getDriverLevel(n);this.data.career.driverLevel=dl.level;this.data.career.driverXp=dl.currentXp;}}
 get tier(){return this.data.progression?.tier||1;}
-syncCurrency(){if(this.data.currency){this.data.currency.credits=this.data.coins;this.data.currency.rep=this.rep;}if(this.data.progression){this.data.progression.rep=this.rep;this.data.progression.tier=this.tier;}}
+syncCurrency(){if(this.data.currency){this.data.currency.credits=this.data.coins;this.data.currency.rep=this.rep;}if(this.data.progression){this.data.progression.rep=this.rep;this.data.progression.tier=this.tier;}if(this.data.career){const dl=getDriverLevel(this.rep);this.data.career.driverLevel=dl.level;this.data.career.driverXp=dl.currentXp;}}
 addCoins(amount){this.coins=(this.data.coins||0)+amount;this.save();return this.data.coins;}
   unlockAll(){this.data.owned=['kivilcim','akim','yanki'];this.save();return this.data.owned;}
   maxTune(carId){const id=carId||this.data.car||'kivilcim';if(!this.data.tuning)this.data.tuning={};this.data.tuning[id]={engine:3,tires:3,brakes:3,weight:3,spoiler:3,bumper:3,wheels:3};this.save();return this.data.tuning[id];}
   save(){try{if(!this.storage||this.writeBlocked)throw Error('Storage protected');this.syncCurrency();const previous=this.storage.getItem(SAVE_KEY),next=JSON.stringify(this.data);if(previous&&previous!==next){let valid=false;try{const r=JSON.parse(previous);if(Number.isFinite(r?.version)&&r.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}valid=!!migrate(r)&&Array.isArray(r.owned)&&Number.isFinite(r.coins);}catch{}if(this.writeBlocked)throw Error('Newer save');if(valid)this.storage.setItem(BACKUP_KEY,previous);else if(!this.preservedInvalid){this.storage.setItem('kiyi-save-quarantine',previous);this.preservedInvalid=true;}}this.storage.setItem(SAVE_KEY,next);this.persisted=true;return true;}catch{this.persisted=false;return false;}}
 importData(raw){if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))return false;if(this.writeBlocked)return false;this.data=sanitize(raw);this.save();return true;}
+recordStars(raceKey,starCount){if(!this.data.career)this.data.career={podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null};if(!this.data.career.stars||typeof this.data.career.stars!=='object')this.data.career.stars={};const stars=clamp(Number.isFinite(starCount)?Math.floor(starCount):0,0,3);const cur=this.data.career.stars[raceKey]||0;const updated=Math.max(cur,stars);this.data.career.stars[raceKey]=updated;this.save();return updated;}
+getTotalStars(){const stars=this.data.career?.stars;if(!stars||typeof stars!=='object')return 0;return Object.values(stars).reduce((sum,v)=>sum+(Number.isFinite(v)?Math.max(0,Math.floor(v)):0),0);}
+get driverLevel(){return getDriverLevel(this.rep);}
+getPR(carId=this.data.selected){return calculatePR(carId,this.data.upgrades?.[carId]||0,this.data.tuning?.[carId]||null);}
 storeCondition(id,damage){if(!CARS.some(c=>c.id===id)||!damage)return false;this.data.fleet[id]=damage.snapshot();return true;}
 condition(id=this.data.selected){return new Damage().load(this.data.fleet[id]);}
 calculateRepairBill(total,tier=1,totalled=false){if(!(total>0)&&!totalled)return 0;const t=TIERS[clamp(tier|0,1,3)-1]||TIERS[0];let b=Math.ceil((20+total*1.5)*t.repairMult);if(totalled)b+=Math.round(80*t.repairMult);return b;}
@@ -749,7 +909,7 @@ finish(race,frames,options={}){
 }
 function ghostAt(frames,t){if(!frames?.length||t<frames[0][0]||t>frames.at(-1)[0])return null;let lo=0,hi=frames.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(frames[m][0]<=t)lo=m;else hi=m;}const a=frames[lo],b=frames[hi],k=clamp((t-a[0])/(b[0]-a[0]||1),0,1);return{x:mix(a[1],b[1],k),z:mix(a[2],b[2],k),y:mix(a[3],b[3],k),yaw:a[4]+wrap(b[4]-a[4])*k};}
 function formatTime(seconds){const s=Math.max(0,seconds||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(Math.floor((s-Math.floor(s))*100)).padStart(2,'0');}
-const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
+const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script>
 <script>/* KIYI PHASE 0 — central feedback bus, shake sampler and presentation profiles. MIT.
@@ -1014,16 +1174,24 @@ const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UP
 		}
 
 		// §7.8.2 Web Audio graph initialization
-		initContext() {
-			if (this.initialized || !this.isWebAudioSupported) return
+		initContext(externalCtx = null) {
+			if (externalCtx && !this.audioCtx) {
+				this.audioCtx = externalCtx
+			}
+			if (this.initialized) return
+			if (!this.audioCtx && !this.isWebAudioSupported) return
 			try {
-				const AudioCtx = window.AudioContext || window.webkitAudioContext
-				this.audioCtx = new AudioCtx()
+				if (!this.audioCtx) {
+					const AudioCtx = window.AudioContext || window.webkitAudioContext
+					this.audioCtx = new AudioCtx()
+				}
 
 				// Master Gain
-				this.masterGain = this.audioCtx.createGain()
-				this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.audioCtx.currentTime)
-				this.masterGain.connect(this.audioCtx.destination)
+				if (!this.masterGain) {
+					this.masterGain = this.audioCtx.createGain()
+					this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.audioCtx.currentTime)
+					this.masterGain.connect(this.audioCtx.destination)
+				}
 
 				// Engine synthesis: Dual Oscillator -> Shaper/Filter -> Gain -> Master
 				this.engineGain = this.audioCtx.createGain()
@@ -1064,6 +1232,33 @@ const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UP
 			} catch (e) {
 				console.warn('AudioContext init deferral:', e.message)
 			}
+		}
+
+		setAudioContext(ctx) {
+			if (!ctx || this.audioCtx === ctx) return
+			this.audioCtx = ctx
+			try {
+				if (!this.masterGain) {
+					this.masterGain = ctx.createGain()
+					this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, ctx.currentTime)
+					this.masterGain.connect(ctx.destination)
+				}
+			} catch {}
+			if (typeof uiAudio !== 'undefined' && uiAudio && !uiAudio.synthesizer) {
+				uiAudio.synthesizer = this
+			}
+		}
+
+		_getContext() {
+			if (this.audioCtx && this.audioCtx.state !== 'closed') return this.audioCtx
+			if (!this.initialized && this.isWebAudioSupported) {
+				this.initContext()
+			}
+			return (this.audioCtx && this.audioCtx.state !== 'closed') ? this.audioCtx : null
+		}
+
+		_getDestination() {
+			return this.masterGain || (this.audioCtx ? this.audioCtx.destination : null)
 		}
 
 		// §7.8.3 Real-time audio loop
@@ -1188,6 +1383,385 @@ const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UP
 			this.setVolume(this.volume)
 			return this.muted
 		}
+
+		// §7.8.5 Dopamine & UI Procedural Sound Synthesis
+		playClick() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				const osc = ctx.createOscillator()
+				const filter = ctx.createBiquadFilter()
+				const gain = ctx.createGain()
+
+				// Tok, dolgun mikro transient: 800 Hz -> 180 Hz pitch drop + 800 Hz -> 200 Hz bandpass
+				osc.type = 'triangle'
+				osc.frequency.setValueAtTime(800, now)
+				osc.frequency.exponentialRampToValueAtTime(180, now + 0.024)
+
+				filter.type = 'bandpass'
+				filter.frequency.setValueAtTime(800, now)
+				filter.frequency.exponentialRampToValueAtTime(200, now + 0.024)
+				filter.Q.setValueAtTime(2.2, now)
+
+				const peakGain = Math.min(1.0, 0.18 * (this.volume || 1))
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.028)
+
+				osc.connect(filter)
+				filter.connect(gain)
+				gain.connect(dest)
+
+				osc.start(now)
+				osc.stop(now + 0.030)
+
+				osc.onended = () => {
+					try {
+						osc.disconnect()
+						filter.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playCoin() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Dual-tone high sine: 1800 Hz & 2400 Hz (80ms decay)
+				const osc1 = ctx.createOscillator()
+				const osc2 = ctx.createOscillator()
+				const gain = ctx.createGain()
+
+				osc1.type = 'sine'
+				osc1.frequency.setValueAtTime(1800, now)
+
+				osc2.type = 'sine'
+				osc2.frequency.setValueAtTime(2400, now)
+
+				const peakGain = Math.min(1.0, 0.12 * (this.volume || 1))
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.080)
+
+				osc1.connect(gain)
+				osc2.connect(gain)
+				gain.connect(dest)
+
+				osc1.start(now)
+				osc2.start(now)
+				osc1.stop(now + 0.082)
+				osc2.stop(now + 0.082)
+
+				osc1.onended = () => {
+					try {
+						osc1.disconnect()
+						osc2.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playStar(index = 0) {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// index 0: 523.25 Hz (C5) | index 1: 659.25 Hz (E5) | index >= 2: 783.99 Hz (G5) + 1046.50 Hz (C6)
+				const tones = (index <= 0)
+					? [523.25]
+					: (index === 1)
+						? [659.25]
+						: [783.99, 1046.50]
+
+				const gain = ctx.createGain()
+				const peakGain = Math.min(1.0, (tones.length > 1 ? 0.12 : 0.16) * (this.volume || 1))
+				const dur = 0.50
+
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + dur)
+				gain.connect(dest)
+
+				const oscs = tones.map((freq) => {
+					const osc = ctx.createOscillator()
+					osc.type = 'sine'
+					osc.frequency.setValueAtTime(freq, now)
+					osc.connect(gain)
+					osc.start(now)
+					osc.stop(now + dur + 0.02)
+					return osc
+				})
+
+				oscs[0].onended = () => {
+					try {
+						for (const o of oscs) o.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playVictory() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Muzaffer arcade zafer akoru (C-E-G-C brass arpej/akor)
+				const notes = [
+					{ f: 523.25, d: 0.00 }, // C5
+					{ f: 659.25, d: 0.08 }, // E5
+					{ f: 783.99, d: 0.16 }, // G5
+					{ f: 1046.50, d: 0.24 }, // C6
+				]
+
+				const filter = ctx.createBiquadFilter()
+				filter.type = 'lowpass'
+				filter.frequency.setValueAtTime(2800, now)
+				filter.frequency.exponentialRampToValueAtTime(750, now + 0.95)
+				filter.Q.setValueAtTime(1.5, now)
+
+				const masterChordGain = ctx.createGain()
+				masterChordGain.gain.setValueAtTime(1.0, now)
+				filter.connect(masterChordGain)
+				masterChordGain.connect(dest)
+
+				const oscs = []
+				const gains = []
+				const endAt = now + 1.0
+
+				for (let i = 0; i < notes.length; i++) {
+					const { f, d } = notes[i]
+					const t = now + d
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+
+					// Synth brass: sawtooth with lowpass filter
+					osc.type = 'sawtooth'
+					osc.frequency.setValueAtTime(f, t)
+
+					const peak = Math.min(1.0, 0.085 * (this.volume || 1))
+					g.gain.setValueAtTime(0.0001, t)
+					g.gain.linearRampToValueAtTime(peak, t + 0.02)
+					g.gain.exponentialRampToValueAtTime(0.0008, endAt)
+
+					osc.connect(g)
+					g.connect(filter)
+
+					osc.start(t)
+					osc.stop(endAt + 0.02)
+
+					oscs.push(osc)
+					gains.push(g)
+				}
+
+				oscs[0].onended = () => {
+					try {
+						for (const o of oscs) o.disconnect()
+						for (const g of gains) g.disconnect()
+						filter.disconnect()
+						masterChordGain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playCountdown(step = 3, isGo = false) {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				const go = isGo || step === 0 || step === 'go' || step === 'GO'
+
+				if (!go) {
+					// 3-2-1: 440 Hz kısa bip (80-100ms)
+					const osc = ctx.createOscillator()
+					const gain = ctx.createGain()
+					osc.type = 'sine'
+					osc.frequency.setValueAtTime(440, now)
+
+					const peak = Math.min(1.0, 0.16 * (this.volume || 1))
+					gain.gain.setValueAtTime(peak, now)
+					gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09)
+
+					osc.connect(gain)
+					gain.connect(dest)
+
+					osc.start(now)
+					osc.stop(now + 0.10)
+
+					osc.onended = () => {
+						try {
+							osc.disconnect()
+							gain.disconnect()
+						} catch {}
+					}
+				} else {
+					// GO! yeşil ışık: 880 Hz uzayan çift bip
+					const osc1 = ctx.createOscillator()
+					const gain1 = ctx.createGain()
+					osc1.type = 'sine'
+					osc1.frequency.setValueAtTime(880, now)
+
+					const peak1 = Math.min(1.0, 0.18 * (this.volume || 1))
+					gain1.gain.setValueAtTime(peak1, now)
+					gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.11)
+
+					osc1.connect(gain1)
+					gain1.connect(dest)
+					osc1.start(now)
+					osc1.stop(now + 0.12)
+
+					// 2. uzayan bip (now + 0.13s)
+					const t2 = now + 0.13
+					const osc2 = ctx.createOscillator()
+					const oscOctave = ctx.createOscillator()
+					const gain2 = ctx.createGain()
+					const gainOctave = ctx.createGain()
+
+					osc2.type = 'triangle'
+					osc2.frequency.setValueAtTime(880, t2)
+
+					oscOctave.type = 'sine'
+					oscOctave.frequency.setValueAtTime(1760, t2)
+
+					const peak2 = Math.min(1.0, 0.22 * (this.volume || 1))
+					gain2.gain.setValueAtTime(peak2, t2)
+					gain2.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.42)
+
+					gainOctave.gain.setValueAtTime(peak2 * 0.35, t2)
+					gainOctave.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.35)
+
+					osc2.connect(gain2)
+					oscOctave.connect(gainOctave)
+					gain2.connect(dest)
+					gainOctave.connect(dest)
+
+					osc2.start(t2)
+					oscOctave.start(t2)
+					osc2.stop(t2 + 0.44)
+					oscOctave.stop(t2 + 0.44)
+
+					osc1.onended = () => {
+						try {
+							osc1.disconnect()
+							gain1.disconnect()
+						} catch {}
+					}
+					osc2.onended = () => {
+						try {
+							osc2.disconnect()
+							oscOctave.disconnect()
+							gain2.disconnect()
+							gainOctave.disconnect()
+						} catch {}
+					}
+				}
+			} catch {}
+		}
+
+		playLevelUp() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Yükselen kutlama arpeji ve final zafer akoru
+				const flourish = [
+					{ f: 523.25, d: 0.00 }, // C5
+					{ f: 659.25, d: 0.06 }, // E5
+					{ f: 783.99, d: 0.12 }, // G5
+					{ f: 987.77, d: 0.18 }, // B5
+					{ f: 1046.50, d: 0.24 }, // C6
+				]
+
+				const chord = [
+					523.25,  // C5
+					659.25,  // E5
+					783.99,  // G5
+					1046.50, // C6
+					1318.51, // E6
+				]
+
+				const allOscs = []
+				const allGains = []
+
+				for (const note of flourish) {
+					const t = now + note.d
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+					osc.type = 'triangle'
+					osc.frequency.setValueAtTime(note.f, t)
+
+					const p = Math.min(1.0, 0.14 * (this.volume || 1))
+					g.gain.setValueAtTime(p, t)
+					g.gain.exponentialRampToValueAtTime(0.0008, t + 0.10)
+
+					osc.connect(g)
+					g.connect(dest)
+					osc.start(t)
+					osc.stop(t + 0.11)
+
+					allOscs.push(osc)
+					allGains.push(g)
+				}
+
+				const chordStart = now + 0.24
+				const chordEnd = chordStart + 0.65
+				for (const freq of chord) {
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+					osc.type = freq > 1000 ? 'sine' : 'triangle'
+					osc.frequency.setValueAtTime(freq, chordStart)
+
+					const p = Math.min(1.0, 0.09 * (this.volume || 1))
+					g.gain.setValueAtTime(0.0001, chordStart)
+					g.gain.linearRampToValueAtTime(p, chordStart + 0.015)
+					g.gain.exponentialRampToValueAtTime(0.0008, chordEnd)
+
+					osc.connect(g)
+					g.connect(dest)
+					osc.start(chordStart)
+					osc.stop(chordEnd + 0.02)
+
+					allOscs.push(osc)
+					allGains.push(g)
+				}
+
+				if (allOscs.length > 0) {
+					allOscs[allOscs.length - 1].onended = () => {
+						try {
+							for (const o of allOscs) o.disconnect()
+							for (const g of allGains) g.disconnect()
+						} catch {}
+					}
+				}
+			} catch {}
+		}
 	}
 
 	/* Procedural WebAudio Radio Engine (KIYI FM) — 3 Stations + Zero External Assets */
@@ -1297,6 +1871,44 @@ const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UP
 		}
 	}
 
+	/* §7.8.6 Standalone WebAudio UI & Dopamine Sound Interface */
+	class KiyiUiAudio {
+		constructor(synthesizer = null) {
+			this.synthesizer = synthesizer
+			this.audioCtx = null
+			this.muted = false
+			this.volume = 0.65
+		}
+		setAudioContext(ctx) {
+			this.audioCtx = ctx
+			if (this.synthesizer) this.synthesizer.setAudioContext(ctx)
+		}
+		setVolume(v) {
+			this.volume = clamp(v, 0, 1)
+			if (this.synthesizer) this.synthesizer.setVolume(v)
+		}
+		toggleMute() {
+			this.muted = !this.muted
+			if (this.synthesizer) this.synthesizer.toggleMute()
+			return this.muted
+		}
+		_getSynth() {
+			if (!this.synthesizer) {
+				this.synthesizer = new AudioSynthesizer({ muted: this.muted, volume: this.volume })
+				if (this.audioCtx) this.synthesizer.setAudioContext(this.audioCtx)
+			}
+			return this.synthesizer
+		}
+		playClick() { return this._getSynth().playClick() }
+		playCoin() { return this._getSynth().playCoin() }
+		playStar(index = 0) { return this._getSynth().playStar(index) }
+		playVictory() { return this._getSynth().playVictory() }
+		playCountdown(step = 3, isGo = false) { return this._getSynth().playCountdown(step, isGo) }
+		playLevelUp() { return this._getSynth().playLevelUp() }
+	}
+
+	const uiAudio = new KiyiUiAudio()
+
 	const api = {
 		EVENTS,
 		SHAKE,
@@ -1311,6 +1923,9 @@ const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UP
 		Shake,
 		AudioSynthesizer,
 		KiyiRadio,
+		KiyiUiAudio,
+		uiAudio,
+		audio: uiAudio,
 	}
 	root.KiyiFeedback = api
 	if (typeof module !== 'undefined') module.exports = api
@@ -2472,7 +3087,7 @@ g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.disable(g.DEPTH_TEST);g.useProg
 <script>/* KIYI input, responsive UI, audio and gameplay integration. MIT. */
 (()=>{'use strict';const C=KiyiCore,S=KiyiSystems,D=KiyiDynamics,$=id=>document.getElementById(id),world=C.makeWorld();
 const driftTracker=new C.DriftTracker({protected:true});
-const adminState={godMode:false,infNitro:false,activeChapter:0};let isBossDuelActive=false;let storage=null;try{storage=localStorage}catch{}const progress=new C.Progress(storage),vehicle=new C.Vehicle();let renderer=null,race=null,overlay='menu',mode='free',frames=[],lastRecord=0,interval=.1,record=null,ghost=null,acc=0,last=performance.now(),lastHUD=0,time=0,toastEnd=0,ready=false;const keys=new Set(),touches=new Map(),commands=[];let input={},padNeutral=true,padButtons=[],rivals=null,traffic=null,heat=null,smokeTimer=0,conditionDirty=false,conditionSaveTime=0,totalledTimer=0,previewObservers=[],joySteer=0,joyActive=false,joyTouchId=null,hintFadeTimer=0,radio=null,lastTakedownTime=0,lastSpeedtrapTime=0,bannerTimer=null;
+const adminState={godMode:false,infNitro:false,activeChapter:0};let isBossDuelActive=false;let storage=null;try{storage=localStorage}catch{}const progress=new C.Progress(storage),vehicle=new C.Vehicle();let renderer=null,race=null,overlay='menu',mode='free',frames=[],lastRecord=0,interval=.1,record=null,ghost=null,acc=0,last=performance.now(),lastHUD=0,time=0,toastEnd=0,ready=false;const keys=new Set(),touches=new Map(),commands=[];let input={},padNeutral=true,padButtons=[],rivals=null,traffic=null,heat=null,smokeTimer=0,conditionDirty=false,conditionSaveTime=0,totalledTimer=0,previewObservers=[],joySteer=0,joyActive=false,joyTouchId=null,hintFadeTimer=0,radio=null,lastTakedownTime=0,lastSpeedtrapTime=0,bannerTimer=null,lastCountdownStep=0;
 function showEventBanner(t,c='#fbbf24'){const b=$('eventBanner');if(!b)return;b.textContent=t;b.style.borderColor=c;b.style.boxShadow=`0 0 35px ${c}, 0 12px 30px rgba(0,0,0,0.8)`;b.hidden=false;if(bannerTimer)clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{b.hidden=true;},1800);}
 function flashScreen(){const o=$('flashOverlay');if(!o)return;o.hidden=false;o.classList.add('active');setTimeout(()=>{o.classList.remove('active');setTimeout(()=>{o.hidden=true;},160);},60);}
 function cycleRadio(){audio.unlock();if(!radio)radio=new F.KiyiRadio(audio.ctx);else if(audio.ctx)radio.setAudioContext(audio.ctx);const st=radio.cycleStation();toast(st.name||'RADYO');}
@@ -2559,6 +3174,48 @@ function show(s){overlay=s;clear();acc=0;copyPose(tickBefore,vehicle.s);previous
 const car=()=>C.CARS.find(c=>c.id===progress.data.selected)||C.CARS[0];function tune(){const tuning=progress.data.tuning?.[car().id]||progress.data.upgrades[car().id];vehicle.tune(car(),progress.data.upgrades[car().id],tuning);vehicle.damage.load(progress.data.fleet[car().id]);renderer?.setCar(car(),C.PAINTS[progress.data.paint],tuning);renderer?.setDamage(vehicle.damage);}
 function saveCondition(){progress.storeCondition(vehicle.spec.id,vehicle.damage);if(conditionDirty){progress.save();conditionDirty=false;}renderer?.setDamage(vehicle.damage);}
 function damageChanged(){progress.storeCondition(vehicle.spec.id,vehicle.damage);conditionDirty=true;renderer?.setDamage(vehicle.damage);}
+
+const DRIVER_LEVELS=[
+  {lvl:1,title:'ÇAYLAK SÜRÜCÜ',reqRep:0},
+  {lvl:2,title:'SOKAK MERAKLISI',reqRep:250},
+  {lvl:3,title:'GECE KOŞUCUSU',reqRep:600},
+  {lvl:4,title:'VİRAJ USTASI',reqRep:1200},
+  {lvl:5,title:'ASFALT HAKİMİ',reqRep:2000},
+  {lvl:6,title:'EFSANE PİLOT',reqRep:3200},
+  {lvl:7,title:'KIYI KRALI',reqRep:5000}
+];
+function getDriverLevelInfo(rep=0){
+  if(C.getDriverLevel){
+    const dl=C.getDriverLevel(rep);
+    return {lvl:dl.level,title:dl.title,percent:dl.progressPct,next:dl.nextXp};
+  }
+  let cur=DRIVER_LEVELS[0],next=DRIVER_LEVELS[1];
+  for(let i=0;i<DRIVER_LEVELS.length;i++){
+    if(rep>=DRIVER_LEVELS[i].reqRep){
+      cur=DRIVER_LEVELS[i];
+      next=DRIVER_LEVELS[i+1]||null;
+    }
+  }
+  let pct=100;
+  if(next){
+    const range=next.reqRep-cur.reqRep;
+    const prog=rep-cur.reqRep;
+    pct=Math.min(100,Math.max(5,Math.round((prog/range)*100)));
+  }
+  return {lvl:cur.lvl,title:cur.title,percent:pct,next};
+}
+function calcPR(carId,upgradeLevel=0){
+  if(C.calculatePR){
+    return C.calculatePR(carId,upgradeLevel,progress.data.tuning?.[carId]||null);
+  }
+  const basePR={kivilcim:285,akim:340,yanki:415}[carId]||285;
+  const delta={kivilcim:35,akim:40,yanki:45}[carId]||35;
+  return basePR+(upgradeLevel||0)*delta;
+}
+const MODE_RECOMMENDED_PR={
+  free:250,sprint:285,circuit:320,trial:340,drift:360,speedtrap:380,elimination:400,outrun:420
+};
+
 function renderChapters(){
   const cg=$('chapterGrid');
   if(!cg)return;
@@ -2604,6 +3261,11 @@ function menuRefresh(){
   $('coins').textContent=progress.data.coins.toLocaleString('tr-TR');
   if($('rep'))$('rep').textContent=progress.rep.toLocaleString('tr-TR');
   $('carName').textContent=car().name;
+  const lvlInfo=getDriverLevelInfo(progress.rep);
+  if($('driverLevelTag'))$('driverLevelTag').textContent='LVL '+lvlInfo.lvl;
+  if($('driverTitle'))$('driverTitle').textContent=lvlInfo.title;
+  if($('driverXpBar'))$('driverXpBar').style.width=lvlInfo.percent+'%';
+  if($('carPR'))$('carPR').textContent='PR '+calcPR(car().id,progress.data.upgrades[car().id]);
   $('quality').value=progress.data.quality;
   $('saveStatus').textContent=progress.writeBlocked?'Daha yeni kayıt korundu · yazma kapalı':!progress.persisted?'Kayıt yok · bu oturum geçici':progress.recovered?'Yedek kayıt kurtarıldı':progress.loadError?'Bozuk kayıt korundu · geçici başlangıç':'Bu tarayıcıda yerel kayıt';
   $('sound').textContent=progress.data.sound?'♪':'♪̸';
@@ -2626,7 +3288,21 @@ function menuRefresh(){
   renderChapters();
 }
 function choose(id){mode=id;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===id)));$('lapWrap').hidden=id!=='circuit'&&id!=='elimination'&&id!=='drift';if($('tierWrap'))$('tierWrap').hidden=id==='free';$('modeNote').hidden=id==='circuit';const old=progress.data.records[progress.key()];$('modeNote').textContent=id==='free'?'12 rozetin izini sür.':id==='sprint'?'Her kapı +7 saniye.':id==='trial'?(old?'En iyi: '+C.formatTime(old.time):'İlk temiz turun hayaletin olacak.'):(C.MODES[id]?.sub||'');}
-function garage(){const d=progress.data;$('wallet').textContent=d.coins+' kredi · '+progress.rep+' REP · '+d.badges.length+'/12 rozet · '+(C.TIERS[progress.tier-1]?.name||'SOKAK');previewObservers.forEach(o=>o.disconnect());previewObservers=[];$('cars').textContent='';C.CARS.forEach((c,i)=>{const owned=d.owned.includes(c.id),selected=d.selected===c.id,el=document.createElement('article');el.className='car'+(selected?' selected':'');el.innerHTML='<h3>'+c.name+'</h3><small>'+c.type+'</small><div class="spec">'+Math.round(c.speed*(1+d.upgrades[c.id]*.025)*3.6)+' <span>km/h</span></div><p class="info">'+['Amerikan V8 klasiği. Güçlü tork, agresif çizgi.','Uzun düzlüklerin hızlı karakteri.','Dar virajlarda daha çevik.'][i]+'</p>';const b=document.createElement('button');b.dataset.car=c.id;b.className=selected?'':'primary';const check=progress.canBuy(c.id);if(selected){b.textContent='SEÇİLİ ARAÇ';b.disabled=true;}else if(owned){b.textContent='BU ARACI SEÇ';b.disabled=false;}else if(check.reason==='REP_LOCKED'){b.textContent='KİLİTLİ · '+c.reqRep+' REP';b.disabled=true;}else if(check.reason==='COINS_LOCKED'){b.textContent=c.price+' KREDİ · AÇ';b.disabled=true;}else{b.textContent=c.price+' KREDİ · AÇ';b.disabled=false;}b.onclick=()=>{saveCondition();if(progress.buy(c.id,true)){tune();garage();menuRefresh();toast(c.name+' hazır.')}};el.append(b);const cv=document.createElement('canvas');cv.className='car-preview';cv.setAttribute('aria-label',c.name+' araç modeli; sürükleyerek çevir');el.prepend(cv);$('cars').append(el);let angle=0,lastX=0,drag=false;const draw=()=>{if(!cv.isConnected)return;const rect=cv.getBoundingClientRect();if(rect.width<1)return;const w=Math.round(rect.width*2),h=Math.round(rect.height*2);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;KiyiModels.preview(cv,c,C.PAINTS[d.paint],angle,d.tuning?.[c.id]||d.upgrades[c.id]);};const ob=new ResizeObserver(draw);ob.observe(cv);previewObservers.push(ob);requestAnimationFrame(draw);cv.onpointerdown=e=>{lastX=e.clientX;drag=true;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){angle+=(e.clientX-lastX)*.018;lastX=e.clientX;draw()}};cv.onpointerup=cv.onpointercancel=()=>drag=false});document.querySelectorAll('[data-paint]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.paint===d.paint)));document.querySelectorAll('[data-neon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.neon===(d.neonColor||'#00f0ff'))));const l=d.upgrades[d.selected],upg=progress.canUpgrade(d.selected);$('level').textContent='MOTOR / SEVİYE '+l+' / 3'+(l<3?' (Gereken: '+(C.UPGRADE_REP[l]||0)+' REP)':'');if(l>=3){$('upgrade').textContent='TAM GELİŞTİRİLDİ';$('upgrade').disabled=true;}else if(upg.reason==='REP_LOCKED'){$('upgrade').textContent='KİLİTLİ · '+upg.reqRep+' REP';$('upgrade').disabled=true;}else if(upg.reason==='COINS_LOCKED'){$('upgrade').textContent='YÜKSELT · '+upg.cost+' KREDİ';$('upgrade').disabled=true;}else{$('upgrade').textContent='YÜKSELT · '+upg.cost;$('upgrade').disabled=false;}repairView();}
+function garage(){const d=progress.data;$('wallet').textContent=d.coins+' kredi · '+progress.rep+' REP · '+d.badges.length+'/12 rozet · '+(C.TIERS[progress.tier-1]?.name||'SOKAK');
+const selPR=calcPR(d.selected,d.upgrades[d.selected]);
+if($('garageCarPR'))$('garageCarPR').textContent='PR '+selPR;
+const upgDeltaEl=$('prUpgradeDelta');
+if(upgDeltaEl){
+  if(d.upgrades[d.selected]<3){
+    const nextDelta=calcPR(d.selected,d.upgrades[d.selected]+1)-selPR;
+    upgDeltaEl.textContent='+'+nextDelta+' PR';
+    upgDeltaEl.hidden=false;
+  }else{
+    upgDeltaEl.textContent='MAX PR';
+    upgDeltaEl.hidden=false;
+  }
+}
+previewObservers.forEach(o=>o.disconnect());previewObservers=[];$('cars').textContent='';C.CARS.forEach((c,i)=>{const owned=d.owned.includes(c.id),selected=d.selected===c.id,el=document.createElement('article');el.className='car'+(selected?' selected':'');el.innerHTML='<h3>'+c.name+'</h3><small>'+c.type+'</small><div class="card-pr">PR '+calcPR(c.id,d.upgrades[c.id])+'</div><div class="spec">'+Math.round(c.speed*(1+d.upgrades[c.id]*.025)*3.6)+' <span>km/h</span></div><p class="info">'+['Amerikan V8 klasiği. Güçlü tork, agresif çizgi.','Uzun düzlüklerin hızlı karakteri.','Dar virajlarda daha çevik.'][i]+'</p>';const b=document.createElement('button');b.dataset.car=c.id;b.className=selected?'':'primary';const check=progress.canBuy(c.id);if(selected){b.textContent='SEÇİLİ ARAÇ';b.disabled=true;}else if(owned){b.textContent='BU ARACI SEÇ';b.disabled=false;}else if(check.reason==='REP_LOCKED'){b.textContent='KİLİTLİ · '+c.reqRep+' REP';b.disabled=true;}else if(check.reason==='COINS_LOCKED'){b.textContent=c.price+' KREDİ · AÇ';b.disabled=true;}else{b.textContent=c.price+' KREDİ · AÇ';b.disabled=false;}b.onclick=()=>{saveCondition();if(progress.buy(c.id,true)){tune();garage();menuRefresh();toast(c.name+' hazır.')}};el.append(b);const cv=document.createElement('canvas');cv.className='car-preview';cv.setAttribute('aria-label',c.name+' araç modeli; sürükleyerek çevir');el.prepend(cv);$('cars').append(el);let angle=0,lastX=0,drag=false;const draw=()=>{if(!cv.isConnected)return;const rect=cv.getBoundingClientRect();if(rect.width<1)return;const w=Math.round(rect.width*2),h=Math.round(rect.height*2);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;KiyiModels.preview(cv,c,C.PAINTS[d.paint],angle,d.tuning?.[c.id]||d.upgrades[c.id]);};const ob=new ResizeObserver(draw);ob.observe(cv);previewObservers.push(ob);requestAnimationFrame(draw);cv.onpointerdown=e=>{lastX=e.clientX;drag=true;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){angle+=(e.clientX-lastX)*.018;lastX=e.clientX;draw()}};cv.onpointerup=cv.onpointercancel=()=>drag=false});document.querySelectorAll('[data-paint]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.paint===d.paint)));document.querySelectorAll('[data-neon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.neon===(d.neonColor||'#00f0ff'))));const l=d.upgrades[d.selected],upg=progress.canUpgrade(d.selected);$('level').textContent='MOTOR / SEVİYE '+l+' / 3'+(l<3?' (Gereken: '+(C.UPGRADE_REP[l]||0)+' REP)':'');if(l>=3){$('upgrade').textContent='TAM GELİŞTİRİLDİ';$('upgrade').disabled=true;}else if(upg.reason==='REP_LOCKED'){$('upgrade').textContent='KİLİTLİ · '+upg.reqRep+' REP';$('upgrade').disabled=true;}else if(upg.reason==='COINS_LOCKED'){$('upgrade').textContent='YÜKSELT · '+upg.cost+' KREDİ';$('upgrade').disabled=true;}else{$('upgrade').textContent='YÜKSELT · '+upg.cost;$('upgrade').disabled=false;}repairView();}
 function start(){
   if(!ready)return;
   saveCondition();
@@ -2674,6 +3350,7 @@ function finish(isForfeit=false,isBusted=false){
   if(rivals)race.position=rivals.position(race,vehicle.s);
   const win=race.status==='finished',wrecked=vehicle.damage.stateIndex>=4;
   const selectedTier=race?.tier||+$('raceTier')?.value||1;
+  const prevLvl=getDriverLevelInfo(progress.rep).lvl;
   const r=(win||isForfeit||wrecked||isBusted)?progress.finish(race,frames,{damage:vehicle.damage,tier:selectedTier,includeRepairs:true,deductRepair:true,forfeit:isForfeit,heat:heat,busted:isBusted||!!heat?.busted,isBoss:race?.isBoss,chapterIndex:race?.chapterIndex}):{reward:0,grossReward:0,repairCost:0,repEarned:0,netProfit:0,newBest:false};
   const invalid=race.mode==='trial'&&!race.valid;
   show('result');
@@ -2722,8 +3399,61 @@ function finish(isForfeit=false,isBusted=false){
   if(!progress.persisted)$('resultMsg').textContent+=' Kalıcı kayıt yok; ilerleme bu oturumla sınırlı.';
   $('resultTime').textContent=C.formatTime(race.elapsed);
   $('reward').textContent=(r.reward>=0?'+':'')+r.reward;
+  if($('rewardCounter'))$('rewardCounter').textContent=(r.reward>=0?'+':'')+r.reward.toLocaleString('tr-TR')+' KR';
   if($('resultBreakdown'))$('resultBreakdown').textContent='+'+(r.grossReward||0)+' / -'+(r.repairCost||0)+' ('+(r.tierName||'T'+selectedTier)+')';
   if($('resultRep'))$('resultRep').textContent='+'+(r.repEarned||0)+' REP';
+  if($('repCounter'))$('repCounter').textContent='+'+(r.repEarned||0).toLocaleString('tr-TR')+' REP';
+  if($('resultHeatBonus'))$('resultHeatBonus').textContent=heat&&heat.level>0?('x'+heat.multiplier.toFixed(1)+' (L'+heat.level+')'):'x1.0';
+  const stars=C.evaluateRaceStars?C.evaluateRaceStars(race,vehicle.damage,{driftScore:driftTracker?.bankedThisSession,targetDrift:race.targetDrift,totalSpeed:race.totalTrapSpeed}):{star1:win,star2:win&&(rivals?race.position<=3:true),star3:win&&(vehicle.damage.total<20),count:win?2:0,reasons:['Rotayı Tamamla','Podyum (İlk 3)','Temiz Sürüş']};
+  if(progress.recordStars)progress.recordStars(progress.key()+'|'+race.mode,stars.count);
+  if(win){setTimeout(()=>{if(progress.data.sound)synth.playVictory();},150);}
+  function animateRoll(el,target,suffix,isCoin=false){
+    if(!el)return;
+    const start=0,t0=performance.now(),dur=1000;
+    let lastSnd=0;
+    function f(now){
+      const p=Math.min((now-t0)/dur,1),ease=1-Math.pow(1-p,3);
+      const val=Math.round(start+(target-start)*ease);
+      el.textContent=(target>=0?'+':'')+val.toLocaleString('tr-TR')+suffix;
+      if(isCoin&&target>0&&p<0.95&&(now-lastSnd>80)&&progress.data.sound){
+        lastSnd=now;synth.playCoin();
+      }
+      if(p<1)requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  animateRoll($('rewardCounter'),r.reward,' KR',true);
+  animateRoll($('repCounter'),r.repEarned,' REP',false);
+  const starSlots=[document.querySelector('.star-slot[data-star="1"]'),document.querySelector('.star-slot[data-star="2"]'),document.querySelector('.star-slot[data-star="3"]')];
+  starSlots.forEach((slot,idx)=>{
+    if(slot){
+      slot.classList.remove('earned');
+      const earned=idx===0?stars.star1:idx===1?stars.star2:stars.star3;
+      if(earned){
+        setTimeout(()=>{
+          slot.classList.add('earned');
+          if(progress.data.sound)synth.playStar(idx);
+        },380+idx*350);
+      }
+    }
+  });
+  if($('starDesc1'))$('starDesc1').textContent=stars.reasons[0]||'Rotayı Tamamla';
+  if($('starDesc2'))$('starDesc2').textContent=stars.reasons[1]||'Podyum Hedefi';
+  if($('starDesc3'))$('starDesc3').textContent=stars.reasons[2]||'Temiz Sürüş';
+  const curLvlInfo=getDriverLevelInfo(progress.rep);
+  if(curLvlInfo.lvl>prevLvl){
+    if($('newLevelNum'))$('newLevelNum').textContent=curLvlInfo.lvl;
+    if($('newLevelTitle'))$('newLevelTitle').textContent=curLvlInfo.title;
+    if($('levelUpBonusText'))$('levelUpBonusText').textContent='KAZANILAN BONUS: +2,500 KR & YENİ GARAJ PARÇASI';
+    progress.addCoins(2500);
+    const lum=$('levelUpModal');
+    if(lum){
+      setTimeout(()=>{
+        lum.hidden=false;
+        if(progress.data.sound)synth.playLevelUp();
+      },1600);
+    }
+  }
   const state=vehicle.damage.state;
   if(wrecked){}else if(state!=='NONE'){
     let repair=false;
@@ -2736,7 +3466,7 @@ function finish(isForfeit=false,isBusted=false){
   damageChanged();saveCondition();audio.beep();menuRefresh();
 }
 function reset(){if(!race||!race.respawn())return;vehicle.reset(race.lastSafe,true);if(vehicle.damage.stateIndex>=4){toast('Servis dışı araç yola dönüşle onarılmaz.');}if(race.status==='failed'){finish();return}show(null);toast(race.mode==='free'?'Yola döndün.':race.mode==='trial'?'Tur kayıt dışı · temiz tur için yeniden başla.':'Yola dönüldü · 3 saniye ceza.')}
-function handleEvents(es){for(const e of es){if(e==='checkpoint')audio.beep();if(e==='lap')toast('TUR '+(race.completedLaps+1)+' / '+race.laps);if(e==='radar'){const spd=Math.round(race.traps?.at(-1)||0);toast('RADAR: '+spd+' km/h');flashScreen();showEventBanner('📸 FOTO-RADAR: '+spd+' KM/S!','#00f0ff');}if(e==='elimination')toast('BİR ARAÇ ELENDİ! KALAN: '+race.aliveCars);if(e==='finish'||e==='fail')finish()}}
+function handleEvents(es){for(const e of es){if(e==='checkpoint')audio.beep();if(e==='go'){lastCountdownStep=0;if(progress.data.sound)synth.playCountdown(0,true);}if(e==='lap')toast('TUR '+(race.completedLaps+1)+' / '+race.laps);if(e==='radar'){const spd=Math.round(race.traps?.at(-1)||0);toast('RADAR: '+spd+' km/h');flashScreen();showEventBanner('📸 FOTO-RADAR: '+spd+' KM/S!','#00f0ff');}if(e==='elimination')toast('BİR ARAÇ ELENDİ! KALAN: '+race.aliveCars);if(e==='finish'||e==='fail')finish()}}
 function recordFrame(){if(race.mode!=='trial'||!race.valid)return;if(frames.length>=2999){frames=frames.filter((_,i)=>i%2===0);interval*=2}if(race.elapsed-lastRecord>=interval-.001||race.status==='finished'){const s=vehicle.s,f=[race.elapsed,s.x,s.z,s.y,s.yaw];if(frames.at(-1)?.[0]===race.elapsed)frames[frames.length-1]=f;else frames.push(f);lastRecord=race.elapsed}}
 function tick(dt){copyPose(tickBefore,vehicle.s);const before=tickBefore;previousPose=before;if(race.status==='running'){vehicle.step(input,dt,world);rivals?.step(dt,world,vehicle.s);traffic?.step(dt,world,vehicle.s);KiyiDynamics.collisions(vehicle,rivals,traffic);rivals?.advance(dt);
 if(vehicle.s.lastTakedown&&vehicle.s.lastTakedown.time!==lastTakedownTime){lastTakedownTime=vehicle.s.lastTakedown.time;progress.addCoins(1000);showEventBanner('💥 TAKEDOWN! +1.000 KREDİ','#ff0055');if(renderer&&renderer.camera)renderer.camera.impact({duration:0.45,amplitude:1.5,frequency:24},1.2);}
@@ -2790,10 +3520,10 @@ if(rivals){
     $('position').innerHTML='SIRA <strong>'+rivals.position(race,s)+' / 4</strong> · 3 AI RAKİP';
   }
 }
-$('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd;if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown')$('countdown').textContent=Math.max(1,Math.ceil(race.countdown));map()}
+$('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd;if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown'){const cdVal=Math.max(1,Math.ceil(race.countdown));$('countdown').textContent=cdVal;if(cdVal!==lastCountdownStep){lastCountdownStep=cdVal;if(progress.data.sound)synth.playCountdown(cdVal,false);}}map()}
 function gamepad(){let p;try{p=[...(navigator.getGamepads?.()||[])].find(x=>x?.connected&&x.mapping==='standard')}catch{}const zero={throttle:0,brake:0,steer:0,handbrake:false,nitro:false};if(!p){padButtons=[];return zero}const val=i=>p.buttons[i]?.value||0,down=i=>val(i)>.5,rise=i=>down(i)&&!padButtons[i],ids=Object.keys(C.MODES);if(overlay==='menu'){if(rise(14))choose(ids[(ids.indexOf(mode)+ids.length-1)%ids.length]);if(rise(15))choose(ids[(ids.indexOf(mode)+1)%ids.length]);if(rise(0))commands.push('start');if(rise(3))commands.push('garage')}else if((overlay==='garage'||overlay==='goals')&&rise(1))commands.push('menu');else if(rise(9))commands.push('pause');if(!overlay&&rise(8))commands.push('reset');padButtons=p.buttons.map(b=>b.value>.5);const a=p.axes[0]||0,v={throttle:val(7),brake:val(6),steer:Math.abs(a)<.12?0:Math.sign(a)*(Math.abs(a)-.12)/.88,handbrake:down(0),nitro:down(1)};if(padNeutral){if(v.throttle<.05&&v.brake<.05&&Math.abs(v.steer)<.05&&!v.handbrake&&!v.nitro)padNeutral=false;return zero}return v}
 function sample(){const p=gamepad(),t=new Set(touches.values()),has=(...k)=>k.some(x=>keys.has(x));const btnSteer=(t.has('right')||has('KeyD','ArrowRight')?1:0)-(t.has('left')||has('KeyA','ArrowLeft')?1:0);const brake=Math.max(p.brake,t.has('brake')||has('KeyS','ArrowDown')?1:0);let throttle=Math.max(p.throttle,t.has('throttle')||has('KeyW','ArrowUp')?1:0);if(progress.data.settings?.autoGas&&brake<=0)throttle=1;return{throttle,brake,steer:C.clamp(p.steer+joySteer+btnSteer,-1,1),handbrake:p.handbrake||t.has('handbrake')||has('Space'),nitro:p.nitro||t.has('nitro')||has('ShiftLeft','ShiftRight')}}
-window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();pause()});
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
 for(const b of document.querySelectorAll('[data-input]')){b.addEventListener('pointerdown',e=>{if(overlay)return;e.preventDefault();audio.unlock();try{b.setPointerCapture(e.pointerId);}catch{}touches.set(e.pointerId,b.dataset.input);b.dataset.active='true';if(navigator.vibrate)try{navigator.vibrate(10);}catch{}haptic({duration:12,strong:0.15,weak:0.1});});for(const name of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>{touches.delete(e.pointerId);b.dataset.active=String([...touches.values()].includes(b.dataset.input))})}
 const joyZone=$('joystickZone'),joyBase=$('joyBase'),joyStick=$('joyStick');
 if(joyZone&&joyBase&&joyStick){
@@ -2844,7 +3574,7 @@ if(joyZone&&joyBase&&joyStick){
   window.addEventListener('pointerup',stopJoy);
   window.addEventListener('pointercancel',stopJoy);
 }
-Object.entries(C.MODES).forEach(([id,m],i)=>{const b=document.createElement('button');b.className='mode';b.dataset.mode=id;b.innerHTML='<span>0'+(i+1)+'</span><strong>'+m.title+'</strong><small>'+m.sub+'</small>';b.onclick=()=>choose(id);$('modeGrid').append(b)});C.PAINTS.forEach((c,i)=>{const b=document.createElement('button');b.className='paint';b.dataset.paint=i;b.style.background=c;b.setAttribute('aria-label',['Bakır turuncu','Kıyı mavisi','Kum beyazı','Ada yeşili'][i]);b.onclick=()=>{progress.data.paint=i;progress.save();tune();garage()};$('paints').append(b)});const NEON_COLORS=[{c:'#00f0ff',n:'Camgöbeği Neon'},{c:'#b026ff',n:'Mor Gece Neon'},{c:'#ffaa00',n:'Altın Kehribar Neon'},{c:'#39ff14',n:'Asit Yeşil Neon'},{c:'#ff073a',n:'Ateş Kırmızı Neon'},{c:'#0066ff',n:'Kobalt Mavi Neon'}];if($('neons')){NEON_COLORS.forEach(({c,n})=>{const b=document.createElement('button');b.className='paint neon-swatch';b.dataset.neon=c;b.style.background=c;b.style.boxShadow='0 0 10px '+c;b.setAttribute('aria-label',n);b.onclick=()=>{progress.data.neonColor=c;progress.save();tune();garage();toast(n+' takıldı.')};$('neons').append(b)});}
+Object.entries(C.MODES).forEach(([id,m],i)=>{const b=document.createElement('button');b.className='mode';b.dataset.mode=id;const recPR=MODE_RECOMMENDED_PR[id]||280;b.innerHTML='<span>0'+(i+1)+'</span><strong>'+m.title+'</strong><small>'+m.sub+'</small><span class="mode-pr-badge">TAVSİYE: '+recPR+' PR</span>';b.onclick=()=>choose(id);$('modeGrid').append(b)});C.PAINTS.forEach((c,i)=>{const b=document.createElement('button');b.className='paint';b.dataset.paint=i;b.style.background=c;b.setAttribute('aria-label',['Bakır turuncu','Kıyı mavisi','Kum beyazı','Ada yeşili'][i]);b.onclick=()=>{progress.data.paint=i;progress.save();tune();garage()};$('paints').append(b)});const NEON_COLORS=[{c:'#00f0ff',n:'Camgöbeği Neon'},{c:'#b026ff',n:'Mor Gece Neon'},{c:'#ffaa00',n:'Altın Kehribar Neon'},{c:'#39ff14',n:'Asit Yeşil Neon'},{c:'#ff073a',n:'Ateş Kırmızı Neon'},{c:'#0066ff',n:'Kobalt Mavi Neon'}];if($('neons')){NEON_COLORS.forEach(({c,n})=>{const b=document.createElement('button');b.className='paint neon-swatch';b.dataset.neon=c;b.style.background=c;b.style.boxShadow='0 0 10px '+c;b.setAttribute('aria-label',n);b.onclick=()=>{progress.data.neonColor=c;progress.save();tune();garage();toast(n+' takıldı.')};$('neons').append(b)});}
 function goalsView(){$('goalList').textContent='';for(const g of S.goals(progress.data)){const el=document.createElement('article');el.className='goal-card';el.innerHTML='<div><h3>'+g.title+'</h3><p>'+g.description+'</p><div class="goal-track"><i style="width:'+100*g.current/g.target+'%"></i></div><small>'+g.current+' / '+g.target+' · '+g.reward+' kredi</small></div>';const b=document.createElement('button');b.dataset.goal=g.id;b.className=g.claimed?'':'primary';b.textContent=g.claimed?'ALINDI':g.current>=g.target?'ÖDÜLÜ AL':'DEVAM ET';b.disabled=g.claimed||g.current<g.target;b.onclick=()=>{if(S.claim(progress,g.id)){goalsView();menuRefresh();toast('HEDEF TAMAM · +'+g.reward+' KREDİ')}};el.append(b);$('goalList').append(el)}}
 $('goalsOpen').onclick=()=>{goalsView();show('goals')};$('goalsClose').onclick=toMenu;
 $('exportSave').onclick=()=>{const blob=new Blob([JSON.stringify(progress.data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kiyi-kaydim.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Kayıt yedeği indirildi.')};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>4*1024*1024)throw Error('Dosya çok büyük.');const raw=JSON.parse(await f.text());if(!C.migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))throw Error('Geçerli bir KIYI kaydı değil.');if(!confirm('Bu dosyadaki ilerleme mevcut kaydının yerine geçsin mi?'))return;if(!progress.importData(raw))throw Error('Kayıt korunuyor; daha yeni sürümün üzerine yazılamaz.');conditionDirty=false;tune();menuRefresh();goalsView();toast('Kayıt içe aktarıldı.')}catch(err){toast(err.message||'Kayıt okunamadı.')}finally{e.target.value=''}};
@@ -2868,7 +3598,7 @@ if($('bossDuelBtn'))$('bossDuelBtn').onclick=()=>{
   if(isBossDuelActive)toast('⚔️ '+curCh.boss+' ile düello seçildi! Sürüşe başla.');
   else toast('Normal yarış moduna dönüldü.');
 };
-$('play').onclick=start;$('garageOpen').onclick=()=>{garage();show('garage')};$('garageClose').onclick=toMenu;$('pauseOpen').onclick=pause;$('resume').onclick=()=>{audio.unlock();show(null)};$('reset').onclick=reset;$('quit').onclick=toMenu;if($('forfeit'))$('forfeit').onclick=()=>{if(race&&race.status==='running'){race.forfeitRace();finish(true);}else{toMenu();}};$('retry').onclick=start;$('resultClose').onclick=toMenu;if($('radioBtn'))$('radioBtn').onclick=cycleRadio;if($('mobileRadioBtn'))$('mobileRadioBtn').onclick=cycleRadio;if($('cameraBtn'))$('cameraBtn').onclick=cycleCamera;if($('mobileCamBtn'))$('mobileCamBtn').onclick=cycleCamera;$('upgrade').onclick=()=>{if(progress.upgrade(true)){tune();garage();menuRefresh();toast('Motor geliştirildi. Yeni hayalet kategorisi.')}};$('quality').onchange=e=>{progress.data.quality=e.target.value;progress.save();renderer.quality=e.target.value;renderer.resize()};$('sound').onclick=()=>{progress.data.sound=!progress.data.sound;progress.save();audio.unlock();menuRefresh()};$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Bu görünümde tam ekran desteklenmiyor.'))}catch{toast('Bu görünümde tam ekran desteklenmiyor.')}};$('reload').onclick=()=>location.reload();
+$('play').onclick=start;$('garageOpen').onclick=()=>{garage();show('garage')};$('garageClose').onclick=toMenu;$('pauseOpen').onclick=pause;$('resume').onclick=()=>{audio.unlock();show(null)};$('reset').onclick=reset;$('quit').onclick=toMenu;if($('forfeit'))$('forfeit').onclick=()=>{if(race&&race.status==='running'){race.forfeitRace();finish(true);}else{toMenu();}};$('retry').onclick=start;$('resultClose').onclick=toMenu;if($('resultClaimBtn'))$('resultClaimBtn').onclick=toMenu;if($('levelUpCloseBtn'))$('levelUpCloseBtn').onclick=()=>{const m=$('levelUpModal');if(m)m.hidden=true;};if($('radioBtn'))$('radioBtn').onclick=cycleRadio;if($('mobileRadioBtn'))$('mobileRadioBtn').onclick=cycleRadio;if($('cameraBtn'))$('cameraBtn').onclick=cycleCamera;if($('mobileCamBtn'))$('mobileCamBtn').onclick=cycleCamera;$('upgrade').onclick=()=>{if(progress.upgrade(true)){tune();garage();menuRefresh();toast('Motor geliştirildi. Yeni hayalet kategorisi.')}};$('quality').onchange=e=>{progress.data.quality=e.target.value;progress.save();renderer.quality=e.target.value;renderer.resize()};$('sound').onclick=()=>{progress.data.sound=!progress.data.sound;progress.save();audio.unlock();menuRefresh()};$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Bu görünümde tam ekran desteklenmiyor.'))}catch{toast('Bu görünümde tam ekran desteklenmiyor.')}};$('reload').onclick=()=>location.reload();
 function fatal(e){ready=false;show('fatal');$('errorText').textContent=e}try{renderer=new KiyiRenderer($('world'),world);renderer.quality=progress.data.quality;renderer.resize();
 if(KiyiModels.getCityKitBuffer&&KiyiModels.CITY_MANIFEST){renderer.loadCityKit(KiyiModels.getCityKitBuffer(),KiyiModels.CITY_MANIFEST);}
 tune();

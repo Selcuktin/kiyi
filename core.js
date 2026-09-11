@@ -280,6 +280,7 @@ const ev={type,severity,severityName:SEVERITY_NAMES[severity],approachSpeed:appr
 s.contacts.push(ev);return ev;}
 class Vehicle{constructor(spec=CARS[0],level=0,tuning=null){this.spec=spec;this.level=level;this.tuning=tuning;this.damage=new Damage();this.reset();}reset(p=START,keepDamage=false){this.s={x:p.x,z:p.z,y:p.y||0,yaw:p.yaw||0,speed:0,steer:0,vx:0,vz:0,vy:0,nitro:100,boost:false,slip:0,distance:0,impact:0,reverseHold:0,nitroLocked:false,wheelSpin:0,braking:false,contacts:[],contactCooldown:0,recovery:0,scrape:0,lastSeverity:0};if(!this.damage)this.damage=new Damage();if(!keepDamage)this.damage.reset();}tune(spec,level,tuning=null){this.spec=spec;this.level=clamp(level|0,0,3);if(tuning!==undefined)this.tuning=tuning;}
 get mass(){const w=Number.isFinite(this.tuning?.weight)?this.tuning.weight:this.level;return Math.round((this.spec.mass||1200)*(1-w*0.045));}
+get pr(){return calculatePR(this.spec.id,this.level,this.tuning);}
 /* Public collision API. Rival/traffic gameplay wiring is PHASE 1; the response path is live and unit tested. */
 collide(type,nx,nz,massRatio=1,rvx,rvz){const d=Math.hypot(nx,nz)||1;return contact(this,type,nx/d,nz/d,massRatio,rvx,rvz);}
 collideWith(other,otherMass=1200,type=COLLISION.VEHICLE_VEHICLE){const s=this.s,dx=s.x-other.x,dz=s.z-other.z,d=Math.hypot(dx,dz)||1;return contact(this,type,dx/d,dz/d,otherMass/(this.mass+otherMass),s.vx-(other.vx||0),s.vz-(other.vz||0));}
@@ -313,9 +314,114 @@ class Race{constructor(mode='free',laps=3,tier=1,customGates=null,chapterIndex=0
 class Heat{constructor(){this.reset();}reset(){this.points=0;this.level=0;this.multiplier=1.0;this.pursuit=false;this.bustMeter=0;this.busted=false;this.infractions=[];}addInfraction(type,amount=15){this.points=clamp(this.points+amount,0,600);this.recompute();this.infractions.push({type,amount,time:Date.now()});if(this.infractions.length>20)this.infractions.shift();}recompute(){const thresholds=[0,50,120,220,350,500];const mults=[1.0,1.2,1.5,2.0,2.5,3.5];let lvl=0;for(let i=1;i<thresholds.length;i++){if(this.points>=thresholds[i])lvl=i;}this.level=lvl;this.multiplier=mults[lvl];this.pursuit=lvl>=1;}step(dt,playerSpeed=0,damageStateIndex=0,nearPolice=false){if(playerSpeed>35){this.points=clamp(this.points+dt*4.5,0,600);this.recompute();}if(this.pursuit){if(damageStateIndex>=4||(nearPolice&&playerSpeed<3.0)){this.bustMeter=clamp(this.bustMeter+dt*0.45,0,1);if(this.bustMeter>=1.0){this.busted=true;}}else{this.bustMeter=Math.max(0,this.bustMeter-dt*0.20);}}}}
 /* ARCH-03 — versioned save schema with forward migration (§22). v1 saves are upgraded, never dropped. */
 const SAVE_VERSION=3,SAVE_KEY='kiyi-save-v1',BACKUP_KEY='kiyi-save-backup',TUNING_PARTS=['engine','tires','weight','brakes','spoiler','bumper','wheels'];
-function defaults(){return{version:SAVE_VERSION,coins:0,owned:['kivilcim'],selected:'kivilcim',paint:0,upgrades:{kivilcim:0,akim:0,yanki:0},tuning:{kivilcim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},akim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},yanki:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0}},badges:[],graffiti:[],neonColor:'#00f0ff',records:{},wins:0,sound:true,quality:'auto',claims:[],career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0},settings:{reducedVfx:false,shake:1,haptics:true,autoGas:false},repairs:0,fleetVersion:1,fleet:{},currency:{credits:0,rep:0},progression:{rep:0,tier:1,heat:0,highestTier:1},garage:{tier:1,unlockedUpgrades:1}};}
-function migrate(raw){if(!raw||typeof raw!=='object'||!Number.isFinite(raw.version))return null;if(raw.version>SAVE_VERSION)return null;let out=raw;if(out.version===1)out={...out,version:2,settings:{reducedVfx:false,shake:1,haptics:true},repairs:0};if(out.version===2)out={...out,version:3,fleetVersion:1,fleet:out.fleet||{}};return out.version===SAVE_VERSION?out:null;}
-function sanitize(input){const d=defaults(),raw=migrate(input);if(!raw)return d;const ids=CARS.map(c=>c.id);d.coins=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):0;d.owned=[...new Set(['kivilcim',...(Array.isArray(raw.owned)?raw.owned.filter(id=>ids.includes(id)):[])])];d.selected=d.owned.includes(raw.selected)?raw.selected:'kivilcim';d.paint=clamp(Number.isFinite(raw.paint)?Math.floor(raw.paint):0,0,3);for(const id of ids)d.upgrades[id]=clamp(Number.isFinite(raw.upgrades?.[id])?Math.floor(raw.upgrades[id]):0,0,3);d.tuning={};for(const id of ids){d.tuning[id]={};const base=d.upgrades[id]||0,rawT=raw.tuning?.[id]||{};for(const p of TUNING_PARTS)d.tuning[id][p]=clamp(Number.isFinite(rawT[p])?Math.floor(rawT[p]):base,0,3);}d.badges=[...new Set(Array.isArray(raw.badges)?raw.badges.filter(id=>PICKUPS.some(p=>p.id===id)||BOSS_BADGES.includes(id)):[])];d.graffiti=[...new Set(Array.isArray(raw.graffiti)?raw.graffiti.filter(id=>GRAFFITI.some(g=>g.id===id)):[])];d.neonColor=typeof raw.neonColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(raw.neonColor)?raw.neonColor:'#00f0ff';d.wins=Number.isFinite(raw.wins)?clamp(Math.floor(raw.wins),0,1e5):0;d.sound=raw.sound!==false;d.quality=['low','high','auto'].includes(raw.quality)?raw.quality:'auto';d.claims=[...new Set(Array.isArray(raw.claims)?raw.claims.filter(x=>['first-finish','explorer','podium','clean-trial'].includes(x)):[])];for(const k of['podiums','cleanTrials','maxHeat','policeEscapes'])d.career[k]=Number.isFinite(raw.career?.[k])?clamp(Math.floor(raw.career[k]),0,100000):0;d.career.beatenBosses=Array.isArray(raw.career?.beatenBosses)?[...new Set(raw.career.beatenBosses.filter(b=>typeof b==='string'))]:[];d.career.activeChapter=clamp(Number.isFinite(raw.career?.activeChapter)?Math.floor(raw.career.activeChapter):0,0,3);d.settings={reducedVfx:raw.settings?.reducedVfx===true,shake:clamp(Number.isFinite(raw.settings?.shake)?raw.settings.shake:1,0,1),haptics:raw.settings?.haptics!==false,autoGas:raw.settings?.autoGas===true};d.repairs=Number.isFinite(raw.repairs)?clamp(Math.floor(raw.repairs),0,1e5):0;for(const id of ids){if(raw.fleet?.[id])d.fleet[id]=new Damage().load(raw.fleet[id]).snapshot();}const rep=Number.isFinite(raw.currency?.rep)?clamp(Math.floor(raw.currency.rep),0,1e6):Number.isFinite(raw.progression?.rep)?clamp(Math.floor(raw.progression.rep),0,1e6):0;const credits=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):Number.isFinite(raw.currency?.credits)?clamp(Math.floor(raw.currency.credits),0,1e6):0;d.coins=credits;d.currency={credits:d.coins,rep};const calcTier=rep>=1200?3:rep>=400?2:1;const tier=clamp(Number.isFinite(raw.progression?.tier)?Math.floor(raw.progression.tier):calcTier,1,3);const highestTier=clamp(Number.isFinite(raw.progression?.highestTier)?Math.floor(raw.progression.highestTier):Math.max(tier,calcTier),1,3);d.progression={rep,tier,heat:0,highestTier};d.garage={tier:clamp(Number.isFinite(raw.garage?.tier)?Math.floor(raw.garage.tier):tier,1,3),unlockedUpgrades:clamp(Number.isFinite(raw.garage?.unlockedUpgrades)?Math.floor(raw.garage.unlockedUpgrades):tier,1,3)};if(raw.records&&typeof raw.records==='object')for(const[key,r]of Object.entries(raw.records).slice(0,12)){if(!/^arcade-3\|harbor-1\|(?:kivilcim|akim|yanki)\|[0-3]$/.test(key)||!r||!Number.isFinite(r.time)||r.time<=0||r.time>3600||!Array.isArray(r.frames)||r.frames.length<2||r.frames.length>3000)continue;let last=-1;const ok=r.frames.every(f=>Array.isArray(f)&&f.length===5&&f.every(Number.isFinite)&&f[0]>=last&&(last=f[0])>=0&&Math.abs(f[1])<=300&&Math.abs(f[2])<=300&&f[3]>=0&&f[3]<100&&Math.abs(f[4])<=Math.PI+.01);if(ok&&r.frames[0][0]===0&&Math.abs(last-r.time)<=.3)d.records[key]={time:r.time,frames:r.frames};}return d;}
+const DRIVER_TITLES=[
+  {minLevel:50,title:'Sokak Kralı'},
+  {minLevel:30,title:'Touge Efsanesi'},
+  {minLevel:20,title:'Asfalt Hakimi'},
+  {minLevel:10,title:'Viraj Ustası'},
+  {minLevel:5,title:'Geceyarısı Yarışçısı'},
+  {minLevel:1,title:'Sokak Çaylağı'}
+];
+function getDriverLevel(rep){
+  const safeRep=Math.max(0,Number.isFinite(rep)?Math.floor(rep):0);
+  const level=1+Math.min(49,Math.floor(Math.sqrt(safeRep/25)));
+  const matched=DRIVER_TITLES.find(t=>level>=t.minLevel);
+  const title=matched?matched.title:'Sokak Çaylağı';
+  const baseRep=25*Math.pow(level-1,2);
+  const nextRep=level<50?25*Math.pow(level,2):baseRep;
+  const currentXp=level<50?(safeRep-baseRep):Math.max(0,safeRep-baseRep);
+  const nextXp=level<50?(nextRep-baseRep):0;
+  const progressPct=nextXp>0?Math.min(100,Math.max(0,Math.round((currentXp/nextXp)*100))):100;
+  return{level,title,currentXp,nextXp,progressPct};
+}
+const PART_PR_WEIGHTS={engine:.30,tires:.20,weight:.18,brakes:.12,spoiler:.10,bumper:.05,wheels:.05};
+const CAR_PR_DELTAS={kivilcim:155,akim:170,yanki:185};
+function calculatePR(carId,upgrades=0,tuning=null){
+  const spec=(typeof carId==='object'&&carId)?carId:(CARS.find(c=>c.id===carId)||CARS[0]);
+  const basePR=Math.round(0.6763*(spec.speed*spec.accel)+19.526*(spec.grip*spec.steering)-223.07);
+  let partRatio=0;
+  for(const part of TUNING_PARTS){
+    const lvl=clamp((tuning&&Number.isFinite(tuning[part]))?tuning[part]:(Number.isFinite(upgrades)?upgrades:0),0,3);
+    partRatio+=(lvl/3)*(PART_PR_WEIGHTS[part]||(1/TUNING_PARTS.length));
+  }
+  const maxBonus=CAR_PR_DELTAS[spec.id]!==undefined?CAR_PR_DELTAS[spec.id]:(155+(basePR-285)*(30/180));
+  return Math.round(basePR+maxBonus*partRatio);
+}
+function evaluateRaceStars(race,vehicleDamage,options={}){
+  const isFinished=race?.status==='finished'||race?.mode==='free';
+  const isRivalMode=['circuit','elimination'].includes(race?.mode)||(race?.mode==='outrun'&&Number.isFinite(race?.position));
+  let star1=isFinished;
+  if(star1&&isRivalMode&&Number.isFinite(race?.position)){
+    star1=race.position>=1&&race.position<=3;
+  }
+  let star2=false;
+  const mode=race?.mode||'sprint';
+  if(mode==='circuit'){
+    star2=isFinished&&race?.position===1;
+  }else if(mode==='sprint'){
+    star2=isFinished&&((race?.remaining??0)>=5);
+  }else if(mode==='drift'){
+    const driftScore=options.driftScore||options.driftPoints||race?.driftScore||race?.driftPoints||0;
+    const targetDrift=options.targetDrift||race?.targetDrift||20000;
+    star2=isFinished&&(driftScore>=targetDrift);
+  }else if(mode==='speedtrap'){
+    const totalSpeed=race?.totalTrapSpeed||options.totalSpeed||0;
+    star2=isFinished&&(totalSpeed>=450);
+  }else if(mode==='elimination'){
+    star2=isFinished&&race?.position===1;
+  }else if(mode==='outrun'){
+    const lead=Number.isFinite(race?.leadDistance)?race.leadDistance:0;
+    const target=Number.isFinite(race?.outrunTarget)?race.outrunTarget:150;
+    star2=isFinished&&(lead>=target);
+  }else if(mode==='free'){
+    const badgeCount=Array.isArray(options.badges)?options.badges.length
+      :(Array.isArray(race?.badges)?race.badges.length
+      :(Number.isFinite(options.badgesCount)?options.badgesCount
+      :(Number.isFinite(options.badges)?options.badges
+      :(Number.isFinite(options.collectedBadges)?options.collectedBadges
+      :(Number.isFinite(options.badgesCollected)?options.badgesCollected
+      :(Array.isArray(options.progress?.data?.badges)?options.progress.data.badges.length:0))))));
+    star2=badgeCount>=4;
+  }else{
+    star2=isFinished&&(race?.valid!==false);
+  }
+  const damageObj=vehicleDamage!==undefined?vehicleDamage:(options.damage||options.vehicleDamage||null);
+  let totalDamage=0;
+  if(typeof damageObj==='number'){
+    totalDamage=damageObj;
+  }else if(damageObj&&typeof damageObj==='object'){
+    if(Number.isFinite(damageObj.total))totalDamage=damageObj.total;
+    else if(damageObj.damage&&Number.isFinite(damageObj.damage.total))totalDamage=damageObj.damage.total;
+    else if(Number.isFinite(damageObj.condition))totalDamage=100-damageObj.condition;
+  }else if(Number.isFinite(options.damage)){
+    totalDamage=options.damage;
+  }else if(Number.isFinite(options.condition)){
+    totalDamage=100-options.condition;
+  }
+  const star3=isFinished&&(totalDamage<=25);
+  const count=(star1?1:0)+(star2?1:0)+(star3?1:0);
+  const star2Reason=(function(m,pass){
+    switch(m){
+      case 'circuit':return pass?'1. sırada zafer kazanıldı':'Yarışı 1. sırada kazan';
+      case 'sprint':return pass?'5s+ süre avantajıyla bitirildi':'En az 5s süre avantajı sağla';
+      case 'drift':return pass?'Hedef drift puanına ulaşıldı':'Hedef drift puanına ulaş';
+      case 'speedtrap':return pass?'450+ km/h toplam radar hızına ulaşıldı':'Toplam 450 km/h radar hızını geç';
+      case 'elimination':return pass?'Yarış lideri olarak hayatta kalındı':'Yarışı 1. sırada tamamla';
+      case 'outrun':return pass?'Rakibe 150m+ fark atıldı':'Rakibe 150m fark atarak nakavt et';
+      case 'free':return pass?'En az 4 rozet toplandı':'En az 4 rozet topla';
+      default:return pass?'Performans hedefi başarıldı':'Performans hedefini tamamla';
+    }
+  })(mode,star2);
+  const reasons=[
+    star1?'Yarış başarıyla tamamlandı':(isRivalMode?'Yarışı podyumda bitir':'Yarışı tamamla'),
+    star2Reason,
+    star3?'Araç hasarı %25 altında korundu':'Yarışı %25 veya daha az hasarla bitir'
+  ];
+  return{star1:!!star1,star2:!!star2,star3:!!star3,count,reasons};
+}
+function defaults(){return{version:SAVE_VERSION,coins:0,owned:['kivilcim'],selected:'kivilcim',paint:0,upgrades:{kivilcim:0,akim:0,yanki:0},tuning:{kivilcim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},akim:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0},yanki:{engine:0,tires:0,weight:0,brakes:0,spoiler:0,bumper:0,wheels:0}},badges:[],graffiti:[],neonColor:'#00f0ff',records:{},wins:0,sound:true,quality:'auto',claims:[],career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null},settings:{reducedVfx:false,shake:1,haptics:true,autoGas:false},repairs:0,fleetVersion:1,fleet:{},currency:{credits:0,rep:0},progression:{rep:0,tier:1,heat:0,highestTier:1},garage:{tier:1,unlockedUpgrades:1}};}
+function migrate(raw){if(!raw||typeof raw!=='object'||!Number.isFinite(raw.version))return null;if(raw.version>SAVE_VERSION)return null;let out=raw;if(out.version===1)out={...out,version:2,settings:{reducedVfx:false,shake:1,haptics:true},repairs:0};if(out.version===2)out={...out,version:3,fleetVersion:1,fleet:out.fleet||{}};if(out.version===3){const car=out.career||{};out={...out,career:{podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null,...car,stars:car.stars||{},driverLevel:car.driverLevel||1,driverXp:car.driverXp||0,daily:car.daily||null}};}return out.version===SAVE_VERSION?out:null;}
+function sanitize(input){const d=defaults(),raw=migrate(input);if(!raw)return d;const ids=CARS.map(c=>c.id);d.coins=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):0;d.owned=[...new Set(['kivilcim',...(Array.isArray(raw.owned)?raw.owned.filter(id=>ids.includes(id)):[])])];d.selected=d.owned.includes(raw.selected)?raw.selected:'kivilcim';d.paint=clamp(Number.isFinite(raw.paint)?Math.floor(raw.paint):0,0,3);for(const id of ids)d.upgrades[id]=clamp(Number.isFinite(raw.upgrades?.[id])?Math.floor(raw.upgrades[id]):0,0,3);d.tuning={};for(const id of ids){d.tuning[id]={};const base=d.upgrades[id]||0,rawT=raw.tuning?.[id]||{};for(const p of TUNING_PARTS)d.tuning[id][p]=clamp(Number.isFinite(rawT[p])?Math.floor(rawT[p]):base,0,3);}d.badges=[...new Set(Array.isArray(raw.badges)?raw.badges.filter(id=>PICKUPS.some(p=>p.id===id)||BOSS_BADGES.includes(id)):[])];d.graffiti=[...new Set(Array.isArray(raw.graffiti)?raw.graffiti.filter(id=>GRAFFITI.some(g=>g.id===id)):[])];d.neonColor=typeof raw.neonColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(raw.neonColor)?raw.neonColor:'#00f0ff';d.wins=Number.isFinite(raw.wins)?clamp(Math.floor(raw.wins),0,1e5):0;d.sound=raw.sound!==false;d.quality=['low','high','auto'].includes(raw.quality)?raw.quality:'auto';d.claims=[...new Set(Array.isArray(raw.claims)?raw.claims.filter(x=>['first-finish','explorer','podium','clean-trial'].includes(x)):[])];for(const k of['podiums','cleanTrials','maxHeat','policeEscapes'])d.career[k]=Number.isFinite(raw.career?.[k])?clamp(Math.floor(raw.career[k]),0,100000):0;d.career.beatenBosses=Array.isArray(raw.career?.beatenBosses)?[...new Set(raw.career.beatenBosses.filter(b=>typeof b==='string'))]:[];d.career.activeChapter=clamp(Number.isFinite(raw.career?.activeChapter)?Math.floor(raw.career.activeChapter):0,0,3);d.career.stars=(raw.career?.stars&&typeof raw.career.stars==='object'&&!Array.isArray(raw.career.stars))?{...raw.career.stars}:{};for(const[k,v]of Object.entries(d.career.stars)){if(Number.isFinite(v))d.career.stars[k]=clamp(Math.floor(v),0,3);else delete d.career.stars[k];}const dl=getDriverLevel(Number.isFinite(raw.currency?.rep)?raw.currency.rep:Number.isFinite(raw.progression?.rep)?raw.progression.rep:0);d.career.driverLevel=Number.isFinite(raw.career?.driverLevel)?clamp(Math.floor(raw.career.driverLevel),1,50):dl.level;d.career.driverXp=Number.isFinite(raw.career?.driverXp)?clamp(Math.floor(raw.career.driverXp),0,1e9):dl.currentXp;d.career.daily=(raw.career?.daily&&typeof raw.career.daily==='object')?raw.career.daily:null;d.settings={reducedVfx:raw.settings?.reducedVfx===true,shake:clamp(Number.isFinite(raw.settings?.shake)?raw.settings.shake:1,0,1),haptics:raw.settings?.haptics!==false,autoGas:raw.settings?.autoGas===true};d.repairs=Number.isFinite(raw.repairs)?clamp(Math.floor(raw.repairs),0,1e5):0;for(const id of ids){if(raw.fleet?.[id])d.fleet[id]=new Damage().load(raw.fleet[id]).snapshot();}const rep=Number.isFinite(raw.currency?.rep)?clamp(Math.floor(raw.currency.rep),0,1e6):Number.isFinite(raw.progression?.rep)?clamp(Math.floor(raw.progression.rep),0,1e6):0;const credits=Number.isFinite(raw.coins)?clamp(Math.floor(raw.coins),0,1e6):Number.isFinite(raw.currency?.credits)?clamp(Math.floor(raw.currency.credits),0,1e6):0;d.coins=credits;d.currency={credits:d.coins,rep};const calcTier=rep>=1200?3:rep>=400?2:1;const tier=clamp(Number.isFinite(raw.progression?.tier)?Math.floor(raw.progression.tier):calcTier,1,3);const highestTier=clamp(Number.isFinite(raw.progression?.highestTier)?Math.floor(raw.progression.highestTier):Math.max(tier,calcTier),1,3);d.progression={rep,tier,heat:0,highestTier};d.garage={tier:clamp(Number.isFinite(raw.garage?.tier)?Math.floor(raw.garage.tier):tier,1,3),unlockedUpgrades:clamp(Number.isFinite(raw.garage?.unlockedUpgrades)?Math.floor(raw.garage.unlockedUpgrades):tier,1,3)};if(raw.records&&typeof raw.records==='object')for(const[key,r]of Object.entries(raw.records).slice(0,12)){if(!/^arcade-3\|harbor-1\|(?:kivilcim|akim|yanki)\|[0-3]$/.test(key)||!r||!Number.isFinite(r.time)||r.time<=0||r.time>3600||!Array.isArray(r.frames)||r.frames.length<2||r.frames.length>3000)continue;let last=-1;const ok=r.frames.every(f=>Array.isArray(f)&&f.length===5&&f.every(Number.isFinite)&&f[0]>=last&&(last=f[0])>=0&&Math.abs(f[1])<=300&&Math.abs(f[2])<=300&&f[3]>=0&&f[3]<100&&Math.abs(f[4])<=Math.PI+.01);if(ok&&r.frames[0][0]===0&&Math.abs(last-r.time)<=.3)d.records[key]={time:r.time,frames:r.frames};}return d;}
 class Progress{constructor(storage=null){this.storage=storage;this.persisted=!!storage;this.loadError=false;this.recovered=false;this.migratedFrom=0;this.writeBlocked=false;this.preservedInvalid=false;
 const read=key=>{const text=storage?.getItem(key);if(!text)return null;const raw=JSON.parse(text);if(Number.isFinite(raw?.version)&&raw.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))throw Error('Invalid save');return raw;};
 let raw=null;try{raw=read(SAVE_KEY);}catch{this.loadError=true;try{raw=read(BACKUP_KEY);if(raw)this.recovered=true;}catch{raw=null;}}if(raw&&raw.version<SAVE_VERSION)this.migratedFrom=raw.version;this.data=sanitize(raw);if(this.writeBlocked)this.persisted=false;if(raw&&this.migratedFrom&&!this.writeBlocked)this.save();}
@@ -327,14 +433,18 @@ defeatBoss(chapterIdxOrId){let ch=typeof chapterIdxOrId==='number'?CHAPTERS[chap
 get coins(){return this.data.coins;}
 set coins(v){this.data.coins=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e9);if(this.data.currency)this.data.currency.credits=this.data.coins;}
 get rep(){return this.data.currency?.rep||0;}
-set rep(v){const n=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e6);if(this.data.currency)this.data.currency.rep=n;if(this.data.progression){this.data.progression.rep=n;const t=n>=1200?3:n>=400?2:1;this.data.progression.tier=t;this.data.progression.highestTier=Math.max(this.data.progression.highestTier||1,t);if(this.data.garage)this.data.garage.tier=t;}}
+set rep(v){const n=clamp(Number.isFinite(v)?Math.floor(v):0,0,1e6);if(this.data.currency)this.data.currency.rep=n;if(this.data.progression){this.data.progression.rep=n;const t=n>=1200?3:n>=400?2:1;this.data.progression.tier=t;this.data.progression.highestTier=Math.max(this.data.progression.highestTier||1,t);if(this.data.garage)this.data.garage.tier=t;}if(this.data.career){const dl=getDriverLevel(n);this.data.career.driverLevel=dl.level;this.data.career.driverXp=dl.currentXp;}}
 get tier(){return this.data.progression?.tier||1;}
-syncCurrency(){if(this.data.currency){this.data.currency.credits=this.data.coins;this.data.currency.rep=this.rep;}if(this.data.progression){this.data.progression.rep=this.rep;this.data.progression.tier=this.tier;}}
+syncCurrency(){if(this.data.currency){this.data.currency.credits=this.data.coins;this.data.currency.rep=this.rep;}if(this.data.progression){this.data.progression.rep=this.rep;this.data.progression.tier=this.tier;}if(this.data.career){const dl=getDriverLevel(this.rep);this.data.career.driverLevel=dl.level;this.data.career.driverXp=dl.currentXp;}}
 addCoins(amount){this.coins=(this.data.coins||0)+amount;this.save();return this.data.coins;}
   unlockAll(){this.data.owned=['kivilcim','akim','yanki'];this.save();return this.data.owned;}
   maxTune(carId){const id=carId||this.data.car||'kivilcim';if(!this.data.tuning)this.data.tuning={};this.data.tuning[id]={engine:3,tires:3,brakes:3,weight:3,spoiler:3,bumper:3,wheels:3};this.save();return this.data.tuning[id];}
   save(){try{if(!this.storage||this.writeBlocked)throw Error('Storage protected');this.syncCurrency();const previous=this.storage.getItem(SAVE_KEY),next=JSON.stringify(this.data);if(previous&&previous!==next){let valid=false;try{const r=JSON.parse(previous);if(Number.isFinite(r?.version)&&r.version>SAVE_VERSION){this.writeBlocked=true;throw Error('Newer save');}valid=!!migrate(r)&&Array.isArray(r.owned)&&Number.isFinite(r.coins);}catch{}if(this.writeBlocked)throw Error('Newer save');if(valid)this.storage.setItem(BACKUP_KEY,previous);else if(!this.preservedInvalid){this.storage.setItem('kiyi-save-quarantine',previous);this.preservedInvalid=true;}}this.storage.setItem(SAVE_KEY,next);this.persisted=true;return true;}catch{this.persisted=false;return false;}}
 importData(raw){if(!migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))return false;if(this.writeBlocked)return false;this.data=sanitize(raw);this.save();return true;}
+recordStars(raceKey,starCount){if(!this.data.career)this.data.career={podiums:0,cleanTrials:0,maxHeat:0,policeEscapes:0,beatenBosses:[],activeChapter:0,stars:{},driverLevel:1,driverXp:0,daily:null};if(!this.data.career.stars||typeof this.data.career.stars!=='object')this.data.career.stars={};const stars=clamp(Number.isFinite(starCount)?Math.floor(starCount):0,0,3);const cur=this.data.career.stars[raceKey]||0;const updated=Math.max(cur,stars);this.data.career.stars[raceKey]=updated;this.save();return updated;}
+getTotalStars(){const stars=this.data.career?.stars;if(!stars||typeof stars!=='object')return 0;return Object.values(stars).reduce((sum,v)=>sum+(Number.isFinite(v)?Math.max(0,Math.floor(v)):0),0);}
+get driverLevel(){return getDriverLevel(this.rep);}
+getPR(carId=this.data.selected){return calculatePR(carId,this.data.upgrades?.[carId]||0,this.data.tuning?.[carId]||null);}
 storeCondition(id,damage){if(!CARS.some(c=>c.id===id)||!damage)return false;this.data.fleet[id]=damage.snapshot();return true;}
 condition(id=this.data.selected){return new Damage().load(this.data.fleet[id]);}
 calculateRepairBill(total,tier=1,totalled=false){if(!(total>0)&&!totalled)return 0;const t=TIERS[clamp(tier|0,1,3)-1]||TIERS[0];let b=Math.ceil((20+total*1.5)*t.repairMult);if(totalled)b+=Math.round(80*t.repairMult);return b;}
@@ -434,5 +544,5 @@ finish(race,frames,options={}){
 }
 function ghostAt(frames,t){if(!frames?.length||t<frames[0][0]||t>frames.at(-1)[0])return null;let lo=0,hi=frames.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(frames[m][0]<=t)lo=m;else hi=m;}const a=frames[lo],b=frames[hi],k=clamp((t-a[0])/(b[0]-a[0]||1),0,1);return{x:mix(a[1],b[1],k),z:mix(a[2],b[2],k),y:mix(a[3],b[3],k),yaw:a[4]+wrap(b[4]-a[4])*k};}
 function formatTime(seconds){const s=Math.max(0,seconds||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')+'.'+String(Math.floor((s-Math.floor(s))*100)).padStart(2,'0');}
-const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
+const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,PICKUPS,GRAFFITI,onRoad,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

@@ -260,16 +260,24 @@
 		}
 
 		// §7.8.2 Web Audio graph initialization
-		initContext() {
-			if (this.initialized || !this.isWebAudioSupported) return
+		initContext(externalCtx = null) {
+			if (externalCtx && !this.audioCtx) {
+				this.audioCtx = externalCtx
+			}
+			if (this.initialized) return
+			if (!this.audioCtx && !this.isWebAudioSupported) return
 			try {
-				const AudioCtx = window.AudioContext || window.webkitAudioContext
-				this.audioCtx = new AudioCtx()
+				if (!this.audioCtx) {
+					const AudioCtx = window.AudioContext || window.webkitAudioContext
+					this.audioCtx = new AudioCtx()
+				}
 
 				// Master Gain
-				this.masterGain = this.audioCtx.createGain()
-				this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.audioCtx.currentTime)
-				this.masterGain.connect(this.audioCtx.destination)
+				if (!this.masterGain) {
+					this.masterGain = this.audioCtx.createGain()
+					this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, this.audioCtx.currentTime)
+					this.masterGain.connect(this.audioCtx.destination)
+				}
 
 				// Engine synthesis: Dual Oscillator -> Shaper/Filter -> Gain -> Master
 				this.engineGain = this.audioCtx.createGain()
@@ -310,6 +318,33 @@
 			} catch (e) {
 				console.warn('AudioContext init deferral:', e.message)
 			}
+		}
+
+		setAudioContext(ctx) {
+			if (!ctx || this.audioCtx === ctx) return
+			this.audioCtx = ctx
+			try {
+				if (!this.masterGain) {
+					this.masterGain = ctx.createGain()
+					this.masterGain.gain.setValueAtTime(this.muted ? 0 : this.volume, ctx.currentTime)
+					this.masterGain.connect(ctx.destination)
+				}
+			} catch {}
+			if (typeof uiAudio !== 'undefined' && uiAudio && !uiAudio.synthesizer) {
+				uiAudio.synthesizer = this
+			}
+		}
+
+		_getContext() {
+			if (this.audioCtx && this.audioCtx.state !== 'closed') return this.audioCtx
+			if (!this.initialized && this.isWebAudioSupported) {
+				this.initContext()
+			}
+			return (this.audioCtx && this.audioCtx.state !== 'closed') ? this.audioCtx : null
+		}
+
+		_getDestination() {
+			return this.masterGain || (this.audioCtx ? this.audioCtx.destination : null)
 		}
 
 		// §7.8.3 Real-time audio loop
@@ -434,6 +469,385 @@
 			this.setVolume(this.volume)
 			return this.muted
 		}
+
+		// §7.8.5 Dopamine & UI Procedural Sound Synthesis
+		playClick() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				const osc = ctx.createOscillator()
+				const filter = ctx.createBiquadFilter()
+				const gain = ctx.createGain()
+
+				// Tok, dolgun mikro transient: 800 Hz -> 180 Hz pitch drop + 800 Hz -> 200 Hz bandpass
+				osc.type = 'triangle'
+				osc.frequency.setValueAtTime(800, now)
+				osc.frequency.exponentialRampToValueAtTime(180, now + 0.024)
+
+				filter.type = 'bandpass'
+				filter.frequency.setValueAtTime(800, now)
+				filter.frequency.exponentialRampToValueAtTime(200, now + 0.024)
+				filter.Q.setValueAtTime(2.2, now)
+
+				const peakGain = Math.min(1.0, 0.18 * (this.volume || 1))
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.028)
+
+				osc.connect(filter)
+				filter.connect(gain)
+				gain.connect(dest)
+
+				osc.start(now)
+				osc.stop(now + 0.030)
+
+				osc.onended = () => {
+					try {
+						osc.disconnect()
+						filter.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playCoin() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Dual-tone high sine: 1800 Hz & 2400 Hz (80ms decay)
+				const osc1 = ctx.createOscillator()
+				const osc2 = ctx.createOscillator()
+				const gain = ctx.createGain()
+
+				osc1.type = 'sine'
+				osc1.frequency.setValueAtTime(1800, now)
+
+				osc2.type = 'sine'
+				osc2.frequency.setValueAtTime(2400, now)
+
+				const peakGain = Math.min(1.0, 0.12 * (this.volume || 1))
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.080)
+
+				osc1.connect(gain)
+				osc2.connect(gain)
+				gain.connect(dest)
+
+				osc1.start(now)
+				osc2.start(now)
+				osc1.stop(now + 0.082)
+				osc2.stop(now + 0.082)
+
+				osc1.onended = () => {
+					try {
+						osc1.disconnect()
+						osc2.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playStar(index = 0) {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// index 0: 523.25 Hz (C5) | index 1: 659.25 Hz (E5) | index >= 2: 783.99 Hz (G5) + 1046.50 Hz (C6)
+				const tones = (index <= 0)
+					? [523.25]
+					: (index === 1)
+						? [659.25]
+						: [783.99, 1046.50]
+
+				const gain = ctx.createGain()
+				const peakGain = Math.min(1.0, (tones.length > 1 ? 0.12 : 0.16) * (this.volume || 1))
+				const dur = 0.50
+
+				gain.gain.setValueAtTime(peakGain, now)
+				gain.gain.exponentialRampToValueAtTime(0.0008, now + dur)
+				gain.connect(dest)
+
+				const oscs = tones.map((freq) => {
+					const osc = ctx.createOscillator()
+					osc.type = 'sine'
+					osc.frequency.setValueAtTime(freq, now)
+					osc.connect(gain)
+					osc.start(now)
+					osc.stop(now + dur + 0.02)
+					return osc
+				})
+
+				oscs[0].onended = () => {
+					try {
+						for (const o of oscs) o.disconnect()
+						gain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playVictory() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Muzaffer arcade zafer akoru (C-E-G-C brass arpej/akor)
+				const notes = [
+					{ f: 523.25, d: 0.00 }, // C5
+					{ f: 659.25, d: 0.08 }, // E5
+					{ f: 783.99, d: 0.16 }, // G5
+					{ f: 1046.50, d: 0.24 }, // C6
+				]
+
+				const filter = ctx.createBiquadFilter()
+				filter.type = 'lowpass'
+				filter.frequency.setValueAtTime(2800, now)
+				filter.frequency.exponentialRampToValueAtTime(750, now + 0.95)
+				filter.Q.setValueAtTime(1.5, now)
+
+				const masterChordGain = ctx.createGain()
+				masterChordGain.gain.setValueAtTime(1.0, now)
+				filter.connect(masterChordGain)
+				masterChordGain.connect(dest)
+
+				const oscs = []
+				const gains = []
+				const endAt = now + 1.0
+
+				for (let i = 0; i < notes.length; i++) {
+					const { f, d } = notes[i]
+					const t = now + d
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+
+					// Synth brass: sawtooth with lowpass filter
+					osc.type = 'sawtooth'
+					osc.frequency.setValueAtTime(f, t)
+
+					const peak = Math.min(1.0, 0.085 * (this.volume || 1))
+					g.gain.setValueAtTime(0.0001, t)
+					g.gain.linearRampToValueAtTime(peak, t + 0.02)
+					g.gain.exponentialRampToValueAtTime(0.0008, endAt)
+
+					osc.connect(g)
+					g.connect(filter)
+
+					osc.start(t)
+					osc.stop(endAt + 0.02)
+
+					oscs.push(osc)
+					gains.push(g)
+				}
+
+				oscs[0].onended = () => {
+					try {
+						for (const o of oscs) o.disconnect()
+						for (const g of gains) g.disconnect()
+						filter.disconnect()
+						masterChordGain.disconnect()
+					} catch {}
+				}
+			} catch {}
+		}
+
+		playCountdown(step = 3, isGo = false) {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				const go = isGo || step === 0 || step === 'go' || step === 'GO'
+
+				if (!go) {
+					// 3-2-1: 440 Hz kısa bip (80-100ms)
+					const osc = ctx.createOscillator()
+					const gain = ctx.createGain()
+					osc.type = 'sine'
+					osc.frequency.setValueAtTime(440, now)
+
+					const peak = Math.min(1.0, 0.16 * (this.volume || 1))
+					gain.gain.setValueAtTime(peak, now)
+					gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09)
+
+					osc.connect(gain)
+					gain.connect(dest)
+
+					osc.start(now)
+					osc.stop(now + 0.10)
+
+					osc.onended = () => {
+						try {
+							osc.disconnect()
+							gain.disconnect()
+						} catch {}
+					}
+				} else {
+					// GO! yeşil ışık: 880 Hz uzayan çift bip
+					const osc1 = ctx.createOscillator()
+					const gain1 = ctx.createGain()
+					osc1.type = 'sine'
+					osc1.frequency.setValueAtTime(880, now)
+
+					const peak1 = Math.min(1.0, 0.18 * (this.volume || 1))
+					gain1.gain.setValueAtTime(peak1, now)
+					gain1.gain.exponentialRampToValueAtTime(0.0008, now + 0.11)
+
+					osc1.connect(gain1)
+					gain1.connect(dest)
+					osc1.start(now)
+					osc1.stop(now + 0.12)
+
+					// 2. uzayan bip (now + 0.13s)
+					const t2 = now + 0.13
+					const osc2 = ctx.createOscillator()
+					const oscOctave = ctx.createOscillator()
+					const gain2 = ctx.createGain()
+					const gainOctave = ctx.createGain()
+
+					osc2.type = 'triangle'
+					osc2.frequency.setValueAtTime(880, t2)
+
+					oscOctave.type = 'sine'
+					oscOctave.frequency.setValueAtTime(1760, t2)
+
+					const peak2 = Math.min(1.0, 0.22 * (this.volume || 1))
+					gain2.gain.setValueAtTime(peak2, t2)
+					gain2.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.42)
+
+					gainOctave.gain.setValueAtTime(peak2 * 0.35, t2)
+					gainOctave.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.35)
+
+					osc2.connect(gain2)
+					oscOctave.connect(gainOctave)
+					gain2.connect(dest)
+					gainOctave.connect(dest)
+
+					osc2.start(t2)
+					oscOctave.start(t2)
+					osc2.stop(t2 + 0.44)
+					oscOctave.stop(t2 + 0.44)
+
+					osc1.onended = () => {
+						try {
+							osc1.disconnect()
+							gain1.disconnect()
+						} catch {}
+					}
+					osc2.onended = () => {
+						try {
+							osc2.disconnect()
+							oscOctave.disconnect()
+							gain2.disconnect()
+							gainOctave.disconnect()
+						} catch {}
+					}
+				}
+			} catch {}
+		}
+
+		playLevelUp() {
+			const ctx = this._getContext()
+			if (!ctx || this.muted) return
+			try {
+				if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+				const now = ctx.currentTime
+				const dest = this._getDestination()
+				if (!dest) return
+
+				// Yükselen kutlama arpeji ve final zafer akoru
+				const flourish = [
+					{ f: 523.25, d: 0.00 }, // C5
+					{ f: 659.25, d: 0.06 }, // E5
+					{ f: 783.99, d: 0.12 }, // G5
+					{ f: 987.77, d: 0.18 }, // B5
+					{ f: 1046.50, d: 0.24 }, // C6
+				]
+
+				const chord = [
+					523.25,  // C5
+					659.25,  // E5
+					783.99,  // G5
+					1046.50, // C6
+					1318.51, // E6
+				]
+
+				const allOscs = []
+				const allGains = []
+
+				for (const note of flourish) {
+					const t = now + note.d
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+					osc.type = 'triangle'
+					osc.frequency.setValueAtTime(note.f, t)
+
+					const p = Math.min(1.0, 0.14 * (this.volume || 1))
+					g.gain.setValueAtTime(p, t)
+					g.gain.exponentialRampToValueAtTime(0.0008, t + 0.10)
+
+					osc.connect(g)
+					g.connect(dest)
+					osc.start(t)
+					osc.stop(t + 0.11)
+
+					allOscs.push(osc)
+					allGains.push(g)
+				}
+
+				const chordStart = now + 0.24
+				const chordEnd = chordStart + 0.65
+				for (const freq of chord) {
+					const osc = ctx.createOscillator()
+					const g = ctx.createGain()
+					osc.type = freq > 1000 ? 'sine' : 'triangle'
+					osc.frequency.setValueAtTime(freq, chordStart)
+
+					const p = Math.min(1.0, 0.09 * (this.volume || 1))
+					g.gain.setValueAtTime(0.0001, chordStart)
+					g.gain.linearRampToValueAtTime(p, chordStart + 0.015)
+					g.gain.exponentialRampToValueAtTime(0.0008, chordEnd)
+
+					osc.connect(g)
+					g.connect(dest)
+					osc.start(chordStart)
+					osc.stop(chordEnd + 0.02)
+
+					allOscs.push(osc)
+					allGains.push(g)
+				}
+
+				if (allOscs.length > 0) {
+					allOscs[allOscs.length - 1].onended = () => {
+						try {
+							for (const o of allOscs) o.disconnect()
+							for (const g of allGains) g.disconnect()
+						} catch {}
+					}
+				}
+			} catch {}
+		}
 	}
 
 	/* Procedural WebAudio Radio Engine (KIYI FM) — 3 Stations + Zero External Assets */
@@ -543,6 +957,44 @@
 		}
 	}
 
+	/* §7.8.6 Standalone WebAudio UI & Dopamine Sound Interface */
+	class KiyiUiAudio {
+		constructor(synthesizer = null) {
+			this.synthesizer = synthesizer
+			this.audioCtx = null
+			this.muted = false
+			this.volume = 0.65
+		}
+		setAudioContext(ctx) {
+			this.audioCtx = ctx
+			if (this.synthesizer) this.synthesizer.setAudioContext(ctx)
+		}
+		setVolume(v) {
+			this.volume = clamp(v, 0, 1)
+			if (this.synthesizer) this.synthesizer.setVolume(v)
+		}
+		toggleMute() {
+			this.muted = !this.muted
+			if (this.synthesizer) this.synthesizer.toggleMute()
+			return this.muted
+		}
+		_getSynth() {
+			if (!this.synthesizer) {
+				this.synthesizer = new AudioSynthesizer({ muted: this.muted, volume: this.volume })
+				if (this.audioCtx) this.synthesizer.setAudioContext(this.audioCtx)
+			}
+			return this.synthesizer
+		}
+		playClick() { return this._getSynth().playClick() }
+		playCoin() { return this._getSynth().playCoin() }
+		playStar(index = 0) { return this._getSynth().playStar(index) }
+		playVictory() { return this._getSynth().playVictory() }
+		playCountdown(step = 3, isGo = false) { return this._getSynth().playCountdown(step, isGo) }
+		playLevelUp() { return this._getSynth().playLevelUp() }
+	}
+
+	const uiAudio = new KiyiUiAudio()
+
 	const api = {
 		EVENTS,
 		SHAKE,
@@ -557,6 +1009,9 @@
 		Shake,
 		AudioSynthesizer,
 		KiyiRadio,
+		KiyiUiAudio,
+		uiAudio,
+		audio: uiAudio,
 	}
 	root.KiyiFeedback = api
 	if (typeof module !== 'undefined') module.exports = api

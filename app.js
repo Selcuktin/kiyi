@@ -1,7 +1,7 @@
 /* KIYI input, responsive UI, audio and gameplay integration. MIT. */
 (()=>{'use strict';const C=KiyiCore,S=KiyiSystems,D=KiyiDynamics,$=id=>document.getElementById(id),world=C.makeWorld();
 const driftTracker=new C.DriftTracker({protected:true});
-const adminState={godMode:false,infNitro:false,activeChapter:0};let isBossDuelActive=false;let storage=null;try{storage=localStorage}catch{}const progress=new C.Progress(storage),vehicle=new C.Vehicle();let renderer=null,race=null,overlay='menu',mode='free',frames=[],lastRecord=0,interval=.1,record=null,ghost=null,acc=0,last=performance.now(),lastHUD=0,time=0,toastEnd=0,ready=false;const keys=new Set(),touches=new Map(),commands=[];let input={},padNeutral=true,padButtons=[],rivals=null,traffic=null,heat=null,smokeTimer=0,conditionDirty=false,conditionSaveTime=0,totalledTimer=0,previewObservers=[],joySteer=0,joyActive=false,joyTouchId=null,hintFadeTimer=0,radio=null,lastTakedownTime=0,lastSpeedtrapTime=0,bannerTimer=null;
+const adminState={godMode:false,infNitro:false,activeChapter:0};let isBossDuelActive=false;let storage=null;try{storage=localStorage}catch{}const progress=new C.Progress(storage),vehicle=new C.Vehicle();let renderer=null,race=null,overlay='menu',mode='free',frames=[],lastRecord=0,interval=.1,record=null,ghost=null,acc=0,last=performance.now(),lastHUD=0,time=0,toastEnd=0,ready=false;const keys=new Set(),touches=new Map(),commands=[];let input={},padNeutral=true,padButtons=[],rivals=null,traffic=null,heat=null,smokeTimer=0,conditionDirty=false,conditionSaveTime=0,totalledTimer=0,previewObservers=[],joySteer=0,joyActive=false,joyTouchId=null,hintFadeTimer=0,radio=null,lastTakedownTime=0,lastSpeedtrapTime=0,bannerTimer=null,lastCountdownStep=0;
 function showEventBanner(t,c='#fbbf24'){const b=$('eventBanner');if(!b)return;b.textContent=t;b.style.borderColor=c;b.style.boxShadow=`0 0 35px ${c}, 0 12px 30px rgba(0,0,0,0.8)`;b.hidden=false;if(bannerTimer)clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{b.hidden=true;},1800);}
 function flashScreen(){const o=$('flashOverlay');if(!o)return;o.hidden=false;o.classList.add('active');setTimeout(()=>{o.classList.remove('active');setTimeout(()=>{o.hidden=true;},160);},60);}
 function cycleRadio(){audio.unlock();if(!radio)radio=new F.KiyiRadio(audio.ctx);else if(audio.ctx)radio.setAudioContext(audio.ctx);const st=radio.cycleStation();toast(st.name||'RADYO');}
@@ -88,6 +88,48 @@ function show(s){overlay=s;clear();acc=0;copyPose(tickBefore,vehicle.s);previous
 const car=()=>C.CARS.find(c=>c.id===progress.data.selected)||C.CARS[0];function tune(){const tuning=progress.data.tuning?.[car().id]||progress.data.upgrades[car().id];vehicle.tune(car(),progress.data.upgrades[car().id],tuning);vehicle.damage.load(progress.data.fleet[car().id]);renderer?.setCar(car(),C.PAINTS[progress.data.paint],tuning);renderer?.setDamage(vehicle.damage);}
 function saveCondition(){progress.storeCondition(vehicle.spec.id,vehicle.damage);if(conditionDirty){progress.save();conditionDirty=false;}renderer?.setDamage(vehicle.damage);}
 function damageChanged(){progress.storeCondition(vehicle.spec.id,vehicle.damage);conditionDirty=true;renderer?.setDamage(vehicle.damage);}
+
+const DRIVER_LEVELS=[
+  {lvl:1,title:'ÇAYLAK SÜRÜCÜ',reqRep:0},
+  {lvl:2,title:'SOKAK MERAKLISI',reqRep:250},
+  {lvl:3,title:'GECE KOŞUCUSU',reqRep:600},
+  {lvl:4,title:'VİRAJ USTASI',reqRep:1200},
+  {lvl:5,title:'ASFALT HAKİMİ',reqRep:2000},
+  {lvl:6,title:'EFSANE PİLOT',reqRep:3200},
+  {lvl:7,title:'KIYI KRALI',reqRep:5000}
+];
+function getDriverLevelInfo(rep=0){
+  if(C.getDriverLevel){
+    const dl=C.getDriverLevel(rep);
+    return {lvl:dl.level,title:dl.title,percent:dl.progressPct,next:dl.nextXp};
+  }
+  let cur=DRIVER_LEVELS[0],next=DRIVER_LEVELS[1];
+  for(let i=0;i<DRIVER_LEVELS.length;i++){
+    if(rep>=DRIVER_LEVELS[i].reqRep){
+      cur=DRIVER_LEVELS[i];
+      next=DRIVER_LEVELS[i+1]||null;
+    }
+  }
+  let pct=100;
+  if(next){
+    const range=next.reqRep-cur.reqRep;
+    const prog=rep-cur.reqRep;
+    pct=Math.min(100,Math.max(5,Math.round((prog/range)*100)));
+  }
+  return {lvl:cur.lvl,title:cur.title,percent:pct,next};
+}
+function calcPR(carId,upgradeLevel=0){
+  if(C.calculatePR){
+    return C.calculatePR(carId,upgradeLevel,progress.data.tuning?.[carId]||null);
+  }
+  const basePR={kivilcim:285,akim:340,yanki:415}[carId]||285;
+  const delta={kivilcim:35,akim:40,yanki:45}[carId]||35;
+  return basePR+(upgradeLevel||0)*delta;
+}
+const MODE_RECOMMENDED_PR={
+  free:250,sprint:285,circuit:320,trial:340,drift:360,speedtrap:380,elimination:400,outrun:420
+};
+
 function renderChapters(){
   const cg=$('chapterGrid');
   if(!cg)return;
@@ -133,6 +175,11 @@ function menuRefresh(){
   $('coins').textContent=progress.data.coins.toLocaleString('tr-TR');
   if($('rep'))$('rep').textContent=progress.rep.toLocaleString('tr-TR');
   $('carName').textContent=car().name;
+  const lvlInfo=getDriverLevelInfo(progress.rep);
+  if($('driverLevelTag'))$('driverLevelTag').textContent='LVL '+lvlInfo.lvl;
+  if($('driverTitle'))$('driverTitle').textContent=lvlInfo.title;
+  if($('driverXpBar'))$('driverXpBar').style.width=lvlInfo.percent+'%';
+  if($('carPR'))$('carPR').textContent='PR '+calcPR(car().id,progress.data.upgrades[car().id]);
   $('quality').value=progress.data.quality;
   $('saveStatus').textContent=progress.writeBlocked?'Daha yeni kayıt korundu · yazma kapalı':!progress.persisted?'Kayıt yok · bu oturum geçici':progress.recovered?'Yedek kayıt kurtarıldı':progress.loadError?'Bozuk kayıt korundu · geçici başlangıç':'Bu tarayıcıda yerel kayıt';
   $('sound').textContent=progress.data.sound?'♪':'♪̸';
@@ -155,7 +202,21 @@ function menuRefresh(){
   renderChapters();
 }
 function choose(id){mode=id;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===id)));$('lapWrap').hidden=id!=='circuit'&&id!=='elimination'&&id!=='drift';if($('tierWrap'))$('tierWrap').hidden=id==='free';$('modeNote').hidden=id==='circuit';const old=progress.data.records[progress.key()];$('modeNote').textContent=id==='free'?'12 rozetin izini sür.':id==='sprint'?'Her kapı +7 saniye.':id==='trial'?(old?'En iyi: '+C.formatTime(old.time):'İlk temiz turun hayaletin olacak.'):(C.MODES[id]?.sub||'');}
-function garage(){const d=progress.data;$('wallet').textContent=d.coins+' kredi · '+progress.rep+' REP · '+d.badges.length+'/12 rozet · '+(C.TIERS[progress.tier-1]?.name||'SOKAK');previewObservers.forEach(o=>o.disconnect());previewObservers=[];$('cars').textContent='';C.CARS.forEach((c,i)=>{const owned=d.owned.includes(c.id),selected=d.selected===c.id,el=document.createElement('article');el.className='car'+(selected?' selected':'');el.innerHTML='<h3>'+c.name+'</h3><small>'+c.type+'</small><div class="spec">'+Math.round(c.speed*(1+d.upgrades[c.id]*.025)*3.6)+' <span>km/h</span></div><p class="info">'+['Amerikan V8 klasiği. Güçlü tork, agresif çizgi.','Uzun düzlüklerin hızlı karakteri.','Dar virajlarda daha çevik.'][i]+'</p>';const b=document.createElement('button');b.dataset.car=c.id;b.className=selected?'':'primary';const check=progress.canBuy(c.id);if(selected){b.textContent='SEÇİLİ ARAÇ';b.disabled=true;}else if(owned){b.textContent='BU ARACI SEÇ';b.disabled=false;}else if(check.reason==='REP_LOCKED'){b.textContent='KİLİTLİ · '+c.reqRep+' REP';b.disabled=true;}else if(check.reason==='COINS_LOCKED'){b.textContent=c.price+' KREDİ · AÇ';b.disabled=true;}else{b.textContent=c.price+' KREDİ · AÇ';b.disabled=false;}b.onclick=()=>{saveCondition();if(progress.buy(c.id,true)){tune();garage();menuRefresh();toast(c.name+' hazır.')}};el.append(b);const cv=document.createElement('canvas');cv.className='car-preview';cv.setAttribute('aria-label',c.name+' araç modeli; sürükleyerek çevir');el.prepend(cv);$('cars').append(el);let angle=0,lastX=0,drag=false;const draw=()=>{if(!cv.isConnected)return;const rect=cv.getBoundingClientRect();if(rect.width<1)return;const w=Math.round(rect.width*2),h=Math.round(rect.height*2);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;KiyiModels.preview(cv,c,C.PAINTS[d.paint],angle,d.tuning?.[c.id]||d.upgrades[c.id]);};const ob=new ResizeObserver(draw);ob.observe(cv);previewObservers.push(ob);requestAnimationFrame(draw);cv.onpointerdown=e=>{lastX=e.clientX;drag=true;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){angle+=(e.clientX-lastX)*.018;lastX=e.clientX;draw()}};cv.onpointerup=cv.onpointercancel=()=>drag=false});document.querySelectorAll('[data-paint]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.paint===d.paint)));document.querySelectorAll('[data-neon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.neon===(d.neonColor||'#00f0ff'))));const l=d.upgrades[d.selected],upg=progress.canUpgrade(d.selected);$('level').textContent='MOTOR / SEVİYE '+l+' / 3'+(l<3?' (Gereken: '+(C.UPGRADE_REP[l]||0)+' REP)':'');if(l>=3){$('upgrade').textContent='TAM GELİŞTİRİLDİ';$('upgrade').disabled=true;}else if(upg.reason==='REP_LOCKED'){$('upgrade').textContent='KİLİTLİ · '+upg.reqRep+' REP';$('upgrade').disabled=true;}else if(upg.reason==='COINS_LOCKED'){$('upgrade').textContent='YÜKSELT · '+upg.cost+' KREDİ';$('upgrade').disabled=true;}else{$('upgrade').textContent='YÜKSELT · '+upg.cost;$('upgrade').disabled=false;}repairView();}
+function garage(){const d=progress.data;$('wallet').textContent=d.coins+' kredi · '+progress.rep+' REP · '+d.badges.length+'/12 rozet · '+(C.TIERS[progress.tier-1]?.name||'SOKAK');
+const selPR=calcPR(d.selected,d.upgrades[d.selected]);
+if($('garageCarPR'))$('garageCarPR').textContent='PR '+selPR;
+const upgDeltaEl=$('prUpgradeDelta');
+if(upgDeltaEl){
+  if(d.upgrades[d.selected]<3){
+    const nextDelta=calcPR(d.selected,d.upgrades[d.selected]+1)-selPR;
+    upgDeltaEl.textContent='+'+nextDelta+' PR';
+    upgDeltaEl.hidden=false;
+  }else{
+    upgDeltaEl.textContent='MAX PR';
+    upgDeltaEl.hidden=false;
+  }
+}
+previewObservers.forEach(o=>o.disconnect());previewObservers=[];$('cars').textContent='';C.CARS.forEach((c,i)=>{const owned=d.owned.includes(c.id),selected=d.selected===c.id,el=document.createElement('article');el.className='car'+(selected?' selected':'');el.innerHTML='<h3>'+c.name+'</h3><small>'+c.type+'</small><div class="card-pr">PR '+calcPR(c.id,d.upgrades[c.id])+'</div><div class="spec">'+Math.round(c.speed*(1+d.upgrades[c.id]*.025)*3.6)+' <span>km/h</span></div><p class="info">'+['Amerikan V8 klasiği. Güçlü tork, agresif çizgi.','Uzun düzlüklerin hızlı karakteri.','Dar virajlarda daha çevik.'][i]+'</p>';const b=document.createElement('button');b.dataset.car=c.id;b.className=selected?'':'primary';const check=progress.canBuy(c.id);if(selected){b.textContent='SEÇİLİ ARAÇ';b.disabled=true;}else if(owned){b.textContent='BU ARACI SEÇ';b.disabled=false;}else if(check.reason==='REP_LOCKED'){b.textContent='KİLİTLİ · '+c.reqRep+' REP';b.disabled=true;}else if(check.reason==='COINS_LOCKED'){b.textContent=c.price+' KREDİ · AÇ';b.disabled=true;}else{b.textContent=c.price+' KREDİ · AÇ';b.disabled=false;}b.onclick=()=>{saveCondition();if(progress.buy(c.id,true)){tune();garage();menuRefresh();toast(c.name+' hazır.')}};el.append(b);const cv=document.createElement('canvas');cv.className='car-preview';cv.setAttribute('aria-label',c.name+' araç modeli; sürükleyerek çevir');el.prepend(cv);$('cars').append(el);let angle=0,lastX=0,drag=false;const draw=()=>{if(!cv.isConnected)return;const rect=cv.getBoundingClientRect();if(rect.width<1)return;const w=Math.round(rect.width*2),h=Math.round(rect.height*2);if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;KiyiModels.preview(cv,c,C.PAINTS[d.paint],angle,d.tuning?.[c.id]||d.upgrades[c.id]);};const ob=new ResizeObserver(draw);ob.observe(cv);previewObservers.push(ob);requestAnimationFrame(draw);cv.onpointerdown=e=>{lastX=e.clientX;drag=true;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag){angle+=(e.clientX-lastX)*.018;lastX=e.clientX;draw()}};cv.onpointerup=cv.onpointercancel=()=>drag=false});document.querySelectorAll('[data-paint]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.paint===d.paint)));document.querySelectorAll('[data-neon]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.neon===(d.neonColor||'#00f0ff'))));const l=d.upgrades[d.selected],upg=progress.canUpgrade(d.selected);$('level').textContent='MOTOR / SEVİYE '+l+' / 3'+(l<3?' (Gereken: '+(C.UPGRADE_REP[l]||0)+' REP)':'');if(l>=3){$('upgrade').textContent='TAM GELİŞTİRİLDİ';$('upgrade').disabled=true;}else if(upg.reason==='REP_LOCKED'){$('upgrade').textContent='KİLİTLİ · '+upg.reqRep+' REP';$('upgrade').disabled=true;}else if(upg.reason==='COINS_LOCKED'){$('upgrade').textContent='YÜKSELT · '+upg.cost+' KREDİ';$('upgrade').disabled=true;}else{$('upgrade').textContent='YÜKSELT · '+upg.cost;$('upgrade').disabled=false;}repairView();}
 function start(){
   if(!ready)return;
   saveCondition();
@@ -203,6 +264,7 @@ function finish(isForfeit=false,isBusted=false){
   if(rivals)race.position=rivals.position(race,vehicle.s);
   const win=race.status==='finished',wrecked=vehicle.damage.stateIndex>=4;
   const selectedTier=race?.tier||+$('raceTier')?.value||1;
+  const prevLvl=getDriverLevelInfo(progress.rep).lvl;
   const r=(win||isForfeit||wrecked||isBusted)?progress.finish(race,frames,{damage:vehicle.damage,tier:selectedTier,includeRepairs:true,deductRepair:true,forfeit:isForfeit,heat:heat,busted:isBusted||!!heat?.busted,isBoss:race?.isBoss,chapterIndex:race?.chapterIndex}):{reward:0,grossReward:0,repairCost:0,repEarned:0,netProfit:0,newBest:false};
   const invalid=race.mode==='trial'&&!race.valid;
   show('result');
@@ -251,8 +313,61 @@ function finish(isForfeit=false,isBusted=false){
   if(!progress.persisted)$('resultMsg').textContent+=' Kalıcı kayıt yok; ilerleme bu oturumla sınırlı.';
   $('resultTime').textContent=C.formatTime(race.elapsed);
   $('reward').textContent=(r.reward>=0?'+':'')+r.reward;
+  if($('rewardCounter'))$('rewardCounter').textContent=(r.reward>=0?'+':'')+r.reward.toLocaleString('tr-TR')+' KR';
   if($('resultBreakdown'))$('resultBreakdown').textContent='+'+(r.grossReward||0)+' / -'+(r.repairCost||0)+' ('+(r.tierName||'T'+selectedTier)+')';
   if($('resultRep'))$('resultRep').textContent='+'+(r.repEarned||0)+' REP';
+  if($('repCounter'))$('repCounter').textContent='+'+(r.repEarned||0).toLocaleString('tr-TR')+' REP';
+  if($('resultHeatBonus'))$('resultHeatBonus').textContent=heat&&heat.level>0?('x'+heat.multiplier.toFixed(1)+' (L'+heat.level+')'):'x1.0';
+  const stars=C.evaluateRaceStars?C.evaluateRaceStars(race,vehicle.damage,{driftScore:driftTracker?.bankedThisSession,targetDrift:race.targetDrift,totalSpeed:race.totalTrapSpeed}):{star1:win,star2:win&&(rivals?race.position<=3:true),star3:win&&(vehicle.damage.total<20),count:win?2:0,reasons:['Rotayı Tamamla','Podyum (İlk 3)','Temiz Sürüş']};
+  if(progress.recordStars)progress.recordStars(progress.key()+'|'+race.mode,stars.count);
+  if(win){setTimeout(()=>{if(progress.data.sound)synth.playVictory();},150);}
+  function animateRoll(el,target,suffix,isCoin=false){
+    if(!el)return;
+    const start=0,t0=performance.now(),dur=1000;
+    let lastSnd=0;
+    function f(now){
+      const p=Math.min((now-t0)/dur,1),ease=1-Math.pow(1-p,3);
+      const val=Math.round(start+(target-start)*ease);
+      el.textContent=(target>=0?'+':'')+val.toLocaleString('tr-TR')+suffix;
+      if(isCoin&&target>0&&p<0.95&&(now-lastSnd>80)&&progress.data.sound){
+        lastSnd=now;synth.playCoin();
+      }
+      if(p<1)requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  animateRoll($('rewardCounter'),r.reward,' KR',true);
+  animateRoll($('repCounter'),r.repEarned,' REP',false);
+  const starSlots=[document.querySelector('.star-slot[data-star="1"]'),document.querySelector('.star-slot[data-star="2"]'),document.querySelector('.star-slot[data-star="3"]')];
+  starSlots.forEach((slot,idx)=>{
+    if(slot){
+      slot.classList.remove('earned');
+      const earned=idx===0?stars.star1:idx===1?stars.star2:stars.star3;
+      if(earned){
+        setTimeout(()=>{
+          slot.classList.add('earned');
+          if(progress.data.sound)synth.playStar(idx);
+        },380+idx*350);
+      }
+    }
+  });
+  if($('starDesc1'))$('starDesc1').textContent=stars.reasons[0]||'Rotayı Tamamla';
+  if($('starDesc2'))$('starDesc2').textContent=stars.reasons[1]||'Podyum Hedefi';
+  if($('starDesc3'))$('starDesc3').textContent=stars.reasons[2]||'Temiz Sürüş';
+  const curLvlInfo=getDriverLevelInfo(progress.rep);
+  if(curLvlInfo.lvl>prevLvl){
+    if($('newLevelNum'))$('newLevelNum').textContent=curLvlInfo.lvl;
+    if($('newLevelTitle'))$('newLevelTitle').textContent=curLvlInfo.title;
+    if($('levelUpBonusText'))$('levelUpBonusText').textContent='KAZANILAN BONUS: +2,500 KR & YENİ GARAJ PARÇASI';
+    progress.addCoins(2500);
+    const lum=$('levelUpModal');
+    if(lum){
+      setTimeout(()=>{
+        lum.hidden=false;
+        if(progress.data.sound)synth.playLevelUp();
+      },1600);
+    }
+  }
   const state=vehicle.damage.state;
   if(wrecked){}else if(state!=='NONE'){
     let repair=false;
@@ -265,7 +380,7 @@ function finish(isForfeit=false,isBusted=false){
   damageChanged();saveCondition();audio.beep();menuRefresh();
 }
 function reset(){if(!race||!race.respawn())return;vehicle.reset(race.lastSafe,true);if(vehicle.damage.stateIndex>=4){toast('Servis dışı araç yola dönüşle onarılmaz.');}if(race.status==='failed'){finish();return}show(null);toast(race.mode==='free'?'Yola döndün.':race.mode==='trial'?'Tur kayıt dışı · temiz tur için yeniden başla.':'Yola dönüldü · 3 saniye ceza.')}
-function handleEvents(es){for(const e of es){if(e==='checkpoint')audio.beep();if(e==='lap')toast('TUR '+(race.completedLaps+1)+' / '+race.laps);if(e==='radar'){const spd=Math.round(race.traps?.at(-1)||0);toast('RADAR: '+spd+' km/h');flashScreen();showEventBanner('📸 FOTO-RADAR: '+spd+' KM/S!','#00f0ff');}if(e==='elimination')toast('BİR ARAÇ ELENDİ! KALAN: '+race.aliveCars);if(e==='finish'||e==='fail')finish()}}
+function handleEvents(es){for(const e of es){if(e==='checkpoint')audio.beep();if(e==='go'){lastCountdownStep=0;if(progress.data.sound)synth.playCountdown(0,true);}if(e==='lap')toast('TUR '+(race.completedLaps+1)+' / '+race.laps);if(e==='radar'){const spd=Math.round(race.traps?.at(-1)||0);toast('RADAR: '+spd+' km/h');flashScreen();showEventBanner('📸 FOTO-RADAR: '+spd+' KM/S!','#00f0ff');}if(e==='elimination')toast('BİR ARAÇ ELENDİ! KALAN: '+race.aliveCars);if(e==='finish'||e==='fail')finish()}}
 function recordFrame(){if(race.mode!=='trial'||!race.valid)return;if(frames.length>=2999){frames=frames.filter((_,i)=>i%2===0);interval*=2}if(race.elapsed-lastRecord>=interval-.001||race.status==='finished'){const s=vehicle.s,f=[race.elapsed,s.x,s.z,s.y,s.yaw];if(frames.at(-1)?.[0]===race.elapsed)frames[frames.length-1]=f;else frames.push(f);lastRecord=race.elapsed}}
 function tick(dt){copyPose(tickBefore,vehicle.s);const before=tickBefore;previousPose=before;if(race.status==='running'){vehicle.step(input,dt,world);rivals?.step(dt,world,vehicle.s);traffic?.step(dt,world,vehicle.s);KiyiDynamics.collisions(vehicle,rivals,traffic);rivals?.advance(dt);
 if(vehicle.s.lastTakedown&&vehicle.s.lastTakedown.time!==lastTakedownTime){lastTakedownTime=vehicle.s.lastTakedown.time;progress.addCoins(1000);showEventBanner('💥 TAKEDOWN! +1.000 KREDİ','#ff0055');if(renderer&&renderer.camera)renderer.camera.impact({duration:0.45,amplitude:1.5,frequency:24},1.2);}
@@ -319,10 +434,10 @@ if(rivals){
     $('position').innerHTML='SIRA <strong>'+rivals.position(race,s)+' / 4</strong> · 3 AI RAKİP';
   }
 }
-$('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd;if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown')$('countdown').textContent=Math.max(1,Math.ceil(race.countdown));map()}
+$('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd;if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown'){const cdVal=Math.max(1,Math.ceil(race.countdown));$('countdown').textContent=cdVal;if(cdVal!==lastCountdownStep){lastCountdownStep=cdVal;if(progress.data.sound)synth.playCountdown(cdVal,false);}}map()}
 function gamepad(){let p;try{p=[...(navigator.getGamepads?.()||[])].find(x=>x?.connected&&x.mapping==='standard')}catch{}const zero={throttle:0,brake:0,steer:0,handbrake:false,nitro:false};if(!p){padButtons=[];return zero}const val=i=>p.buttons[i]?.value||0,down=i=>val(i)>.5,rise=i=>down(i)&&!padButtons[i],ids=Object.keys(C.MODES);if(overlay==='menu'){if(rise(14))choose(ids[(ids.indexOf(mode)+ids.length-1)%ids.length]);if(rise(15))choose(ids[(ids.indexOf(mode)+1)%ids.length]);if(rise(0))commands.push('start');if(rise(3))commands.push('garage')}else if((overlay==='garage'||overlay==='goals')&&rise(1))commands.push('menu');else if(rise(9))commands.push('pause');if(!overlay&&rise(8))commands.push('reset');padButtons=p.buttons.map(b=>b.value>.5);const a=p.axes[0]||0,v={throttle:val(7),brake:val(6),steer:Math.abs(a)<.12?0:Math.sign(a)*(Math.abs(a)-.12)/.88,handbrake:down(0),nitro:down(1)};if(padNeutral){if(v.throttle<.05&&v.brake<.05&&Math.abs(v.steer)<.05&&!v.handbrake&&!v.nitro)padNeutral=false;return zero}return v}
 function sample(){const p=gamepad(),t=new Set(touches.values()),has=(...k)=>k.some(x=>keys.has(x));const btnSteer=(t.has('right')||has('KeyD','ArrowRight')?1:0)-(t.has('left')||has('KeyA','ArrowLeft')?1:0);const brake=Math.max(p.brake,t.has('brake')||has('KeyS','ArrowDown')?1:0);let throttle=Math.max(p.throttle,t.has('throttle')||has('KeyW','ArrowUp')?1:0);if(progress.data.settings?.autoGas&&brake<=0)throttle=1;return{throttle,brake,steer:C.clamp(p.steer+joySteer+btnSteer,-1,1),handbrake:p.handbrake||t.has('handbrake')||has('Space'),nitro:p.nitro||t.has('nitro')||has('ShiftLeft','ShiftRight')}}
-window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();pause()});
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
 for(const b of document.querySelectorAll('[data-input]')){b.addEventListener('pointerdown',e=>{if(overlay)return;e.preventDefault();audio.unlock();try{b.setPointerCapture(e.pointerId);}catch{}touches.set(e.pointerId,b.dataset.input);b.dataset.active='true';if(navigator.vibrate)try{navigator.vibrate(10);}catch{}haptic({duration:12,strong:0.15,weak:0.1});});for(const name of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>{touches.delete(e.pointerId);b.dataset.active=String([...touches.values()].includes(b.dataset.input))})}
 const joyZone=$('joystickZone'),joyBase=$('joyBase'),joyStick=$('joyStick');
 if(joyZone&&joyBase&&joyStick){
@@ -373,7 +488,7 @@ if(joyZone&&joyBase&&joyStick){
   window.addEventListener('pointerup',stopJoy);
   window.addEventListener('pointercancel',stopJoy);
 }
-Object.entries(C.MODES).forEach(([id,m],i)=>{const b=document.createElement('button');b.className='mode';b.dataset.mode=id;b.innerHTML='<span>0'+(i+1)+'</span><strong>'+m.title+'</strong><small>'+m.sub+'</small>';b.onclick=()=>choose(id);$('modeGrid').append(b)});C.PAINTS.forEach((c,i)=>{const b=document.createElement('button');b.className='paint';b.dataset.paint=i;b.style.background=c;b.setAttribute('aria-label',['Bakır turuncu','Kıyı mavisi','Kum beyazı','Ada yeşili'][i]);b.onclick=()=>{progress.data.paint=i;progress.save();tune();garage()};$('paints').append(b)});const NEON_COLORS=[{c:'#00f0ff',n:'Camgöbeği Neon'},{c:'#b026ff',n:'Mor Gece Neon'},{c:'#ffaa00',n:'Altın Kehribar Neon'},{c:'#39ff14',n:'Asit Yeşil Neon'},{c:'#ff073a',n:'Ateş Kırmızı Neon'},{c:'#0066ff',n:'Kobalt Mavi Neon'}];if($('neons')){NEON_COLORS.forEach(({c,n})=>{const b=document.createElement('button');b.className='paint neon-swatch';b.dataset.neon=c;b.style.background=c;b.style.boxShadow='0 0 10px '+c;b.setAttribute('aria-label',n);b.onclick=()=>{progress.data.neonColor=c;progress.save();tune();garage();toast(n+' takıldı.')};$('neons').append(b)});}
+Object.entries(C.MODES).forEach(([id,m],i)=>{const b=document.createElement('button');b.className='mode';b.dataset.mode=id;const recPR=MODE_RECOMMENDED_PR[id]||280;b.innerHTML='<span>0'+(i+1)+'</span><strong>'+m.title+'</strong><small>'+m.sub+'</small><span class="mode-pr-badge">TAVSİYE: '+recPR+' PR</span>';b.onclick=()=>choose(id);$('modeGrid').append(b)});C.PAINTS.forEach((c,i)=>{const b=document.createElement('button');b.className='paint';b.dataset.paint=i;b.style.background=c;b.setAttribute('aria-label',['Bakır turuncu','Kıyı mavisi','Kum beyazı','Ada yeşili'][i]);b.onclick=()=>{progress.data.paint=i;progress.save();tune();garage()};$('paints').append(b)});const NEON_COLORS=[{c:'#00f0ff',n:'Camgöbeği Neon'},{c:'#b026ff',n:'Mor Gece Neon'},{c:'#ffaa00',n:'Altın Kehribar Neon'},{c:'#39ff14',n:'Asit Yeşil Neon'},{c:'#ff073a',n:'Ateş Kırmızı Neon'},{c:'#0066ff',n:'Kobalt Mavi Neon'}];if($('neons')){NEON_COLORS.forEach(({c,n})=>{const b=document.createElement('button');b.className='paint neon-swatch';b.dataset.neon=c;b.style.background=c;b.style.boxShadow='0 0 10px '+c;b.setAttribute('aria-label',n);b.onclick=()=>{progress.data.neonColor=c;progress.save();tune();garage();toast(n+' takıldı.')};$('neons').append(b)});}
 function goalsView(){$('goalList').textContent='';for(const g of S.goals(progress.data)){const el=document.createElement('article');el.className='goal-card';el.innerHTML='<div><h3>'+g.title+'</h3><p>'+g.description+'</p><div class="goal-track"><i style="width:'+100*g.current/g.target+'%"></i></div><small>'+g.current+' / '+g.target+' · '+g.reward+' kredi</small></div>';const b=document.createElement('button');b.dataset.goal=g.id;b.className=g.claimed?'':'primary';b.textContent=g.claimed?'ALINDI':g.current>=g.target?'ÖDÜLÜ AL':'DEVAM ET';b.disabled=g.claimed||g.current<g.target;b.onclick=()=>{if(S.claim(progress,g.id)){goalsView();menuRefresh();toast('HEDEF TAMAM · +'+g.reward+' KREDİ')}};el.append(b);$('goalList').append(el)}}
 $('goalsOpen').onclick=()=>{goalsView();show('goals')};$('goalsClose').onclick=toMenu;
 $('exportSave').onclick=()=>{const blob=new Blob([JSON.stringify(progress.data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kiyi-kaydim.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Kayıt yedeği indirildi.')};$('importSave').onclick=()=>$('saveFile').click();$('saveFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>4*1024*1024)throw Error('Dosya çok büyük.');const raw=JSON.parse(await f.text());if(!C.migrate(raw)||!Array.isArray(raw.owned)||!Number.isFinite(raw.coins))throw Error('Geçerli bir KIYI kaydı değil.');if(!confirm('Bu dosyadaki ilerleme mevcut kaydının yerine geçsin mi?'))return;if(!progress.importData(raw))throw Error('Kayıt korunuyor; daha yeni sürümün üzerine yazılamaz.');conditionDirty=false;tune();menuRefresh();goalsView();toast('Kayıt içe aktarıldı.')}catch(err){toast(err.message||'Kayıt okunamadı.')}finally{e.target.value=''}};
@@ -397,7 +512,7 @@ if($('bossDuelBtn'))$('bossDuelBtn').onclick=()=>{
   if(isBossDuelActive)toast('⚔️ '+curCh.boss+' ile düello seçildi! Sürüşe başla.');
   else toast('Normal yarış moduna dönüldü.');
 };
-$('play').onclick=start;$('garageOpen').onclick=()=>{garage();show('garage')};$('garageClose').onclick=toMenu;$('pauseOpen').onclick=pause;$('resume').onclick=()=>{audio.unlock();show(null)};$('reset').onclick=reset;$('quit').onclick=toMenu;if($('forfeit'))$('forfeit').onclick=()=>{if(race&&race.status==='running'){race.forfeitRace();finish(true);}else{toMenu();}};$('retry').onclick=start;$('resultClose').onclick=toMenu;if($('radioBtn'))$('radioBtn').onclick=cycleRadio;if($('mobileRadioBtn'))$('mobileRadioBtn').onclick=cycleRadio;if($('cameraBtn'))$('cameraBtn').onclick=cycleCamera;if($('mobileCamBtn'))$('mobileCamBtn').onclick=cycleCamera;$('upgrade').onclick=()=>{if(progress.upgrade(true)){tune();garage();menuRefresh();toast('Motor geliştirildi. Yeni hayalet kategorisi.')}};$('quality').onchange=e=>{progress.data.quality=e.target.value;progress.save();renderer.quality=e.target.value;renderer.resize()};$('sound').onclick=()=>{progress.data.sound=!progress.data.sound;progress.save();audio.unlock();menuRefresh()};$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Bu görünümde tam ekran desteklenmiyor.'))}catch{toast('Bu görünümde tam ekran desteklenmiyor.')}};$('reload').onclick=()=>location.reload();
+$('play').onclick=start;$('garageOpen').onclick=()=>{garage();show('garage')};$('garageClose').onclick=toMenu;$('pauseOpen').onclick=pause;$('resume').onclick=()=>{audio.unlock();show(null)};$('reset').onclick=reset;$('quit').onclick=toMenu;if($('forfeit'))$('forfeit').onclick=()=>{if(race&&race.status==='running'){race.forfeitRace();finish(true);}else{toMenu();}};$('retry').onclick=start;$('resultClose').onclick=toMenu;if($('resultClaimBtn'))$('resultClaimBtn').onclick=toMenu;if($('levelUpCloseBtn'))$('levelUpCloseBtn').onclick=()=>{const m=$('levelUpModal');if(m)m.hidden=true;};if($('radioBtn'))$('radioBtn').onclick=cycleRadio;if($('mobileRadioBtn'))$('mobileRadioBtn').onclick=cycleRadio;if($('cameraBtn'))$('cameraBtn').onclick=cycleCamera;if($('mobileCamBtn'))$('mobileCamBtn').onclick=cycleCamera;$('upgrade').onclick=()=>{if(progress.upgrade(true)){tune();garage();menuRefresh();toast('Motor geliştirildi. Yeni hayalet kategorisi.')}};$('quality').onchange=e=>{progress.data.quality=e.target.value;progress.save();renderer.quality=e.target.value;renderer.resize()};$('sound').onclick=()=>{progress.data.sound=!progress.data.sound;progress.save();audio.unlock();menuRefresh()};$('full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Bu görünümde tam ekran desteklenmiyor.'))}catch{toast('Bu görünümde tam ekran desteklenmiyor.')}};$('reload').onclick=()=>location.reload();
 function fatal(e){ready=false;show('fatal');$('errorText').textContent=e}try{renderer=new KiyiRenderer($('world'),world);renderer.quality=progress.data.quality;renderer.resize();
 if(KiyiModels.getCityKitBuffer&&KiyiModels.CITY_MANIFEST){renderer.loadCityKit(KiyiModels.getCityKitBuffer(),KiyiModels.CITY_MANIFEST);}
 tune();
