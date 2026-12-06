@@ -30,7 +30,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isNavigate = event.request.mode === 'navigate' || url.pathname.endsWith('kiyi.html') || url.pathname.endsWith('/');
+  if (url.pathname.startsWith('/api/')) return;
+  const isNavigate = event.request.mode === 'navigate' || url.pathname.endsWith('kiyi.html') || url.pathname.endsWith('index.html') || url.pathname.endsWith('/');
   if (isNavigate) {
     event.respondWith(
       fetch(event.request).then((networkResponse) => {

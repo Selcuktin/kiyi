@@ -1,0 +1,12 @@
+{
+  "name": "kiyi-2.1",
+  "private": true,
+  "description": "KIYI 2.1 - pure WebGL arcade night racing game (dev/test tooling only; runtime has zero dependencies)",
+  "scripts": {
+    "test": "node test-core.cjs && node test-drift-admin-city.cjs && node test-collision.cjs",
+    "test:browser": "node test-browser.cjs && node test-release-browser.cjs && node test-final-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}

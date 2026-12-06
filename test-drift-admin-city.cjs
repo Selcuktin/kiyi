@@ -65,6 +65,31 @@ console.log('=== KIYI 2.1: ADMIN MODE, NFS DRIFT SYSTEM & NIGHT CITY SUITE ===\n
   console.log('PASS 2: Drift activation thresholds (Speed >= 25 km/h, Slip >= 12 deg) verified.');
 }
 
+// 2b. Drift inflation fix: wall scraping and fresh contact must NOT score points
+{
+  const dt = new C.DriftTracker();
+  const veh = new C.Vehicle();
+  // Wall-riding: big geometric slip from rubbing a wall (scrape active)
+  veh.s.speed = 18.0;
+  veh.s.slip = 0.50;
+  veh.s.scrape = 0.8;
+  let snap = dt.update(veh, 0.1);
+  assert.equal(snap.active, false, 'Wall scraping must not count as drifting');
+  assert.equal(snap.points, 0, 'Wall scraping must not accumulate points');
+  // Fresh impact this frame (lastSeverity >= 1)
+  veh.s.scrape = 0;
+  veh.s.lastSeverity = 1;
+  snap = dt.update(veh, 0.1);
+  assert.equal(snap.active, false, 'A fresh contact must not count as drifting');
+  // Clean handbrake drift still scores
+  veh.s.scrape = 0;
+  veh.s.lastSeverity = 0;
+  veh.s.contacts = [];
+  snap = dt.update(veh, 0.1);
+  assert.equal(snap.active, true, 'Clean drift still scores after the scrape gate');
+  console.log('PASS 2b: Drift scrape/contact gate (inflation fix) verified.');
+}
+
 // 3. Drift Angle Bonuses (Normal, Great, Extreme)
 {
   const dt1 = new C.DriftTracker();

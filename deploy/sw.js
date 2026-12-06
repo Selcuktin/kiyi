@@ -3,7 +3,6 @@ const CACHE_NAME = 'kiyi-pwa-v2.1';
 const ASSETS_TO_CACHE = [
   './',
   './kiyi.html',
-  './index.html',
   './manifest.json',
   './icon.svg'
 ];
@@ -31,6 +30,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/api/')) return;
   const isNavigate = event.request.mode === 'navigate' || url.pathname.endsWith('kiyi.html') || url.pathname.endsWith('index.html') || url.pathname.endsWith('/');
   if (isNavigate) {
     event.respondWith(

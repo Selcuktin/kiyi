@@ -1,0 +1,11 @@
+{
+  "version": "2.1.0-forza-parkour",
+  "generator": "KIYI Blender 5.2 Forza Night GP & Stunt Parkour Pipeline",
+  "triangles": 11208,
+  "vertices": 23124,
+  "centerline_samples": 165,
+  "size_kb": 988.5,
+  "boost_pads": 6,
+  "stunt_ramps": 2,
+  "grid_slots": 6
+}

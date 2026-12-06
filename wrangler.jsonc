@@ -1,0 +1,11 @@
+{
+  "name": "riviera-gp",
+  "compatibility_date": "2026-04-01",
+  "pages_build_output_dir": "./deploy",
+  "kv_namespaces": [
+    {
+      "binding": "KIYI_SIGNAL",
+      "id": "2f33b6827a7245a6b67723684dd52713"
+    }
+  ]
+}

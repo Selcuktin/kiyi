@@ -371,8 +371,99 @@ function checkSlipstream(playerVehicle, others, dt) {
     }
   }
   s.drafting = inSlipstream;
+  s.inSlipstream = inSlipstream;
   return inSlipstream;
 }
 
-const EMPTY=[];const api={Driver,PhysicalRivals,Traffic,collisions,AI_PROFILES,checkSlipstream,getTrafficLight,LIGHT_INTERSECTIONS};root.KiyiDynamics=api;if(typeof module!=='undefined')module.exports=api;
+class RemoteRival {
+  constructor(spec = (C.CARS && C.CARS[0]) || {id:'kivilcim',speed:48,mass:1180}, color = '#d90429', name = 'RAKİP (P2P)', slot = 1) {
+    this.name = name;
+    this.spec = spec;
+    this.color = color;
+    this.neonColor = '#00f0ff';
+    this.slot = slot;
+    this.vehicle = new C.Vehicle(spec);
+    const initPos = (C.GRID_SLOTS && C.GRID_SLOTS[slot]) || { x: 3.8, z: 154, yaw: 0 };
+    this.vehicle.reset(initPos, true);
+    this.state = this.vehicle.s;
+    this.state.name = name;
+    this.state.isRemote = true;
+    this.previous = { ...this.state };
+    this.target = { ...this.state };
+    this.renderState = { ...this.state };
+    this.view = { name, spec: this.spec, color: this.color, state: this.renderState };
+    this.lastPacketTime = 0;
+    this.interpTimer = 0;
+    this.interpDuration = 0.033;
+    this.lap = 0;
+    this.gateIndex = 0;
+    this.finished = false;
+    this.finishTime = 0;
+  }
+  onPacket(pkt) {
+    if (!pkt) return;
+    Object.assign(this.previous, this.state);
+    if (pkt.x !== undefined) this.target.x = pkt.x;
+    if (pkt.y !== undefined) this.target.y = pkt.y;
+    if (pkt.z !== undefined) this.target.z = pkt.z;
+    if (pkt.yaw !== undefined) this.target.yaw = pkt.yaw;
+    if (pkt.pitch !== undefined) this.target.pitch = pkt.pitch;
+    if (pkt.roll !== undefined) this.target.roll = pkt.roll;
+    if (pkt.speed !== undefined) this.target.speed = pkt.speed;
+    if (pkt.steer !== undefined) this.target.steer = pkt.steer;
+    this.target.boost = !!(pkt.nitro || pkt.boost);
+    this.target.braking = !!pkt.brake;
+    if (pkt.lap !== undefined) this.lap = pkt.lap;
+    if (pkt.gate !== undefined) this.gateIndex = pkt.gate;
+    if (pkt.finished !== undefined) {
+      this.finished = !!pkt.finished;
+      if (pkt.time) this.finishTime = pkt.time;
+    }
+    if (pkt.carId && C.CARS) {
+      const sp = C.CARS.find(c => c.id === pkt.carId);
+      if (sp) { this.spec = sp; this.view.spec = sp; }
+    }
+    if (pkt.col) { this.color = pkt.col; this.view.color = pkt.col; }
+    if (pkt.neon) this.neonColor = pkt.neon;
+    this.interpTimer = 0;
+    this.lastPacketTime = Date.now();
+  }
+  step(dt) {
+    this.interpTimer += dt;
+    const t = Math.min(1.5, this.interpTimer / this.interpDuration);
+    this.state.x = C.mix(this.previous.x, this.target.x, Math.min(1, t));
+    this.state.y = C.mix(this.previous.y, this.target.y, Math.min(1, t));
+    this.state.z = C.mix(this.previous.z, this.target.z, Math.min(1, t));
+    let dy = this.target.yaw - this.previous.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    this.state.yaw = this.previous.yaw + dy * Math.min(1, t);
+    this.state.pitch = C.mix(this.previous.pitch || 0, this.target.pitch || 0, Math.min(1, t));
+    this.state.roll = C.mix(this.previous.roll || 0, this.target.roll || 0, Math.min(1, t));
+    this.state.speed = C.mix(this.previous.speed, this.target.speed, Math.min(1, t));
+    this.state.wheelSpin = C.wrap((this.state.wheelSpin || 0) + this.state.speed * dt / 0.41);
+    this.state.steer = this.target.steer;
+    this.state.boost = this.target.boost;
+    this.state.braking = this.target.braking;
+    this.state.vx = Math.sin(this.state.yaw) * this.state.speed;
+    this.state.vz = -Math.cos(this.state.yaw) * this.state.speed;
+  }
+  render(alpha) {
+    Object.assign(this.renderState, this.state);
+    return this.view;
+  }
+  reset(pos) {
+    const p = pos || (C.GRID_SLOTS && C.GRID_SLOTS[this.slot]) || { x: 3.8, z: 154, yaw: 0 };
+    this.vehicle.reset(p, true);
+    Object.assign(this.previous, this.state);
+    Object.assign(this.target, this.state);
+    Object.assign(this.renderState, this.state);
+    this.lap = 0;
+    this.gateIndex = 0;
+    this.finished = false;
+    this.finishTime = 0;
+  }
+}
+
+const EMPTY=[];const api={Driver,PhysicalRivals,Traffic,RemoteRival,collisions,AI_PROFILES,checkSlipstream,getTrafficLight,LIGHT_INTERSECTIONS};root.KiyiDynamics=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
