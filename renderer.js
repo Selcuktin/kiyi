@@ -1084,6 +1084,81 @@ class Renderer{
     }
     this.lodWheel=this.upload(lw,lwm);
 
+    // BLUR-STYLE 3D COMBAT VFX MESHES (Shared unit meshes uploaded once -> 0 per-frame GPU allocations!)
+    this.orbMeshes={};
+    const puTypes=C.POWERUP_TYPES||{};
+    for(const[k,meta]of Object.entries(puTypes)){
+      const core=[],beam=[],col=meta.color||'#00f0ff';
+      // Faceted neon octahedron core + spinning equatorial holo ring
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3,b=(i+1)*Math.PI/3;
+        const pA=[Math.cos(a)*0.68,0,Math.sin(a)*0.68],pB=[Math.cos(b)*0.68,0,Math.sin(b)*0.68];
+        tri(core,[0,0.92,0],pA,pB,col,[0,0,0]);
+        tri(core,[0,-0.92,0],pB,pA,col,[0,0,0]);
+        // Outer floating halo ring segment
+        const rIn=0.96,rOut=1.18;
+        quad(core,[Math.cos(a)*rIn,0,Math.sin(a)*rIn],[Math.cos(a)*rOut,0,Math.sin(a)*rOut],[Math.cos(b)*rOut,0,Math.sin(b)*rOut],[Math.cos(b)*rIn,0,Math.sin(b)*rIn],'#ffffff',[0,0,0]);
+      }
+      // Vertical translucent neon beacon beam (visible 130m ahead like Blur track rows!)
+      for(let i=0;i<4;i++){
+        const a=i*Math.PI/2,b=(i+1)*Math.PI/2,r0=0.46,r1=0.14;
+        quad(beam,[Math.cos(a)*r0,0.06,Math.sin(a)*r0],[Math.cos(b)*r0,0.06,Math.sin(b)*r0],[Math.cos(b)*r1,5.2,Math.sin(b)*r1],[Math.cos(a)*r1,5.2,Math.sin(a)*r1],col,[0,0,0]);
+      }
+      this.orbMeshes[k]={core:this.upload(core),beam:this.upload(beam)};
+    }
+    // Homing SHUNT plasma missile dart (magenta outer shell + blazing white nose)
+    const shunt=[];
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3,b=(i+1)*Math.PI/3;
+      const r=0.34,x0=Math.cos(a)*r,y0=Math.sin(a)*r,x1=Math.cos(b)*r,y1=Math.sin(b)*r;
+      tri(shunt,[0,0,-1.25],[x0,y0,0.25],[x1,y1,0.25],'#ff2a78',[0,0,0]);
+      tri(shunt,[0,0,0.95],[x1,y1,0.25],[x0,y0,0.25],'#ffe4f0',[0,0,0]);
+    }
+    this.shuntMesh=this.upload(shunt);
+
+    // Armed proximity plasma MINE (crimson core + amber hazard halo ring)
+    const mine=[];
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3,b=(i+1)*Math.PI/3;
+      const pA=[Math.cos(a)*0.78,0.18,Math.sin(a)*0.78],pB=[Math.cos(b)*0.78,0.18,Math.sin(b)*0.78];
+      tri(mine,[0,0.62,0],pA,pB,'#ff2828',[0,0,0]);
+      quad(mine,[Math.cos(a)*1.05,0.06,Math.sin(a)*1.05],[Math.cos(a)*1.38,0.06,Math.sin(a)*1.38],[Math.cos(b)*1.38,0.06,Math.sin(b)*1.38],[Math.cos(b)*1.05,0.06,Math.sin(b)*1.05],'#ff9500',[0,0,0]);
+    }
+    this.mineMesh=this.upload(mine);
+
+    // Expanding 3D Shockwave Rings (unit radius 1.0 scaled by wave.radius)
+    const makeWaveRing=(col)=>{
+      const arr=[];
+      for(let i=0;i<20;i++){
+        const a=i*Math.PI/10,b=(i+1)*Math.PI/10;
+        const c0=Math.cos(a),s0=Math.sin(a),c1=Math.cos(b),s1=Math.sin(b);
+        quad(arr,[c0*0.86,0.05,s0*0.86],[c0*1.0,0.55,s0*1.0],[c1*1.0,0.55,s1*1.0],[c1*0.86,0.05,s1*0.86],col,[0,0,0]);
+        quad(arr,[c0*1.0,0.55,s0*1.0],[c0*0.88,1.05,s0*0.88],[c1*0.88,1.05,s1*0.88],[c1*1.0,0.55,s1*1.0],'#ffffff',[0,0,0]);
+      }
+      return this.upload(arr);
+    };
+    this.waveRings={barge:makeWaveRing('#b366ff'),shunt:makeWaveRing('#ff2a78'),mine:makeWaveRing('#ff4d2e')};
+
+    // Translucent Geodesic Cyan SHIELD Energy Dome wrapping the car
+    const dome=[];
+    const latRings=[0.08,0.42,0.78,1.0];
+    const segs=12;
+    for(let r=0;r<latRings.length-1;r++){
+      const phi0=latRings[r]*Math.PI*0.5,phi1=latRings[r+1]*Math.PI*0.5;
+      const y0=Math.sin(phi0)*1.38+0.12,rad0=Math.cos(phi0);
+      const y1=Math.sin(phi1)*1.38+0.12,rad1=Math.cos(phi1);
+      for(let s=0;s<segs;s++){
+        const a=s*Math.PI*2/segs,b=(s+1)*Math.PI*2/segs;
+        const p0=[Math.cos(a)*rad0*1.58,y0,Math.sin(a)*rad0*2.72];
+        const p1=[Math.cos(b)*rad0*1.58,y0,Math.sin(b)*rad0*2.72];
+        const p2=[Math.cos(b)*rad1*1.58,y1,Math.sin(b)*rad1*2.72];
+        const p3=[Math.cos(a)*rad1*1.58,y1,Math.sin(a)*rad1*2.72];
+        const col=(r+s)%2===0?'#00f0ff':'#5ce1ff';
+        quad(dome,p0,p1,p2,p3,col,[0,0,0]);
+      }
+    }
+    this.shieldDome=this.upload(dome);
+
     g.enable(g.DEPTH_TEST);
     this.info={version:g.getParameter(g.VERSION),renderer:g.getParameter(g.RENDERER)};
     this.stats={draws:0,triangles:0,particles:0,frame:0};
@@ -1396,6 +1471,35 @@ class Renderer{
       plane12(fBase,cx,.52,cz,5.6,5.6,'#187096',MC.WATER);
     }
 
+    // Glowing Blur-Style Highway Speed Boost Strips baked into Night City wet asphalt (0 extra draw calls!)
+    if(C.CITY_BOOST_PADS){
+      const addChev12=(arr,bp,lx0,lz0,lx1,lz1,lx2,lz2,hex)=>{
+        const cs=Math.cos(bp.yaw||0),sn=Math.sin(bp.yaw||0),y=(bp.y||0)+0.044;
+        const xf=(lx,lz)=>[bp.x+lx*cs-lz*sn,y,bp.z+lx*sn+lz*cs];
+        const p0=xf(lx0,lz0),p1=xf(lx1,lz1),p2=xf(lx2,lz2),c=col(hex);
+        for(const pt of[p0,p1,p2])arr.push(pt[0],pt[1],pt[2],0,1,0,c[0],c[1],c[2],0,0,MC.EMISSIVE);
+      };
+      for(const bp of C.CITY_BOOST_PADS){
+        const cs=Math.cos(bp.yaw||0),sn=Math.sin(bp.yaw||0),y=(bp.y||0)+0.036;
+        const xf=(lx,lz)=>[bp.x+lx*cs-lz*sn,y,bp.z+lx*sn+lz*cs];
+        const bg=col('#0b1624'),rail=col('#00f0ff');
+        const qPts=(x0,z0,x1,z1,cArr,mc)=>{
+          const a=xf(x0,z0),b=xf(x1,z0),c=xf(x1,z1),d=xf(x0,z1);
+          for(const pt of[a,b,c,a,c,d])fBase.push(pt[0],pt[1],pt[2],0,1,0,cArr[0],cArr[1],cArr[2],0,0,mc);
+        };
+        qPts(-2.5,-4.8,2.5,4.8,bg,MC.METAL);
+        qPts(-2.65,-4.9,-2.35,4.9,rail,MC.EMISSIVE);
+        qPts(2.35,-4.9,2.65,4.9,rail,MC.EMISSIVE);
+        for(let ci=-1;ci<=1;ci++){
+          const cz=ci*2.75,hex=ci===0?'#ffaa00':'#00f0ff';
+          addChev12(fBase,bp,-1.85,cz+0.95,0,cz-1.15,-1.15,cz+0.95,hex);
+          addChev12(fBase,bp,1.85,cz+0.95,1.15,cz+0.95,0,cz-1.15,hex);
+          addChev12(fBase,bp,-1.15,cz+0.95,0,cz-1.15,0,cz-0.38,hex);
+          addChev12(fBase,bp,1.15,cz+0.95,0,cz-0.38,0,cz-1.15,hex);
+        }
+      }
+    }
+
     // Distant perimeter skyline curtain towers (glTF top-left Q1 glass skyscraper atlas rect!)
     const q1=[0.0,0.0,0.5,0.5];
     for(let i=0;i<22;i++){
@@ -1610,25 +1714,13 @@ class Renderer{
     g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.sceneFBO.tex);g.uniform1i(pu.coScene,0);
     g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,this.bloomA.tex);g.uniform1i(pu.coBloom,1);
     g.uniform1f(pu.coSpd,this.reduced?0:speedRatio);
-    g.uniform1f(pu.coBoost,this.reduced?0:(boost?1:0));
+    g.uniform1f(pu.coBoost,this.reduced?0:boost);
     g.drawArrays(g.TRIANGLES,0,3);
-    // Lightweight 24-tri distant wheel LOD (cuts ~5,200 tris per distant traffic/rival car on mobile!)
-    const lw=[],lwm=[];
-    for(let i=0;i<8;i++){
-      const a=i*Math.PI/4,b=(i+1)*Math.PI/4,r=.37,ri=.24;
-      const y0=Math.cos(a)*r,z0=Math.sin(a)*r,y1=Math.cos(b)*r,z1=Math.sin(b)*r;
-      const iy0=Math.cos(a)*ri,iz0=Math.sin(a)*ri,iy1=Math.cos(b)*ri,iz1=Math.sin(b)*ri;
-      quad(lw,[-.14,y0,z0],[-.14,y1,z1],[.14,y1,z1],[.14,y0,z0],'#181a1f');
-      tri(lw,[-.14,0,0],[-.14,iy1,iz1],[-.14,iy0,iz0],'#c8d2de',[-1,0,0]);
-      for(let k=0;k<6;k++)lwm.push(MC.RUBBER);
-      for(let k=0;k<3;k++)lwm.push(MC.METAL);
-    }
-    this.lodWheel=this.upload(lw,lwm);
 
     g.enable(g.DEPTH_TEST);
   }
 
-  render(p,dt,{menu=false,mode='free',target=null,badges=[],ghost=null,time=0,rivals=[],traffic=[],paused=false}={}){
+  render(p,dt,{menu=false,mode='free',target=null,badges=[],ghost=null,time=0,rivals=[],traffic=[],paused=false,combat=null}={}){
     const g=this.gl,st=this.stats;
     st.draws=0;st.triangles=0;st.particles=0;st.frame++;
     const portrait=this.canvas.height>this.canvas.width;
@@ -1639,7 +1731,8 @@ class Renderer{
     this.eye=cam.eye;this.target=cam.target;this.snap=false;
 
     const spd=Math.abs(p.speed||Math.hypot(p.vx||0,p.vz||0)),speedRatio=Math.min(1,spd/65);
-    const fovExp=speedRatio*7.5+(p.boost?6:0),fov=Math.min(74,cam.fov+fovExp);
+    const padKick=Math.max(0,p.padFovKick||0);
+    const fovExp=speedRatio*7.5+(p.boost?6:0)+padKick*10.5,fov=Math.min(82,cam.fov+fovExp);
     const aspect=this.canvas.width/this.canvas.height;
     const viewM=lookAt(this.eye,this.target,this.viewM);
     const projM=perspective(fov*Math.PI/180,aspect,this.projM);
@@ -1681,18 +1774,6 @@ class Renderer{
       g.uniform1f(this.skyU.uToneDirect,usePost?0:1);
     }
     g.drawArrays(g.TRIANGLES,0,3);st.draws++;st.triangles++;
-    // Lightweight 24-tri distant wheel LOD (cuts ~5,200 tris per distant traffic/rival car on mobile!)
-    const lw=[],lwm=[];
-    for(let i=0;i<8;i++){
-      const a=i*Math.PI/4,b=(i+1)*Math.PI/4,r=.37,ri=.24;
-      const y0=Math.cos(a)*r,z0=Math.sin(a)*r,y1=Math.cos(b)*r,z1=Math.sin(b)*r;
-      const iy0=Math.cos(a)*ri,iz0=Math.sin(a)*ri,iy1=Math.cos(b)*ri,iz1=Math.sin(b)*ri;
-      quad(lw,[-.14,y0,z0],[-.14,y1,z1],[.14,y1,z1],[.14,y0,z0],'#181a1f');
-      tri(lw,[-.14,0,0],[-.14,iy1,iz1],[-.14,iy0,iz0],'#c8d2de',[-1,0,0]);
-      for(let k=0;k<6;k++)lwm.push(MC.RUBBER);
-      for(let k=0;k<3;k++)lwm.push(MC.METAL);
-    }
-    this.lodWheel=this.upload(lw,lwm);
 
     g.enable(g.DEPTH_TEST);
 
@@ -1812,7 +1893,7 @@ class Renderer{
     }
     this.drawVehicle(p,this.currentCar,1,0,false);
 
-    // 6. Volumetric Additive Nitro Plasma Jet & Headlight/Taillight Flares
+    // 6. Volumetric Additive Nitro Plasma Jet, Blur 3D Combat VFX & Headlight/Taillight Flares
     if(p.boost){
       g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.depthMask(false);
       const flick=0.04*Math.sin((time||0)*58.0);
@@ -1822,10 +1903,78 @@ class Renderer{
       if(this.isRealGL)this.draw(fs.core,fm,0.92);
       g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(true);g.disable(g.BLEND);
     }
+    if(combat&&!menu){
+      const orbRange=this.isMobile?108:148,orbR2=orbRange*orbRange;
+      const tNow=time||combat.time||0;
+      /* 6a. Opaque Emissive Cores (Power-Up Orbs, Homing SHUNT Missiles, Armed MINES) */
+      if(combat.orbs){
+        for(let i=0;i<combat.orbs.length;i++){
+          const o=combat.orbs[i];
+          if(o.cooldown>0)continue;
+          const dx=o.x-this.eye[0],dz=o.z-this.eye[2],d2=dx*dx+dz*dz;
+          if(d2>orbR2||d2<9.0)continue;
+          if(d2>144&&(dx*BASIS.fx+dz*BASIS.fz)<-Math.sqrt(d2)*0.12)continue;
+          const om=this.orbMeshes[o.type];
+          if(!om)continue;
+          const bob=this.reduced?0:Math.sin(tNow*3.4+o.x*0.3)*0.18;
+          this.draw(om.core,model(at(o.x,o.y+1.18+bob,o.z,this.reduced?0:tNow*2.2+i)));
+        }
+      }
+      if(combat.projectiles){
+        for(let i=0;i<combat.projectiles.length;i++){
+          const pr=combat.projectiles[i];
+          this.draw(this.shuntMesh,model(at(pr.x,pr.y,pr.z,pr.yaw,0,tNow*12)));
+          if(!paused&&!this.reduced&&this.perfTier>0){
+            this.particles.spawn(NITRO,pr.x,pr.y,pr.z,(Math.random()-.5)*2.5,(Math.random()-.5)*1.5,(Math.random()-.5)*2.5,0.22,0.34,0.08,1.0,0.18,0.52);
+          }
+        }
+      }
+      if(combat.mines){
+        for(let i=0;i<combat.mines.length;i++){
+          const mn=combat.mines[i];
+          const pulse=1.0+Math.sin(tNow*15+i)*0.12;
+          const mm=model(at(mn.x,mn.y,mn.z,tNow*1.6));
+          mm[0]*=pulse;mm[1]*=pulse;mm[2]*=pulse;mm[8]*=pulse;mm[9]*=pulse;mm[10]*=pulse;
+          this.draw(this.mineMesh,mm);
+        }
+      }
+      /* 6b. Translucent Additive Holographic Beams, Expanding Shockwave Rings & Energy Shield Domes */
+      g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE);g.depthMask(false);
+      if(combat.orbs){
+        for(let i=0;i<combat.orbs.length;i++){
+          const o=combat.orbs[i];
+          if(o.cooldown>0)continue;
+          const dx=o.x-this.eye[0],dz=o.z-this.eye[2],d2=dx*dx+dz*dz;
+          if(d2>orbR2||d2<25.0)continue;
+          if(d2>144&&(dx*BASIS.fx+dz*BASIS.fz)<-Math.sqrt(d2)*0.12)continue;
+          const om=this.orbMeshes[o.type];
+          const nearFade=Math.min(1,(Math.sqrt(d2)-5.0)/5.0);
+          if(om)this.draw(om.beam,model(at(o.x,o.y,o.z,tNow*0.7)),0.26*nearFade);
+        }
+      }
+      if(combat.waves){
+        for(let i=0;i<combat.waves.length;i++){
+          const w=combat.waves[i];
+          const ring=(w.rgb&&w.rgb[0]>0.85&&w.rgb[1]<0.2)?this.waveRings.shunt:(w.rgb&&w.rgb[0]>0.85?this.waveRings.mine:this.waveRings.barge);
+          const fade=Math.max(0,1-w.age/(w.life||0.48));
+          const wm=model(at(w.x,w.y,w.z,tNow*3));
+          wm[0]*=w.radius;wm[2]*=w.radius;wm[8]*=w.radius;wm[10]*=w.radius;
+          this.draw(ring,wm,fade*0.86);
+        }
+      }
+      const drawShield=(st)=>{
+        if(!st||!(st.shieldTimer>0))return;
+        const blink=st.shieldTimer<1.2?(0.22+0.26*Math.abs(Math.sin(tNow*18))):0.36;
+        this.draw(this.shieldDome,model(st),blink);
+      };
+      drawShield(p);
+      for(const bot of rivals){const bs=bot.state||bot;if(bs.shieldTimer>0&&isCarVis(bs))drawShield(bs);}
+      g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(true);g.disable(g.BLEND);
+    }
     this._drawHeadAndTailFlares(p,rivals,traffic,!!p.braking&&!this.currentCar?.brokenLamps);
 
     // 7. Particles (Tire Smoke, Sparks, Nitro Embers, Speed Streaks)
-    if((speedRatio>.62||p.boost)&&!menu&&!paused&&!this.reduced&&this.perfTier>0)this.particles.speedStreaks(this.eye,this.target,p.boost?(this.isMobile?2:3):1);
+    if((speedRatio>.60||p.boost||padKick>0.1)&&!menu&&!paused&&!this.reduced&&this.perfTier>0)this.particles.speedStreaks(this.eye,this.target,(p.boost||padKick>0.1)?(this.isMobile?3:5):1);
     if(!menu&&!paused)this.particles.update(dt);
     this.particles.flush(this.eye);
     if(this.particles.count){
@@ -1836,7 +1985,7 @@ class Renderer{
     st.particles=this.particles.count;
 
     // 8. Multi-Pass HDR Bloom + ACES Filmic Composite
-    if(usePost&&this.sceneFBO)this._runPostProcess(speedRatio,p.boost);
+    if(usePost&&this.sceneFBO)this._runPostProcess(speedRatio,Math.max(p.boost?1:0,padKick*1.45));
   }
 }
 

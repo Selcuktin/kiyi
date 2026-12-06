@@ -121,11 +121,27 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
   #speed{font-size:36px}
 }
 @media(max-width:600px){
-  .hud-actions{margin-right:78px}
-  /* FIX: portre modda ADMIN hapı duraklat (Ⅱ) düğmesini örterek telefonda duraklatmayı engelliyordu */
-  .admin-btn{top:70px;right:12px}
-  .route{top:72px}
-  .race-panel{top:12px;padding:4px 12px}
+  .top{top:max(8px,env(safe-area-inset-top));left:10px;right:10px;gap:6px}
+  .district{max-width:124px;padding:5px 9px;overflow:hidden;border-radius:14px}
+  .district small{display:none}
+  .district strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .hud-actions{margin-right:0;gap:4px}
+  .hud-actions .icon{width:34px;height:34px;font-size:14px}
+  /* FIX: portre modda üst şerit + yarış paneli + harita + hız göstergesi sıfır çakışma düzeni */
+  .admin-btn{top:52px;right:10px;padding:5px 10px;font-size:10.5px}
+  .race-panel{top:52px;left:10px;transform:none;max-width:calc(100vw - 114px);overflow:hidden;padding:4px 10px;gap:6px;border-radius:14px}
+  .race-panel small,.race-panel #position{display:none}
+  .race-panel #timer{font-size:14px}
+  .race-panel #detail{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+  .map-wrap{top:96px;left:10px;bottom:auto}
+  .map-circle{width:74px;height:74px}
+  #mapLabel{font-size:9px;padding:1px 6px}
+  .speed{top:96px;right:10px;bottom:auto;min-width:98px;padding:5px 9px;border-radius:10px}
+  #speed{font-size:28px}
+  .damage-status{font-size:9px;margin-bottom:2px}
+  .route{top:98px;padding:3px 9px;min-width:66px}
+  .route b{font-size:18px}
+  .route small{display:none}
 }
 @media(max-height:520px), (pointer:coarse) and (orientation:landscape){
   body[data-driving=true] .controls{display:flex}
@@ -323,6 +339,47 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
 .mp-gap-tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:900;padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.7);border:1px solid rgba(56,189,248,.5);color:#38bdf8;margin-top:4px}
 .mp-gap-tag.ahead{color:#22c55e;border-color:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.3)}
 .mp-gap-tag.behind{color:#ef4444;border-color:#ef4444;box-shadow:0 0 10px rgba(239,68,68,.3)}
+
+/* BLUR-STYLE 3-SLOT POWER-UP LOADOUT HUD & THREAT WARNING */
+.pu-hud{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);z-index:32;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:18px;background:rgba(7,16,28,.82);backdrop-filter:blur(10px);border:1.5px solid rgba(56,189,248,.38);box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 0 14px rgba(56,189,248,.08);pointer-events:auto}
+.pu-slots{display:flex;align-items:center;gap:7px}
+.pu-slot{position:relative;width:54px;height:54px;border-radius:13px;background:rgba(15,28,44,.86);border:2px solid rgba(148,163,184,.28);color:#94a3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;cursor:pointer;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+.pu-slot .pu-ico{font-size:21px;line-height:1}
+.pu-slot .pu-lbl{font-size:8.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.pu-slot .pu-idx{position:absolute;top:2px;left:5px;font-size:8px;font-weight:900;color:rgba(148,163,184,.65)}
+.pu-slot.filled{color:#f8fafc;border-color:var(--pu-col,#38bdf8);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--pu-col,#38bdf8) 28%,rgba(12,24,40,.92)),rgba(8,18,30,.96))}
+.pu-slot.active{transform:scale(1.09);border-color:var(--pu-col,#00f0ff);box-shadow:0 0 18px var(--pu-col,#00f0ff),inset 0 0 10px rgba(255,255,255,.18);z-index:2}
+.pu-fire-btn{min-width:86px;height:52px;padding:0 12px;border-radius:14px;border:2px solid rgba(148,163,184,.35);background:rgba(15,28,44,.78);color:#94a3b8;font-size:11px;font-weight:900;letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:all .15s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+.pu-fire-btn b{font-size:12px;line-height:1.05}
+.pu-fire-btn small{font-size:8.5px;opacity:.8;letter-spacing:.06em}
+.pu-fire-btn.armed{color:#fff;border-color:var(--pu-col,#ff2a78);background:linear-gradient(135deg,var(--pu-col,#ff2a78),rgba(15,23,42,.92));box-shadow:0 0 22px var(--pu-col,#ff2a78);animation:puPulse 1.3s ease-in-out infinite}
+@keyframes puPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.shield-pill{position:fixed;bottom:130px;left:50%;transform:translateX(-50%);z-index:33;padding:4px 14px;border-radius:999px;background:rgba(0,48,68,.9);border:1.5px solid #00f0ff;color:#cffafe;font-size:11px;font-weight:900;letter-spacing:.08em;box-shadow:0 0 18px rgba(0,240,255,.55);pointer-events:none}
+.threat-alert{position:fixed;top:98px;left:50%;transform:translateX(-50%);z-index:42;padding:6px 16px;border-radius:999px;background:rgba(127,29,29,.92);border:2px solid #ff2a55;color:#fff;font-size:12px;font-weight:900;letter-spacing:.08em;box-shadow:0 0 24px rgba(255,42,85,.78);pointer-events:none;white-space:nowrap;animation:threatBlink .42s ease-in-out infinite alternate}
+@keyframes threatBlink{from{transform:translateX(-50%) scale(1);opacity:.88}to{transform:translateX(-50%) scale(1.06);opacity:1}}
+@media(max-width:700px){
+  .pu-hud{left:auto;right:10px;transform:none;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px);padding:4px 6px;gap:5px;border-radius:14px}
+  .pu-slots{gap:4px}
+  .pu-slot{width:44px;height:44px;border-radius:10px}
+  .pu-slot .pu-ico{font-size:18px}
+  .pu-slot .pu-lbl{font-size:7.5px}
+  .pu-fire-btn{min-width:62px;height:44px;padding:0 8px;border-radius:11px}
+  .pu-fire-btn b{font-size:10.5px}
+  .pu-fire-btn small{font-size:7.5px}
+  .shield-pill{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 218px);font-size:10px}
+  .threat-alert{top:106px;font-size:11px;padding:5px 12px}
+}
+@media(max-height:500px) and (max-width:960px){
+  .pu-hud{left:50%;right:auto;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));padding:4px 7px;gap:5px;border-radius:14px}
+  .pu-slot{width:44px;height:44px;border-radius:10px}
+  .pu-slot .pu-ico{font-size:18px}
+  .pu-slot .pu-lbl{font-size:7.5px}
+  .pu-fire-btn{min-width:68px;height:44px;padding:0 8px;border-radius:11px}
+  .pu-fire-btn b{font-size:10.5px}
+  .pu-fire-btn small{display:none}
+  .shield-pill{bottom:64px;font-size:10px}
+  .threat-alert{top:52px;font-size:10.5px;padding:4px 12px}
+}
 </style></head><body data-driving="false"><button id="adminBtn" class="admin-btn" aria-label="Yönetici ve Test Paneli">⚡ ADMIN</button>
 <div id="adminModal" class="admin-modal" hidden>
   <div class="admin-panel">
@@ -384,7 +441,7 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
     <div id="driftBar" class="drift-bar"></div>
   </div>
   <div id="driftStatus" class="drift-status">İYİ AÇI</div>
-</div><div id="bossHUD" class="boss-hud-tag" hidden><div class="boss-hud-inner"><span class="boss-crown">👑</span><div class="boss-meta"><small>BÖLGE LİDERİ</small><strong id="bossNameHUD">LİDER: DEMİR</strong></div></div></div><div class="top"><div class="district"><small>KIYI / SEKTÖR <span id="sector">02</span></small><strong id="district">BAKIR HAT</strong></div><div class="hud-actions"><button id="radioBtn" class="icon" aria-label="Radyo istasyonu">📻</button><button id="cameraBtn" class="icon" aria-label="Kamera açısı">🎥</button><button id="quickRestartBtn" class="icon" aria-label="Hızlı Yeniden Başlat" title="Hızlı Yeniden Başlat (R)">↺</button><button id="sound" class="icon" aria-label="Sesi aç veya kapat">♪</button><button id="full" class="icon" aria-label="Tam ekran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button id="pauseOpen" class="icon" aria-label="Duraklat">Ⅱ</button></div></div><div id="racePanel" class="race-panel"><small id="raceTitle">SERBEST GEZİNTİ</small><div id="timer">ŞEHİR SENİN</div><div id="detail">0 KREDİ · 3 BÖLGE</div><div id="position" hidden></div><div id="mpGap" class="mp-gap-tag" hidden><span id="mpGapIcon">⚡</span><span id="mpGapText">FARK: +0 m</span></div></div><div id="route" class="route" hidden><b id="arrow">↑</b><span id="distance">60 m</span><small>SONRAKİ KAPI</small></div><div class="map-wrap"><div class="map-circle"><canvas id="map" width="356" height="356" aria-label="Şehir, rota, araç ve rozet haritası"></canvas></div><div id="mapLabel">ROZET 0 / 12</div></div><div class="speed"><div id="damageText" class="damage-status">TEMİZ · 0%</div><div class="speed-row"><output id="speed">000</output><div class="speed-unit"><span id="gear">N</span><span>KM/H</span></div></div><div class="bar"><div id="nitroFill"></div></div><div class="nitro-label"><span id="nitroState">NİTRO</span><span id="nitroText">100%</span></div></div><div class="hint">WASD sür · SPACE el freni<br>SHIFT nitro · R yola dön</div></div>
+</div><div id="bossHUD" class="boss-hud-tag" hidden><div class="boss-hud-inner"><span class="boss-crown">👑</span><div class="boss-meta"><small>BÖLGE LİDERİ</small><strong id="bossNameHUD">LİDER: DEMİR</strong></div></div></div><div class="top"><div class="district"><small>KIYI / SEKTÖR <span id="sector">02</span></small><strong id="district">BAKIR HAT</strong></div><div class="hud-actions"><button id="radioBtn" class="icon" aria-label="Radyo istasyonu">📻</button><button id="cameraBtn" class="icon" aria-label="Kamera açısı">🎥</button><button id="quickRestartBtn" class="icon" aria-label="Hızlı Yeniden Başlat" title="Hızlı Yeniden Başlat (R)">↺</button><button id="sound" class="icon" aria-label="Sesi aç veya kapat">♪</button><button id="full" class="icon" aria-label="Tam ekran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button id="pauseOpen" class="icon" aria-label="Duraklat">Ⅱ</button></div></div><div id="racePanel" class="race-panel"><small id="raceTitle">SERBEST GEZİNTİ</small><div id="timer">ŞEHİR SENİN</div><div id="detail">0 KREDİ · 3 BÖLGE</div><div id="position" hidden></div><div id="mpGap" class="mp-gap-tag" hidden><span id="mpGapIcon">⚡</span><span id="mpGapText">FARK: +0 m</span></div></div><div id="threatAlert" class="threat-alert" hidden>⚠️ FÜZE GELİYOR! · KALKAN / ŞOK / MAYIN</div><div id="route" class="route" hidden><b id="arrow">↑</b><span id="distance">60 m</span><small>SONRAKİ KAPI</small></div><div class="map-wrap"><div class="map-circle"><canvas id="map" width="356" height="356" aria-label="Şehir, rota, araç ve rozet haritası"></canvas></div><div id="mapLabel">ROZET 0 / 12</div></div><div class="speed"><div id="damageText" class="damage-status">TEMİZ · 0%</div><div class="speed-row"><output id="speed">000</output><div class="speed-unit"><span id="gear">N</span><span>KM/H</span></div></div><div class="bar"><div id="nitroFill"></div></div><div class="nitro-label"><span id="nitroState">NİTRO</span><span id="nitroText">100%</span></div></div><div id="shieldPill" class="shield-pill" hidden>🛡 KALKAN AKTİF · 5.0s</div><div id="powerupHud" class="pu-hud" aria-label="Blur Güç Slotları"><div class="pu-slots"><button type="button" class="pu-slot" data-slot="0" aria-label="Slot 1"><span class="pu-idx">1</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="1" aria-label="Slot 2"><span class="pu-idx">2</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="2" aria-label="Slot 3"><span class="pu-idx">3</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button></div><button type="button" id="firePowerupBtn" class="pu-fire-btn" aria-label="Aktif gücü ateşle"><b>BOŞ</b><small>E / Q</small></button></div><div class="hint">WASD sür · SPACE drift · SHIFT nitro<br>E güç kullan · Q slot · R yola dön</div></div>
 <div id="controls" class="controls" hidden>
   <div class="gyro-wrap"><button id="gyroBtn" type="button" class="gyro-toggle-pill" aria-pressed="false" aria-label="Jiroskop direksiyon modu">🧭 JİRO</button><button id="gyroHudBar" type="button" class="gyro-hud" hidden aria-label="Jiroskop merkezini sıfırla"><div class="gyro-head"><span>EĞİM</span><b>SIFIRLA</b></div><div class="gyro-track"><i class="gyro-center"></i><i id="gyroThumb" class="gyro-thumb"></i></div></button></div>
   <div id="joystickZone" class="joy-zone">

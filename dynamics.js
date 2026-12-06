@@ -270,7 +270,7 @@ class Driver {
   this.vehicle.step(i,dt,world);
  }
  advance(dt){if(this.race)this.race.advance(dt,this.previous,this.state);}
- render(alpha){S.interpolateInto(this.previous,this.state,alpha,this.renderState);this.renderState.isPolice=!!this.profile?.isPolice;this.renderState.name=this.name;return this.view;}
+ render(alpha){S.interpolateInto(this.previous,this.state,alpha,this.renderState);this.renderState.isPolice=!!this.profile?.isPolice;this.renderState.name=this.name;this.renderState.shieldTimer=this.state.shieldTimer||0;return this.view;}
 }
 class PhysicalRivals {
  constructor(laps=2, bossConfig=null){
@@ -413,6 +413,7 @@ class RemoteRival {
     if (pkt.steer !== undefined) this.target.steer = pkt.steer;
     this.target.boost = !!(pkt.nitro || pkt.boost);
     this.target.braking = !!pkt.brake;
+    this.target.shieldTimer = pkt.shield ? 1.5 : 0;
     if (pkt.lap !== undefined) this.lap = pkt.lap;
     if (pkt.gate !== undefined) this.gateIndex = pkt.gate;
     if (pkt.finished !== undefined) {
@@ -445,6 +446,7 @@ class RemoteRival {
     this.state.steer = this.target.steer;
     this.state.boost = this.target.boost;
     this.state.braking = this.target.braking;
+    this.state.shieldTimer = this.target.shieldTimer > 0 ? this.target.shieldTimer : Math.max(0, (this.state.shieldTimer || 0) - dt);
     this.state.vx = Math.sin(this.state.yaw) * this.state.speed;
     this.state.vz = -Math.cos(this.state.yaw) * this.state.speed;
   }

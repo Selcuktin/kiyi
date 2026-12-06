@@ -459,7 +459,23 @@ class Multiplayer {
         this.remoteRival.finishTime = msg.time;
       }
       this.emit('peer_finish', msg);
+    } else if (msg.type === 'powerup') {
+      this.emit('peer_powerup', msg);
     }
+  }
+
+  sendPowerup(kind, vehicle) {
+    if (!this.connected || !kind || !vehicle?.s) return;
+    const s = vehicle.s;
+    this.sendRaw({
+      type: 'powerup',
+      kind,
+      x: Math.round(s.x * 100) / 100,
+      y: Math.round((s.y || 0) * 100) / 100,
+      z: Math.round(s.z * 100) / 100,
+      yaw: Math.round((s.yaw || 0) * 1000) / 1000,
+      speed: Math.round((s.speed || 0) * 10) / 10
+    });
   }
 
   sendState(vehicle, race, progress) {
@@ -480,6 +496,7 @@ class Multiplayer {
       steer: Math.round((s.steer || 0) * 100) / 100,
       nitro: !!s.boost,
       brake: !!s.braking,
+      shield: (s.shieldTimer || 0) > 0,
       lap: race ? race.completedLaps : 0,
       gate: race ? race.index : 0,
       finished: race ? race.status === 'finished' : false,

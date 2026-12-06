@@ -73,6 +73,79 @@ const PRO_BOOST_PADS = [
   { id: 'bp_flyover', x: -16.5, y: 8.80, z: 115.58, yaw: -Math.PI * 0.5 },
   { id: 'bp_return', x: -39.6, y: 0.0, z: 127.0, yaw: Math.PI }
 ];
+const CITY_BOOST_PADS = [
+  { id: 'cb_mid_n', x: 0.0, y: 0.0, z: 36.0, yaw: 0.0 },
+  { id: 'cb_mid_s', x: 0.0, y: 0.0, z: -102.0, yaw: Math.PI },
+  { id: 'cb_west_ramp', x: -80.0, y: 0.0, z: 54.0, yaw: 0.0 },
+  { id: 'cb_west_outer', x: -160.0, y: 0.0, z: -24.0, yaw: 0.0 },
+  { id: 'cb_east_south', x: 80.0, y: 0.0, z: 112.0, yaw: Math.PI },
+  { id: 'cb_east_north', x: 160.0, y: 0.0, z: -84.0, yaw: 0.0 },
+  { id: 'cb_cross_w', x: -40.0, y: 0.0, z: 0.0, yaw: -Math.PI * 0.5 },
+  { id: 'cb_cross_n', x: 40.0, y: 0.0, z: -160.0, yaw: Math.PI * 0.5 }
+];
+const POWERUP_TYPES = {
+  shunt:  { id: 'shunt',  name: 'SHUNT',  label: 'FÜZE',   icon: '🚀', color: '#ff2a78', rgb: [1.0, 0.16, 0.47], desc: 'Güdümlü plazma füzesi fırlatır' },
+  barge:  { id: 'barge',  name: 'BARGE',  label: 'ŞOK',    icon: '💥', color: '#a855f7', rgb: [0.66, 0.33, 0.97], desc: '360° kinetik şok dalgası' },
+  shield: { id: 'shield', name: 'SHIELD', label: 'KALKAN', icon: '🛡', color: '#00f0ff', rgb: [0.0, 0.94, 1.0],  desc: '5.5sn enerji kalkanı' },
+  nitro:  { id: 'nitro',  name: 'NITRO',  label: 'ROKET',  icon: '⚡', color: '#ff8a00', rgb: [1.0, 0.54, 0.0],  desc: 'Anlık aşırı hız patlaması' },
+  mine:   { id: 'mine',   name: 'MINE',   label: 'MAYIN',  icon: '💣', color: '#ff3838', rgb: [1.0, 0.22, 0.22], desc: 'Arkaya plazma mayını bırakır' },
+  repair: { id: 'repair', name: 'REPAIR', label: 'ONARIM', icon: '🔧', color: '#22ff88', rgb: [0.13, 1.0, 0.53], desc: 'Anında %38 gövde onarımı' }
+};
+const PRO_POWERUP_NODES = [
+  /* Row 1: Main Start Straight (3-wide Blur lane choice!) */
+  { id: 'pu_p1', type: 'shunt',  x: -4.8,  y: 0.0,  z: 112.0 },
+  { id: 'pu_p2', type: 'nitro',  x:  0.14, y: 0.0,  z: 112.0 },
+  { id: 'pu_p3', type: 'shield', x:  5.0,  y: 0.0,  z: 112.0 },
+  /* Row 2: Arch Bridge Summit (y=8.27) */
+  { id: 'pu_p4', type: 'barge',  x: -3.4,  y: 8.27, z:  16.0 },
+  { id: 'pu_p5', type: 'shunt',  x:  3.6,  y: 8.27, z:  16.0 },
+  /* Row 3: North Hairpin Exit */
+  { id: 'pu_p6', type: 'nitro',  x: 18.0,  y: 0.0,  z: -60.4 },
+  { id: 'pu_p7', type: 'mine',   x: 36.0,  y: 0.0,  z: -32.0 },
+  /* Row 4: S-Curve & East Straight (3-wide) */
+  { id: 'pu_p8', type: 'shield', x: 86.2,  y: 0.0,  z:  56.0 },
+  { id: 'pu_p9', type: 'shunt',  x: 90.6,  y: 0.0,  z:  56.0 },
+  { id: 'pu_p10',type: 'repair', x: 95.0,  y: 0.0,  z:  56.0 },
+  /* Row 5: Flyover Approach & Elevated Deck (y=8.80) */
+  { id: 'pu_p11',type: 'barge',  x: 62.0,  y: 0.0,  z: 115.58 },
+  { id: 'pu_p12',type: 'nitro',  x: -4.0,  y: 8.80, z: 112.4 },
+  { id: 'pu_p13',type: 'shunt',  x: -4.0,  y: 8.80, z: 118.8 },
+  /* Row 6: West Carousel */
+  { id: 'pu_p14',type: 'mine',   x:-104.4, y: 0.0,  z:  98.5 },
+  { id: 'pu_p15',type: 'shield', x: -64.5, y: 0.0,  z:  81.5 },
+  /* Row 7: Return Straight & Final Bowl */
+  { id: 'pu_p16',type: 'barge',  x: -37.8, y: 0.0,  z: 148.0 },
+  { id: 'pu_p17',type: 'repair', x: -30.4, y: 0.0,  z: 148.0 },
+  { id: 'pu_p18',type: 'nitro',  x: -17.0, y: 0.0,  z: 185.6 }
+];
+const CITY_POWERUP_NODES = [
+  /* Central Boulevard North Row (clear of START z=146) */
+  { id: 'pu_c1', type: 'shunt',  x: -4.2,  y: 0.0, z:  54.0 },
+  { id: 'pu_c2', type: 'nitro',  x:  0.0,  y: 0.0, z:  54.0 },
+  { id: 'pu_c3', type: 'shield', x:  4.2,  y: 0.0, z:  54.0 },
+  /* Downtown Crossroad */
+  { id: 'pu_c4', type: 'barge',  x:  0.0,  y: 0.0, z: -24.0 },
+  { id: 'pu_c5', type: 'mine',   x:  0.0,  y: 0.0, z: -64.0 },
+  { id: 'pu_c6', type: 'repair', x:  0.0,  y: 0.0, z:-136.0 },
+  /* West Avenue */
+  { id: 'pu_c7', type: 'shunt',  x: -80.0, y: 0.0, z: 116.0 },
+  { id: 'pu_c8', type: 'nitro',  x: -83.8, y: 0.0, z:  20.0 },
+  { id: 'pu_c9', type: 'shield', x: -76.2, y: 0.0, z:  20.0 },
+  { id: 'pu_c10',type: 'barge',  x: -80.0, y: 0.0, z: -48.0 },
+  { id: 'pu_c11',type: 'mine',   x: -80.0, y: 0.0, z:-124.0 },
+  /* East Avenue */
+  { id: 'pu_c12',type: 'nitro',  x:  80.0, y: 0.0, z:  64.0 },
+  { id: 'pu_c13',type: 'shunt',  x:  80.0, y: 0.0, z: -28.0 },
+  { id: 'pu_c14',type: 'repair', x:  80.0, y: 0.0, z:-116.0 },
+  /* East/West Cross Boulevards */
+  { id: 'pu_c15',type: 'barge',  x: -40.0, y: 0.0, z:  80.0 },
+  { id: 'pu_c16',type: 'shield', x:  40.0, y: 0.0, z:  80.0 },
+  { id: 'pu_c17',type: 'shunt',  x:  40.0, y: 0.0, z:   0.0 },
+  { id: 'pu_c18',type: 'nitro',  x: -40.0, y: 0.0, z: -80.0 },
+  { id: 'pu_c19',type: 'mine',   x:  40.0, y: 0.0, z: -80.0 },
+  { id: 'pu_c20',type: 'repair', x:-160.0, y: 0.0, z:  48.0 },
+  { id: 'pu_c21',type: 'shunt',  x: 160.0, y: 0.0, z:  32.0 }
+];
 const PRO_STUNT_RAMPS = [
   { x0: 92.2, x1: 98.2, z0: 32.0, z1: 52.0, peak: 2.65 },
   { x0: -42.6, x1: -36.6, z0: 136.0, z1: 154.0, peak: 2.40 }
@@ -478,7 +551,7 @@ function makeWorld(){
     const z0=clamp(Math.floor((pr.z-hd+240)/40),0,11),z1=clamp(Math.floor((pr.z+hd+240)/40),0,11);
     for(let gx=x0;gx<=x1;gx++)for(let gz=z0;gz<=z1;gz++)propGrid[gx*12+gz].push(pr);
   }
-  return{buildings,props,propGrid,roads:ROADS,pickups:PICKUPS};
+  return{buildings,props,propGrid,roads:ROADS,pickups:PICKUPS,useBoostPads:true};
 }
 /* PHASE 0 / AGENT 03 — collision typing, relative velocity, arcade impulse, damage state.
    Tuning tables live here (core.js = physics owner, §5). Presentation profiles live in feedback.js. */
@@ -519,16 +592,17 @@ s.vx=ox;s.vz=oz;s.speed=Math.sign(s.speed||1)*Math.abs(s.speed)*retention;
 const delta=clamp(wrap(Math.atan2(ox,-oz)-yaw0),-.9,.9)*(1-angleFactor);s.yaw=wrap(yaw0+delta*R.yawGain);
 s.recovery=Math.max(s.recovery,R.recovery);s.impact=1;s.lastSeverity=Math.max(s.lastSeverity,severity);s.contactCooldown=CONTACT_COOLDOWN;
 const zone=zoneOf(yaw0,nx,nz),impactForce=approach*angleFactor*massRatio*coefficient;
-const damage=impactForce*R.damage*DAMAGE_MULTIPLIER;vehicle.damage.apply(damage,zone,severity);
+const shieldMit=(s.shieldTimer||0)>0?0.25:1.0;
+const damage=impactForce*R.damage*DAMAGE_MULTIPLIER*shieldMit;vehicle.damage.apply(damage,zone,severity);
 const ev={type,severity,severityName:SEVERITY_NAMES[severity],approachSpeed:approach,relativeSpeed:relMag,angleFactor,impactAngle:Math.acos(angleFactor),normal:[nx,nz],massRatio,coefficient,impactForce,damage,zone,speedBefore:ownMag,speedAfter:retention*ownMag,retention,damageState:vehicle.damage.state,totalled:vehicle.damage.stateIndex>=4,x:s.x,y:s.y,z:s.z};
 s.contacts.push(ev);return ev;}
-class Vehicle{constructor(spec=CARS[0],level=0,tuning=null){this.spec=spec;this.level=level;this.tuning=tuning;this.damage=new Damage();this.reset();}reset(p=START,keepDamage=false){this.s={x:p.x,z:p.z,y:p.y||0,yaw:p.yaw||0,pitch:p.pitch||0,roll:0,driftMix:0,speed:0,steer:0,vx:0,vz:0,vy:0,nitro:100,boost:false,padBoostTimer:0,padCooldown:0,boostPadHit:null,slip:0,distance:0,impact:0,reverseHold:0,nitroLocked:false,wheelSpin:0,braking:false,contacts:[],contactCooldown:0,recovery:0,scrape:0,lastSeverity:0};if(!this.damage)this.damage=new Damage();if(!keepDamage)this.damage.reset();}tune(spec,level,tuning=null){this.spec=spec;this.level=clamp(level|0,0,3);if(tuning!==undefined)this.tuning=tuning;}
+class Vehicle{constructor(spec=CARS[0],level=0,tuning=null){this.spec=spec;this.level=level;this.tuning=tuning;this.damage=new Damage();this.reset();}reset(p=START,keepDamage=false){this.s={x:p.x,z:p.z,y:p.y||0,yaw:p.yaw||0,pitch:p.pitch||0,roll:0,driftMix:0,speed:0,steer:0,vx:0,vz:0,vy:0,nitro:100,boost:false,padBoostTimer:0,padFovKick:0,padCooldown:0,boostPadHit:null,shieldTimer:0,hitFlash:0,slip:0,distance:0,impact:0,reverseHold:0,nitroLocked:false,wheelSpin:0,braking:false,contacts:[],contactCooldown:0,recovery:0,scrape:0,lastSeverity:0};if(!this.damage)this.damage=new Damage();if(!keepDamage)this.damage.reset();}tune(spec,level,tuning=null){this.spec=spec;this.level=clamp(level|0,0,3);if(tuning!==undefined)this.tuning=tuning;}
 get mass(){const w=Number.isFinite(this.tuning?.weight)?this.tuning.weight:this.level;return Math.round((this.spec.mass||1200)*(1-w*0.045));}
 get pr(){return calculatePR(this.spec.id,this.level,this.tuning);}
 /* Public collision API. Rival/traffic gameplay wiring is PHASE 1; the response path is live and unit tested. */
 collide(type,nx,nz,massRatio=1,rvx,rvz){const d=Math.hypot(nx,nz)||1;return contact(this,type,nx/d,nz/d,massRatio,rvx,rvz);}
 collideWith(other,otherMass=1200,type=COLLISION.VEHICLE_VEHICLE){const s=this.s,dx=s.x-other.x,dz=s.z-other.z,d=Math.hypot(dx,dz)||1;return contact(this,type,dx/d,dz/d,otherMass/(this.mass+otherMass),s.vx-(other.vx||0),s.vz-(other.vz||0));}
-step(input,dt,world){const s=this.s,before={...s},spec=this.spec;let throttle=clamp(input.throttle||0,0,1);const brake=clamp(input.brake||0,0,1),hand=!!input.handbrake;s.contacts.length=0;s.scrape=0;s.lastSeverity=0;s.contactCooldown=Math.max(0,s.contactCooldown-dt);s.recovery=Math.max(0,s.recovery-dt);if(this.damage.stateIndex>=4)throttle=0;const dz=this.damage.zones,engine=1-dz.ENGINE*.0045,body=1-dz.BODY*.0015,steering=1-dz.STEERING*.0035,suspension=1-dz.SUSPENSION*.003;const authority=s.recovery>0?.72:1;s.impact=Math.max(0,s.impact-dt*3);const rawSteer=clamp(input.steer||0,-1,1)*authority;const steerRate=Math.abs(rawSteer)<.05?16:13;s.steer+=(rawSteer-s.steer)*(1-Math.exp(-steerRate*steering*dt));s.padBoostTimer=Math.max(0,(s.padBoostTimer||0)-dt);s.padCooldown=Math.max(0,(s.padCooldown||0)-dt);s.boostPadHit=null;if(!input.nitro&&s.nitro>=20)s.nitroLocked=false;const manualBoost=!!input.nitro&&!s.nitroLocked&&s.nitro>0&&s.speed>4&&throttle>.1&&brake<.1;s.boost=manualBoost||s.padBoostTimer>0;s.nitro=clamp(s.nitro+(manualBoost?-29:9)*dt,0,100);if(s.nitro<=.001){s.nitroLocked=true;if(s.padBoostTimer<=0)s.boost=false;}s.braking=brake>.05||hand;const tEng=Number.isFinite(this.tuning?.engine)?this.tuning.engine:this.level,tTires=Number.isFinite(this.tuning?.tires)?this.tuning.tires:this.level,tBrakes=Number.isFinite(this.tuning?.brakes)?this.tuning.brakes:this.level,tSpoiler=Number.isFinite(this.tuning?.spoiler)?this.tuning.spoiler:this.level;const road=onRoad(s.x,s.z),max=spec.speed*(1+tEng*.025)*(s.boost?(1.2+tEng*.015):1)*(road?1:.52)*body;const massRatio=(spec.mass||1200)/this.mass,speedRatio=clamp(Math.abs(s.speed)/(spec.speed||48),0,1.2),torqueCurve=1.05-0.10*speedRatio;let thrust=throttle*spec.accel*(1+tEng*.075)*torqueCurve*massRatio*engine*(s.boost?1.55-dz.ENGINE*.003:1);s.reverseHold=brake>.05&&s.speed<.1&&throttle<.1?s.reverseHold+dt:0;const brakePower=22+tBrakes*3.5;if(brake>.05)thrust=s.speed>.1?-brake*brakePower:s.reverseHold>.45?-brake*7:0;if(throttle>.05&&s.speed<-.1)thrust=throttle*brakePower;if(this.damage.stateIndex>=4&&s.speed<.1)thrust=0;
+step(input,dt,world){const s=this.s,before={...s},spec=this.spec;let throttle=clamp(input.throttle||0,0,1);const brake=clamp(input.brake||0,0,1),hand=!!input.handbrake;s.contacts.length=0;s.scrape=0;s.lastSeverity=0;s.contactCooldown=Math.max(0,s.contactCooldown-dt);s.recovery=Math.max(0,s.recovery-dt);if(this.damage.stateIndex>=4)throttle=0;const dz=this.damage.zones,engine=1-dz.ENGINE*.0045,body=1-dz.BODY*.0015,steering=1-dz.STEERING*.0035,suspension=1-dz.SUSPENSION*.003;const authority=s.recovery>0?.72:1;s.impact=Math.max(0,s.impact-dt*3);s.hitFlash=Math.max(0,(s.hitFlash||0)-dt*2.4);s.shieldTimer=Math.max(0,(s.shieldTimer||0)-dt);const rawSteer=clamp(input.steer||0,-1,1)*authority;const steerRate=Math.abs(rawSteer)<.05?16:13;s.steer+=(rawSteer-s.steer)*(1-Math.exp(-steerRate*steering*dt));s.padBoostTimer=Math.max(0,(s.padBoostTimer||0)-dt);s.padFovKick=Math.max(0,(s.padFovKick||0)-dt*0.72);s.padCooldown=Math.max(0,(s.padCooldown||0)-dt);s.boostPadHit=null;if(!input.nitro&&s.nitro>=20)s.nitroLocked=false;const manualBoost=!!input.nitro&&!s.nitroLocked&&s.nitro>0&&s.speed>4&&throttle>.1&&brake<.1;s.boost=manualBoost||s.padBoostTimer>0;s.nitro=clamp(s.nitro+(manualBoost?-29:9)*dt,0,100);if(s.nitro<=.001){s.nitroLocked=true;if(s.padBoostTimer<=0)s.boost=false;}s.braking=brake>.05||hand;const tEng=Number.isFinite(this.tuning?.engine)?this.tuning.engine:this.level,tTires=Number.isFinite(this.tuning?.tires)?this.tuning.tires:this.level,tBrakes=Number.isFinite(this.tuning?.brakes)?this.tuning.brakes:this.level,tSpoiler=Number.isFinite(this.tuning?.spoiler)?this.tuning.spoiler:this.level;const road=onRoad(s.x,s.z),padLift=s.padBoostTimer>0?mix(1.0,1.38,clamp(s.padBoostTimer/0.85,0,1)):1.0,boostMult=s.boost?Math.max(1.2+tEng*.015,padLift):1,max=spec.speed*(1+tEng*.025)*boostMult*(road?1:.52)*body;const massRatio=(spec.mass||1200)/this.mass,speedRatio=clamp(Math.abs(s.speed)/(spec.speed||48),0,1.35),torqueCurve=1.05-0.10*Math.min(1.2,speedRatio);let thrust=throttle*spec.accel*(1+tEng*.075)*torqueCurve*massRatio*engine*(s.padBoostTimer>0?1.82-dz.ENGINE*.003:s.boost?1.55-dz.ENGINE*.003:1);s.reverseHold=brake>.05&&s.speed<.1&&throttle<.1?s.reverseHold+dt:0;const brakePower=22+tBrakes*3.5;if(brake>.05)thrust=s.speed>.1?-brake*brakePower:s.reverseHold>.45?-brake*7:0;if(throttle>.05&&s.speed<-.1)thrust=throttle*brakePower;if(this.damage.stateIndex>=4&&s.speed<.1)thrust=0;
 /* Smooth Forza-grade drift engagement, lateral tire scrub & spin-out prevention */
 const wantDrift=hand&&Math.abs(s.speed)>6;
 s.driftMix=clamp((s.driftMix||0)+((wantDrift?1:0)-(s.driftMix||0))*(1-Math.exp(-(wantDrift?9.5:3.6)*dt)),0,1);
@@ -550,7 +624,9 @@ if(before.speed*s.speed<0||Math.abs(before.speed)<.01){s.vx=fx*s.speed;s.vz=fz*s
 for(const b of world.buildings){if(s.y>b.h+0.2)continue;if(Math.abs(s.x-b.x)<b.w/2+1.2&&Math.abs(s.z-b.z)<b.d/2+1.2&&s.y<b.h){const dx=b.w/2+1.2-Math.abs(s.x-b.x),dz=b.d/2+1.2-Math.abs(s.z-b.z);let nx=0,nz=0;if(dx<dz){nx=s.x>=b.x?1:-1;s.x=b.x+nx*(b.w/2+1.21);}else{nz=s.z>=b.z?1:-1;s.z=b.z+nz*(b.d/2+1.21);}contact(this,COLLISION.VEHICLE_STATIC,nx,nz,1);}}
 const propList=world.propGrid?world.propGrid[clamp(Math.floor((s.x+240)/40),0,11)*12+clamp(Math.floor((s.z+240)/40),0,11)]:world.props;
 if(propList&&propList.length){for(let pi=0;pi<propList.length;pi++){const b=propList[pi];if(s.y>b.h+0.2)continue;const hw=b.w*0.5+1.08,hd=b.d*0.5+1.08;const ax=Math.abs(s.x-b.x),az=Math.abs(s.z-b.z);if(ax<hw&&az<hd){const dx=hw-ax,dz=hd-az;let nx=0,nz=0;if(dx<dz){nx=s.x>=b.x?1:-1;s.x=b.x+nx*(hw+0.02);}else{nz=s.z>=b.z?1:-1;s.z=b.z+nz*(hd+0.02);}contact(this,COLLISION.VEHICLE_STATIC,nx,nz,1);}}}
-if(world&&world.isProCircuit){clampToTrack(this);if(s.padCooldown<=0&&s.speed>6){for(let pi=0;pi<PRO_BOOST_PADS.length;pi++){const bp=PRO_BOOST_PADS[pi];if(Math.abs((s.y||0)-bp.y)>2.3)continue;const dx=s.x-bp.x,dz=s.z-bp.z;if(dx*dx+dz*dz<=24.0){const cs=Math.cos(-bp.yaw),sn=Math.sin(-bp.yaw);const lx=dx*cs+dz*sn,lz=-dx*sn+dz*cs;if(Math.abs(lx)<=3.2&&Math.abs(lz)<=5.3){s.nitro=clamp(s.nitro+28,0,100);s.nitroLocked=false;s.padBoostTimer=0.85;s.padCooldown=1.2;s.boost=true;s.boostPadHit=bp.id;const cap=spec.speed*(1+tEng*.025)*1.28;if(s.speed<cap){s.speed=Math.min(cap,Math.max(s.speed+10.5,spec.speed*0.95));const vm=Math.hypot(s.vx,s.vz);if(vm>.01){s.vx=s.vx/vm*s.speed;s.vz=s.vz/vm*s.speed;}}break;}}}}}let minX=-207.7,maxX=211,minZ=-211,maxZ=211;if(world&&world.isProCircuit){minX=-125;maxX=110;minZ=-75;maxZ=205;}const cx=clamp(s.x,minX,maxX),cz=clamp(s.z,minZ,maxZ);if(cx!==s.x||cz!==s.z){const nx=cx!==s.x?(s.x>cx?-1:1):0,nz=cz!==s.z?(s.z>cz?-1:1):0;s.x=cx;s.z=cz;const vn=s.vx*nx+s.vz*nz;if(vn>0){s.vx-=nx*vn*1.4;s.vz-=nz*vn*1.4;}contact(this,COLLISION.VEHICLE_WORLD,nx,nz,1);}const oldGround=groundAt(before.x,before.z,isPro,before.y),ground=groundAt(s.x,s.z,isPro,s.y),dGround=ground-oldGround;if(before.y<=oldGround+.25&&dGround>=-1.2){s.y=ground;s.vy=clamp(dGround/dt,-14,14);}else{s.vy-=22*dt;s.y+=s.vy*dt;if(s.y<=ground){s.y=ground;s.vy=0;}}const wheelbase=2.4;const frontX=s.x+fx*(wheelbase*0.5),frontZ=s.z+fz*(wheelbase*0.5);const rearX=s.x-fx*(wheelbase*0.5),rearZ=s.z-fz*(wheelbase*0.5);const frontY=groundAt(frontX,frontZ,isPro,s.y),rearY=groundAt(rearX,rearZ,isPro,s.y);const groundPitch=clamp(Math.atan2(frontY-rearY,wheelbase),-0.55,0.55);const vyPitch=clamp(Math.atan2(s.vy,Math.max(6,Math.abs(s.speed))),-0.45,0.45);const targetPitch=(s.y<=ground+0.25)?groundPitch:vyPitch;s.pitch=(s.pitch||0)+(targetPitch-(s.pitch||0))*(1-Math.exp(-15*dt));
+if(world&&world.isProCircuit){clampToTrack(this);}
+const boostPads=(world&&world.isProCircuit)?PRO_BOOST_PADS:(world&&world.useBoostPads!==false?CITY_BOOST_PADS:null);
+if(boostPads&&s.padCooldown<=0&&s.speed>5){for(let pi=0;pi<boostPads.length;pi++){const bp=boostPads[pi];if(Math.abs((s.y||0)-bp.y)>2.5)continue;const dx=s.x-bp.x,dz=s.z-bp.z;if(dx*dx+dz*dz<=36.0){const cs=Math.cos(-bp.yaw),sn=Math.sin(-bp.yaw);const lx=dx*cs+dz*sn,lz=-dx*sn+dz*cs;if(Math.abs(lx)<=3.35&&Math.abs(lz)<=5.8){s.nitro=clamp(s.nitro+36,0,100);s.nitroLocked=false;s.padBoostTimer=Math.max(s.padBoostTimer||0,1.55);s.padFovKick=1.0;s.padCooldown=1.15;s.boost=true;s.boostPadHit=bp.id;const cap=spec.speed*(1+tEng*.025)*1.38;if(s.speed<cap){s.speed=Math.min(cap,Math.max(s.speed+14.0,spec.speed*1.04));const vm=Math.hypot(s.vx,s.vz);if(vm>.01){s.vx=s.vx/vm*s.speed;s.vz=s.vz/vm*s.speed;}else{s.vx=fx*s.speed;s.vz=fz*s.speed;}}break;}}}}let minX=-207.7,maxX=211,minZ=-211,maxZ=211;if(world&&world.isProCircuit){minX=-125;maxX=110;minZ=-75;maxZ=205;}const cx=clamp(s.x,minX,maxX),cz=clamp(s.z,minZ,maxZ);if(cx!==s.x||cz!==s.z){const nx=cx!==s.x?(s.x>cx?-1:1):0,nz=cz!==s.z?(s.z>cz?-1:1):0;s.x=cx;s.z=cz;const vn=s.vx*nx+s.vz*nz;if(vn>0){s.vx-=nx*vn*1.4;s.vz-=nz*vn*1.4;}contact(this,COLLISION.VEHICLE_WORLD,nx,nz,1);}const oldGround=groundAt(before.x,before.z,isPro,before.y),ground=groundAt(s.x,s.z,isPro,s.y),dGround=ground-oldGround;if(before.y<=oldGround+.25&&dGround>=-1.2){s.y=ground;s.vy=clamp(dGround/dt,-14,14);}else{s.vy-=22*dt;s.y+=s.vy*dt;if(s.y<=ground){s.y=ground;s.vy=0;}}const wheelbase=2.4;const frontX=s.x+fx*(wheelbase*0.5),frontZ=s.z+fz*(wheelbase*0.5);const rearX=s.x-fx*(wheelbase*0.5),rearZ=s.z-fz*(wheelbase*0.5);const frontY=groundAt(frontX,frontZ,isPro,s.y),rearY=groundAt(rearX,rearZ,isPro,s.y);const groundPitch=clamp(Math.atan2(frontY-rearY,wheelbase),-0.55,0.55);const vyPitch=clamp(Math.atan2(s.vy,Math.max(6,Math.abs(s.speed))),-0.45,0.45);const targetPitch=(s.y<=ground+0.25)?groundPitch:vyPitch;s.pitch=(s.pitch||0)+(targetPitch-(s.pitch||0))*(1-Math.exp(-15*dt));
 /* Realistic planted supercar body roll (3-7 deg max instead of 16 deg boat sway) */
 const targetRoll=clamp(-s.steer*speedRatio*0.085*(1+s.driftMix*0.35)*(s.speed>0?1:-1),-0.12,0.12);s.roll=(s.roll||0)+(targetRoll-(s.roll||0))*(1-Math.exp(-12*dt));
 s.slip=s.speed>2?wrap(Math.atan2(s.vx,-s.vz)-s.yaw):0;s.distance+=Math.hypot(s.x-before.x,s.z-before.z);s.wheelSpin=wrap(s.wheelSpin+s.speed*dt/(spec.shape===2?.445:.41));return before;}}
@@ -835,5 +911,395 @@ function getDailyGoals(date){
   }
   return shuffled.slice(0,3).map(g=>({...g}));
 }
-const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,TRACK_PRO_CIRCUIT,GRID_SLOTS,PRO_GRID_SLOTS,PRO_BOOST_PADS,PRO_STUNT_RAMPS,PRO_CIRCUIT_BUILDINGS,PRO_CIRCUIT_PROPS,PRO_CIRCUIT_WAYPOINTS,clampToTrack,PICKUPS,GRAFFITI,onRoad,SHORTCUT_KIZIL_LIMAN,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS,getDailyGoals};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
+/* BLUR-STYLE ARCADE COMBAT SYSTEM — 3-Slot Power-Ups, Homing Shunt, Barge Shockwave, Shield Dome, Mines, Repair & AI/1v1 Sync */
+class CombatSystem{
+  constructor(){this.reset(false);}
+  reset(isPro=false){
+    this.isPro=!!isPro;
+    this.slots=[null,null,null];
+    this.activeSlot=0;
+    const src=isPro?PRO_POWERUP_NODES:CITY_POWERUP_NODES;
+    this.orbs=src.map(n=>({id:n.id,type:n.type,x:n.x,y:n.y||0,z:n.z,cooldown:0}));
+    this.projectiles=[];
+    this.mines=[];
+    this.waves=[];
+    this.events=[];
+    this.incomingWarning={active:false,dist:999,timer:0};
+    this.time=0;
+    this.aiCooldown=6.5;
+    this._seq=1;
+    this._lastWarnBeep=0;
+  }
+  drainEvents(){const out=this.events.slice();this.events.length=0;return out;}
+  _stateOf(e){return e?.vehicle?.s||e?.s||e?.state||null;}
+  _damageOf(e){return e?.vehicle?.damage||e?.damage||null;}
+  _nameOf(e){return e?.name||'RAKİP';}
+  selectSlot(idx){
+    const i=clamp(idx|0,0,2);
+    this.activeSlot=i;
+    return this.slots[i];
+  }
+  cycleSlot(dir=1){
+    const step=dir<0?-1:1;
+    for(let k=1;k<=3;k++){
+      const cand=(this.activeSlot+step*k+3)%3;
+      if(this.slots[cand]){this.activeSlot=cand;return this.slots[cand];}
+    }
+    this.activeSlot=(this.activeSlot+step+3)%3;
+    return this.slots[this.activeSlot];
+  }
+  grantSlot(type){
+    if(!POWERUP_TYPES[type])return false;
+    const emptyIdx=this.slots.indexOf(null);
+    if(emptyIdx===-1)return false;
+    this.slots[emptyIdx]=type;
+    if(!this.slots[this.activeSlot])this.activeSlot=emptyIdx;
+    return true;
+  }
+  _advanceSlot(){
+    for(let k=0;k<3;k++){
+      const idx=(this.activeSlot+k)%3;
+      if(this.slots[idx]){this.activeSlot=idx;return;}
+    }
+  }
+  _findHomingTarget(shooterState,targets){
+    const fx=Math.sin(shooterState.yaw||0),fz=-Math.cos(shooterState.yaw||0);
+    let best=null,bestScore=Infinity;
+    for(let i=0;i<targets.length;i++){
+      const t=targets[i];
+      if(!t||t.eliminated)continue;
+      const ts=this._stateOf(t);
+      if(!ts)continue;
+      const dx=ts.x-shooterState.x,dz=ts.z-shooterState.z,dy=Math.abs((ts.y||0)-(shooterState.y||0));
+      if(dy>6.5)continue;
+      const d=Math.hypot(dx,dz);
+      if(d<4||d>125)continue;
+      const dot=(dx/d)*fx+(dz/d)*fz;
+      if(dot<0.28)continue;
+      const score=d*(1.55-dot*0.85);
+      if(score<bestScore){bestScore=score;best=t;}
+    }
+    return best;
+  }
+  _applyHitImpulse(target,nx,nz,speedKeep,knockSpeed,yawJolt,dmgAmount,isPlayerTarget,cause,attackerIsPlayer){
+    const ts=this._stateOf(target);
+    if(!ts)return false;
+    if((ts.shieldTimer||0)>0){
+      this.events.push({type:'shield_block',cause,x:ts.x,y:ts.y||0,z:ts.z,isPlayer:isPlayerTarget,name:this._nameOf(target)});
+      return false;
+    }
+    ts.vx=(ts.vx||0)*speedKeep+nx*knockSpeed;
+    ts.vz=(ts.vz||0)*speedKeep+nz*knockSpeed;
+    const mag=Math.hypot(ts.vx,ts.vz);
+    const fx=Math.sin(ts.yaw||0),fz=-Math.cos(ts.yaw||0);
+    const sign=(ts.vx*fx+ts.vz*fz)<0?-1:1;
+    ts.speed=sign*Math.min(mag,72);
+    ts.yaw=wrap((ts.yaw||0)+yawJolt);
+    ts.impact=1;
+    ts.hitFlash=1;
+    ts.recovery=Math.max(ts.recovery||0,0.55);
+    const dmg=this._damageOf(target);
+    if(dmg&&dmgAmount>0)dmg.apply(dmgAmount,'BODY',2);
+    if(isPlayerTarget){
+      this.events.push({type:'player_hit',cause,x:ts.x,y:ts.y||0,z:ts.z,damage:dmgAmount});
+    }else if(attackerIsPlayer){
+      this.events.push({type:cause+'_hit',cause,x:ts.x,y:ts.y||0,z:ts.z,name:this._nameOf(target),reward:cause==='shunt'?250:cause==='mine'?220:180});
+    }
+    return true;
+  }
+  firePlayer(vehicle,rivals=[],traffic=[],remoteRival=null){
+    if(!vehicle?.s)return null;
+    let slotIdx=this.activeSlot;
+    if(!this.slots[slotIdx]){
+      const alt=this.slots.findIndex(Boolean);
+      if(alt===-1)return null;
+      slotIdx=alt;this.activeSlot=alt;
+    }
+    const kind=this.slots[slotIdx];
+    this.slots[slotIdx]=null;
+    this._advanceSlot();
+    const s=vehicle.s,fx=Math.sin(s.yaw),fz=-Math.cos(s.yaw);
+    const allTargets=[];
+    if(remoteRival)allTargets.push(remoteRival);
+    for(let i=0;i<rivals.length;i++)if(rivals[i]&&!rivals[i].eliminated)allTargets.push(rivals[i]);
+    for(let i=0;i<traffic.length;i++)if(traffic[i])allTargets.push(traffic[i]);
+    this.events.push({type:'fire',kind,owner:'player',x:s.x,y:s.y||0,z:s.z});
+    if(kind==='shunt'){
+      const tgt=this._findHomingTarget(s,allTargets);
+      this.projectiles.push({
+        id:this._seq++,owner:'player',kind:'shunt',isHostileToPlayer:false,
+        x:s.x+fx*2.9,y:(s.y||0)+0.95,z:s.z+fz*2.9,
+        yaw:s.yaw,speed:Math.max(92,Math.abs(s.speed)+44),life:4.6,targetRef:tgt
+      });
+    }else if(kind==='barge'){
+      this.waves.push({id:this._seq++,owner:'player',x:s.x,y:(s.y||0)+0.65,z:s.z,radius:1.8,maxRadius:16.5,age:0,life:0.48,rgb:POWERUP_TYPES.barge.rgb});
+      for(let i=0;i<allTargets.length;i++){
+        const ts=this._stateOf(allTargets[i]);if(!ts)continue;
+        const dx=ts.x-s.x,dz=ts.z-s.z,d=Math.hypot(dx,dz);
+        if(d>0.1&&d<=16.5&&Math.abs((ts.y||0)-(s.y||0))<=4.5){
+          const nx=dx/d,nz=dz/d,str=(1-d/16.5)*0.6+0.4;
+          this._applyHitImpulse(allTargets[i],nx,nz,0.72,19*str,(i%2?1:-1)*0.34,12,false,'barge',true);
+        }
+      }
+      /* Barge also vaporizes incoming hostile missiles and nearby mines! */
+      for(let i=this.projectiles.length-1;i>=0;i--){
+        const p=this.projectiles[i];
+        if(p.isHostileToPlayer&&Math.hypot(p.x-s.x,p.z-s.z)<=17.0){
+          this.events.push({type:'missile_intercept',cause:'barge',x:p.x,y:p.y,z:p.z});
+          this.projectiles.splice(i,1);
+        }
+      }
+      for(let i=this.mines.length-1;i>=0;i--){
+        const m=this.mines[i];
+        if(Math.hypot(m.x-s.x,m.z-s.z)<=16.5){
+          this.events.push({type:'mine_clear',x:m.x,y:m.y,z:m.z});
+          this.mines.splice(i,1);
+        }
+      }
+    }else if(kind==='shield'){
+      s.shieldTimer=5.5;
+    }else if(kind==='nitro'){
+      const tEng=Number.isFinite(vehicle.tuning?.engine)?vehicle.tuning.engine:(vehicle.level||0);
+      s.nitro=clamp((s.nitro||0)+45,0,100);
+      s.nitroLocked=false;
+      s.padBoostTimer=Math.max(s.padBoostTimer||0,1.75);
+      s.padFovKick=1.18;
+      s.boost=true;
+      const cap=(vehicle.spec?.speed||48)*(1+tEng*0.025)*1.42;
+      s.speed=Math.min(cap,Math.max(s.speed+16.0,(vehicle.spec?.speed||48)*1.08));
+      const vm=Math.hypot(s.vx,s.vz);
+      if(vm>0.05){s.vx=s.vx/vm*s.speed;s.vz=s.vz/vm*s.speed;}else{s.vx=fx*s.speed;s.vz=fz*s.speed;}
+    }else if(kind==='mine'){
+      this.mines.push({
+        id:this._seq++,owner:'player',
+        x:s.x-fx*4.6,y:(s.y||0)+0.45,z:s.z-fz*4.6,
+        arm:0.42,life:26.0,radius:3.5
+      });
+    }else if(kind==='repair'){
+      if(vehicle.damage){
+        for(const z of DAMAGE_ZONES)vehicle.damage.zones[z]*=0.62;
+        vehicle.damage.total=clamp(vehicle.damage.total-38,0,100);
+        vehicle.damage.recompute();
+      }
+      s.nitro=clamp((s.nitro||0)+22,0,100);
+      this.events.push({type:'repair',x:s.x,y:s.y||0,z:s.z,total:vehicle.damage?.total||0});
+    }
+    return{fired:true,kind,slot:slotIdx};
+  }
+  spawnRemoteAction(pkt,remoteRival,playerVehicle){
+    if(!pkt||!pkt.kind||!POWERUP_TYPES[pkt.kind])return;
+    const kind=pkt.kind;
+    const rx=Number.isFinite(pkt.x)?pkt.x:(remoteRival?.state?.x||0);
+    const ry=Number.isFinite(pkt.y)?pkt.y:(remoteRival?.state?.y||0);
+    const rz=Number.isFinite(pkt.z)?pkt.z:(remoteRival?.state?.z||0);
+    const ryaw=Number.isFinite(pkt.yaw)?pkt.yaw:(remoteRival?.state?.yaw||0);
+    const rspd=Number.isFinite(pkt.speed)?pkt.speed:(remoteRival?.state?.speed||30);
+    const fx=Math.sin(ryaw),fz=-Math.cos(ryaw);
+    this.events.push({type:'fire',kind,owner:'remote',x:rx,y:ry,z:rz});
+    if(kind==='shunt'){
+      this.projectiles.push({
+        id:this._seq++,owner:'remote',kind:'shunt',isHostileToPlayer:true,
+        x:rx+fx*3.0,y:ry+0.95,z:rz+fz*3.0,
+        yaw:ryaw,speed:Math.max(88,Math.abs(rspd)+40),life:4.8,targetRef:playerVehicle||null
+      });
+    }else if(kind==='barge'){
+      this.waves.push({id:this._seq++,owner:'remote',x:rx,y:ry+0.65,z:rz,radius:1.8,maxRadius:16.5,age:0,life:0.48,rgb:POWERUP_TYPES.barge.rgb});
+      if(playerVehicle?.s){
+        const ps=playerVehicle.s,dx=ps.x-rx,dz=ps.z-rz,d=Math.hypot(dx,dz);
+        if(d>0.1&&d<=16.5&&Math.abs((ps.y||0)-ry)<=4.5){
+          this._applyHitImpulse(playerVehicle,dx/d,dz/d,0.72,18,0.32,12,true,'barge',false);
+        }
+      }
+    }else if(kind==='mine'){
+      this.mines.push({id:this._seq++,owner:'remote',x:rx-fx*4.6,y:ry+0.45,z:rz-fz*4.6,arm:0.35,life:26.0,radius:3.5});
+    }else if(kind==='shield'&&remoteRival?.state){
+      remoteRival.state.shieldTimer=5.5;
+    }
+  }
+  step(dt,playerVehicle,rivals=[],traffic=[],isPro=false,remoteRival=null,allowAiCombat=true){
+    if(!Number.isFinite(dt)||dt<=0)return;
+    this.time+=dt;
+    const ps=playerVehicle?.s||null;
+    /* 1. Orbs respawn + player/rival pickup */
+    for(let i=0;i<this.orbs.length;i++){
+      const o=this.orbs[i];
+      if(o.cooldown>0){o.cooldown=Math.max(0,o.cooldown-dt);continue;}
+      if(ps){
+        const dx=ps.x-o.x,dz=ps.z-o.z,dy=Math.abs((ps.y||0)-o.y);
+        if(dy<2.6&&dx*dx+dz*dz<=8.41){
+          o.cooldown=9.0;
+          if(this.grantSlot(o.type)){
+            this.events.push({type:'pickup',kind:o.type,x:o.x,y:o.y,z:o.z});
+          }else{
+            ps.nitro=clamp((ps.nitro||0)+18,0,100);
+            this.events.push({type:'overcharge',kind:o.type,x:o.x,y:o.y,z:o.z,reward:50});
+          }
+          continue;
+        }
+      }
+      if(allowAiCombat&&rivals.length){
+        for(let r=0;r<rivals.length;r++){
+          const bot=rivals[r];if(!bot||bot.eliminated||bot.powerup)continue;
+          const bs=this._stateOf(bot);if(!bs)continue;
+          const dx=bs.x-o.x,dz=bs.z-o.z,dy=Math.abs((bs.y||0)-o.y);
+          if(dy<2.6&&dx*dx+dz*dz<=7.84){
+            o.cooldown=9.0;
+            bot.powerup=o.type;
+            break;
+          }
+        }
+      }
+    }
+    /* 2. Fair AI Rival Combat Usage (after 5s opening grace, 7s cooldown) */
+    if(allowAiCombat&&ps&&this.time>5.0&&rivals.length){
+      this.aiCooldown=Math.max(0,this.aiCooldown-dt);
+      if(this.aiCooldown<=0){
+        for(let r=0;r<rivals.length;r++){
+          const bot=rivals[r];if(!bot||bot.eliminated||!bot.powerup)continue;
+          const bs=this._stateOf(bot);if(!bs)continue;
+          const kind=bot.powerup;
+          const dx=ps.x-bs.x,dz=ps.z-bs.z,d=Math.hypot(dx,dz);
+          const fx=Math.sin(bs.yaw||0),fz=-Math.cos(bs.yaw||0);
+          const dot=d>0.1?(dx/d)*fx+(dz/d)*fz:0;
+          if(kind==='shunt'&&d>14&&d<72&&dot>0.72&&Math.abs((ps.y||0)-(bs.y||0))<4){
+            bot.powerup=null;this.aiCooldown=7.8;
+            this.projectiles.push({
+              id:this._seq++,owner:'bot_'+r,kind:'shunt',isHostileToPlayer:true,
+              x:bs.x+fx*3.0,y:(bs.y||0)+0.95,z:bs.z+fz*3.0,
+              yaw:bs.yaw,speed:Math.max(82,Math.abs(bs.speed)+36),life:4.4,targetRef:playerVehicle
+            });
+            this.events.push({type:'fire',kind:'shunt',owner:'ai',name:bot.name,x:bs.x,y:bs.y||0,z:bs.z});
+            break;
+          }else if(kind==='mine'&&d>6&&d<20&&dot<-0.55){
+            bot.powerup=null;this.aiCooldown=7.0;
+            this.mines.push({id:this._seq++,owner:'bot_'+r,x:bs.x-fx*4.8,y:(bs.y||0)+0.45,z:bs.z-fz*4.8,arm:0.45,life:22.0,radius:3.4});
+            break;
+          }else if(kind==='barge'&&d<13){
+            bot.powerup=null;this.aiCooldown=8.2;
+            this.waves.push({id:this._seq++,owner:'bot_'+r,x:bs.x,y:(bs.y||0)+0.65,z:bs.z,radius:1.8,maxRadius:15.5,age:0,life:0.48,rgb:POWERUP_TYPES.barge.rgb});
+            this._applyHitImpulse(playerVehicle,dx/(d||1),dz/(d||1),0.74,16,0.28,10,true,'barge',false);
+            this.events.push({type:'fire',kind:'barge',owner:'ai',x:bs.x,y:bs.y||0,z:bs.z});
+            break;
+          }else if(kind==='shield'){
+            /* Pop shield defensively when a player missile approaches */
+            let threatened=false;
+            for(let p=0;p<this.projectiles.length;p++){
+              const pr=this.projectiles[p];
+              if(pr.owner==='player'&&Math.hypot(pr.x-bs.x,pr.z-bs.z)<28){threatened=true;break;}
+            }
+            if(threatened){bot.powerup=null;bs.shieldTimer=5.0;this.aiCooldown=5.5;break;}
+          }else if(kind==='nitro'&&bs.speed>22){
+            bot.powerup=null;bs.padBoostTimer=1.2;bs.speed=Math.min((bot.spec?.speed||46)*1.28,bs.speed+11);this.aiCooldown=6.0;break;
+          }else if(kind==='repair'){
+            bot.powerup=null;if(bot.vehicle?.damage){bot.vehicle.damage.total=Math.max(0,bot.vehicle.damage.total-35);bot.vehicle.damage.recompute();}this.aiCooldown=5.0;break;
+          }
+        }
+      }
+    }
+    /* 3. Projectiles (Homing SHUNT plasma missiles) */
+    let warnActive=false,warnDist=999;
+    const nonPlayerTargets=[];
+    if(remoteRival)nonPlayerTargets.push(remoteRival);
+    for(let i=0;i<rivals.length;i++)if(rivals[i]&&!rivals[i].eliminated)nonPlayerTargets.push(rivals[i]);
+    for(let i=0;i<traffic.length;i++)if(traffic[i])nonPlayerTargets.push(traffic[i]);
+    for(let i=this.projectiles.length-1;i>=0;i--){
+      const p=this.projectiles[i];
+      p.life-=dt;
+      if(p.life<=0){this.projectiles.splice(i,1);continue;}
+      if(p.targetRef){
+        const ts=this._stateOf(p.targetRef);
+        if(ts){
+          const dx=ts.x-p.x,dz=ts.z-p.z,d=Math.hypot(dx,dz);
+          if(d>0.5){
+            const desired=Math.atan2(dx,-dz),diff=wrap(desired-p.yaw);
+            p.yaw=wrap(p.yaw+clamp(diff,-3.9*dt,3.9*dt));
+          }
+          p.y=mix(p.y,(ts.y||0)+0.95,clamp(dt*7,0,1));
+        }
+      }else{
+        const gY=groundAt(p.x,p.z,isPro,p.y);
+        p.y=mix(p.y,gY+0.95,clamp(dt*8,0,1));
+      }
+      const pfx=Math.sin(p.yaw),pfz=-Math.cos(p.yaw);
+      p.x+=pfx*p.speed*dt;p.z+=pfz*p.speed*dt;
+      /* Check mine interception! (Classic Blur defense: drop MINE to shoot down chasing SHUNT!) */
+      let destroyed=false;
+      for(let m=this.mines.length-1;m>=0;m--){
+        const mn=this.mines[m];
+        if(Math.hypot(p.x-mn.x,p.z-mn.z)<=3.6&&Math.abs(p.y-mn.y)<=3.0){
+          this.events.push({type:'missile_intercept',cause:'mine',x:p.x,y:p.y,z:p.z});
+          this.mines.splice(m,1);this.projectiles.splice(i,1);destroyed=true;break;
+        }
+      }
+      if(destroyed)continue;
+      if(p.isHostileToPlayer&&ps){
+        const dx=ps.x-p.x,dz=ps.z-p.z,d=Math.hypot(dx,dz);
+        if(d<62){warnActive=true;if(d<warnDist)warnDist=d;}
+        if(d<=2.9&&Math.abs((ps.y||0)+0.9-p.y)<=2.8){
+          this._applyHitImpulse(playerVehicle,pfx,pfz,0.58,15,(i%2?1:-1)*0.38,18,true,'shunt',false);
+          this.waves.push({id:this._seq++,owner:p.owner,x:p.x,y:p.y,z:p.z,radius:0.9,maxRadius:6.8,age:0,life:0.32,rgb:POWERUP_TYPES.shunt.rgb});
+          this.projectiles.splice(i,1);continue;
+        }
+      }else if(p.owner==='player'){
+        for(let t=0;t<nonPlayerTargets.length;t++){
+          const tgt=nonPlayerTargets[t],ts=this._stateOf(tgt);if(!ts)continue;
+          const d=Math.hypot(ts.x-p.x,ts.z-p.z);
+          if(d<=3.1&&Math.abs((ts.y||0)+0.9-p.y)<=3.0){
+            this._applyHitImpulse(tgt,pfx,pfz,0.56,17,(t%2?1:-1)*0.42,18,false,'shunt',true);
+            this.waves.push({id:this._seq++,owner:'player',x:p.x,y:p.y,z:p.z,radius:0.9,maxRadius:7.5,age:0,life:0.34,rgb:POWERUP_TYPES.shunt.rgb});
+            this.projectiles.splice(i,1);destroyed=true;break;
+          }
+        }
+        if(destroyed)continue;
+      }
+    }
+    this.incomingWarning.active=warnActive;
+    this.incomingWarning.dist=warnDist;
+    this.incomingWarning.timer=warnActive?(this.incomingWarning.timer+dt):0;
+    if(warnActive&&this.time-this._lastWarnBeep>clamp(warnDist/95,0.22,0.72)){
+      this._lastWarnBeep=this.time;
+      this.events.push({type:'incoming_lock',dist:warnDist});
+    }
+    /* 4. Armed Proximity Mines */
+    for(let i=this.mines.length-1;i>=0;i--){
+      const m=this.mines[i];
+      m.life-=dt;
+      if(m.arm>0)m.arm=Math.max(0,m.arm-dt);
+      if(m.life<=0){this.mines.splice(i,1);continue;}
+      if(m.arm>0)continue;
+      let boom=false;
+      if(ps&&Math.hypot(ps.x-m.x,ps.z-m.z)<=m.radius&&Math.abs((ps.y||0)-m.y)<=2.6){
+        const dx=ps.x-m.x,dz=ps.z-m.z,d=Math.hypot(dx,dz)||1;
+        this._applyHitImpulse(playerVehicle,dx/d,dz/d,0.54,14,0.40,16,true,'mine',false);
+        boom=true;
+      }
+      if(!boom){
+        for(let t=0;t<nonPlayerTargets.length;t++){
+          const tgt=nonPlayerTargets[t],ts=this._stateOf(tgt);if(!ts)continue;
+          const dx=ts.x-m.x,dz=ts.z-m.z,d=Math.hypot(dx,dz);
+          if(d<=m.radius&&Math.abs((ts.y||0)-m.y)<=2.6){
+            this._applyHitImpulse(tgt,dx/(d||1),dz/(d||1),0.52,16,-0.44,16,false,'mine',m.owner==='player');
+            boom=true;break;
+          }
+        }
+      }
+      if(boom){
+        this.waves.push({id:this._seq++,owner:m.owner,x:m.x,y:m.y+0.4,z:m.z,radius:1.0,maxRadius:8.5,age:0,life:0.38,rgb:POWERUP_TYPES.mine.rgb});
+        this.mines.splice(i,1);
+      }
+    }
+    /* 5. Expanding 3D Shockwave Rings */
+    for(let i=this.waves.length-1;i>=0;i--){
+      const w=this.waves[i];
+      w.age+=dt;
+      if(w.age>=w.life){this.waves.splice(i,1);continue;}
+      const k=1-Math.pow(1-w.age/w.life,2.4);
+      w.radius=mix(1.2,w.maxRadius,k);
+    }
+  }
+  snapshot(){
+    return{slots:this.slots,activeSlot:this.activeSlot,orbs:this.orbs,projectiles:this.projectiles,mines:this.mines,waves:this.waves,incomingWarning:this.incomingWarning,time:this.time};
+  }
+}
+const api={VERSION,PHYSICS,clamp,wrap,mix,ROADS,START,CARS,PAINTS,MODES,TIERS,UPGRADE_COSTS,UPGRADE_REP,gate,SPRINT,CIRCUIT,TRACK_PRO_CIRCUIT,GRID_SLOTS,PRO_GRID_SLOTS,PRO_BOOST_PADS,CITY_BOOST_PADS,POWERUP_TYPES,PRO_POWERUP_NODES,CITY_POWERUP_NODES,CombatSystem,PRO_STUNT_RAMPS,PRO_CIRCUIT_BUILDINGS,PRO_CIRCUIT_PROPS,PRO_CIRCUIT_WAYPOINTS,clampToTrack,PICKUPS,GRAFFITI,onRoad,SHORTCUT_KIZIL_LIMAN,groundAt,district,crossing,makeWorld,Vehicle,Race,Progress,defaults,sanitize,ghostAt,formatTime,SAVE_VERSION,COLLISION,COEFFICIENTS,TYPE_COEFFICIENT,SEVERITY_NAMES,SEVERITY_THRESHOLDS,RESPONSE,DAMAGE_ZONES,DAMAGE_STATES,DAMAGE_STATE_THRESHOLDS,resolvePair,classify,zoneOf,Damage,migrate,TUNING_PARTS,Heat,DRIFT,CHAPTERS,DriftTracker,BOSS_BADGES,calculatePR,getDriverLevel,evaluateRaceStars,DRIVER_TITLES,PART_PR_WEIGHTS,CAR_PR_DELTAS,getDailyGoals};root.KiyiCore=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
