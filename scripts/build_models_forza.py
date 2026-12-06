@@ -667,7 +667,8 @@ class ForzaCityBuilder{{
         else if(bi%2===0){{key='FZ_Bldg_ModernLoft';baseH=24.0;baseW=18.0;}}
         else{{key='FZ_Bldg_CoastalArtDeco';baseH=26.0;baseW=18.0;}}
       }}
-      const sx=(b.w/baseW)*0.97,sz=(b.d/baseW)*0.97;
+      const rot90=((bi*3+b.accent)%2)===1;
+      const sx=((rot90?b.d:b.w)/baseW)*0.98,sz=((rot90?b.w:b.d)/baseW)*0.98;
       // Keep skyscrapers genuinely tall & dramatic!
       const sy=Math.max(0.65,Math.min(1.65,(b.h*1.12)/baseH));
       const gy=Math.max(0,gAt(b.x,b.z)-0.15);
@@ -739,12 +740,16 @@ class ForzaCityBuilder{{
       stamp('FZ_Prop_TreePine',px,gAt(px,pz),pz,pi*0.7,sc,sc*1.12,sc);
     }}
 
-    // 8. Mountain Touge Corrugated W-Beam Guardrails (Çam Sırtı) & Highway Jersey Barriers
+    // 8. Mountain Touge Corrugated W-Beam Guardrails (Çam Sırtı, skipping intersections!) & Highway Jersey Barriers
     for(let t=44;t<=176;t+=8){{
+      if(ROADS.some(r=>Math.abs(t-r)<16))continue;
       stamp('FZ_Prop_Guardrail',67.5,gAt(67.5,t),t,0);
       stamp('FZ_Prop_Guardrail',t,gAt(t,67.5),67.5,Math.PI*0.5);
     }}
-    for(let z=-178;z<=-18;z+=8)stamp('FZ_Prop_JerseyBarrier',173.5,0,z,0);
+    for(let z=-178;z<=-18;z+=8){{
+      if(ROADS.some(r=>Math.abs(z-r)<16))continue;
+      stamp('FZ_Prop_JerseyBarrier',173.5,0,z,0);
+    }}
 
     // 9. Kızıl Liman Waterfront Promenade Railings, Corrugated Shipping Containers & Monumental STS Cranes
     for(let z=-196;z<=196;z+=8)stamp('FZ_Prop_HarborRailing',-209.0,0.6,z,0);

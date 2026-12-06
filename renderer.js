@@ -354,44 +354,43 @@ function createNightCityEnvTexture(g){
   const W=512,H=256,cv=document.createElement('canvas');
   cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
-  // Equirectangular Forza Coastal Night Metropolis IBL Reflection Map
-  // y=0 (top): midnight sapphire zenith; y=H/2: glowing urban horizon & skyline; y=H: dark wet road bounce
+  // Rich Equirectangular Forza Coastal Night Metropolis IBL Reflection Map
   const sky=ctx.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0.00,'#060d1f');
-  sky.addColorStop(0.28,'#0d1c38');
-  sky.addColorStop(0.44,'#1f3052');
-  sky.addColorStop(0.49,'#5c3e5a');
-  sky.addColorStop(0.51,'#d4834c');
-  sky.addColorStop(0.55,'#263448');
-  sky.addColorStop(0.75,'#0e1520');
-  sky.addColorStop(1.00,'#06090f');
+  sky.addColorStop(0.00,'#040919');
+  sky.addColorStop(0.24,'#0a1834');
+  sky.addColorStop(0.41,'#1e2e56');
+  sky.addColorStop(0.47,'#6e3b64');
+  sky.addColorStop(0.505,'#ee964f');
+  sky.addColorStop(0.535,'#285272');
+  sky.addColorStop(0.72,'#0c1522');
+  sky.addColorStop(1.00,'#04070d');
   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 
-  // Soft twilight coastal moonlight & city glow lobes
-  const moon=ctx.createRadialGradient(W*0.24,H*0.24,3,W*0.24,H*0.24,58);
-  moon.addColorStop(0,'rgba(225,240,255,0.95)');moon.addColorStop(0.2,'rgba(130,175,235,0.45)');moon.addColorStop(1,'rgba(0,0,0,0)');
+  // Soft moonlight + atmospheric cyan/amber twilight glow lobes
+  const moon=ctx.createRadialGradient(W*0.24,H*0.22,3,W*0.24,H*0.22,68);
+  moon.addColorStop(0,'rgba(235,246,255,1.0)');moon.addColorStop(0.22,'rgba(135,185,250,0.52)');moon.addColorStop(1,'rgba(0,0,0,0)');
   ctx.fillStyle=moon;ctx.fillRect(0,0,W,H);
 
-  // Overhead studio-like streetlamp & neon reflection ribbons (makes curved car hoods gleam!)
-  for(let i=0;i<16;i++){
-    const lx=(i+0.5)*(W/16);
-    const warm=(i%3!==0);
-    const rg=ctx.createRadialGradient(lx,H*0.37,2,lx,H*0.37,22);
-    rg.addColorStop(0,warm?'rgba(255,224,160,0.95)':'rgba(95,228,255,0.88)');
-    rg.addColorStop(0.45,warm?'rgba(255,165,70,0.32)':'rgba(40,160,235,0.28)');
-    rg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=rg;ctx.fillRect(lx-26,H*0.20,52,H*0.34);
+  // Studio-like overhead highway light & neon reflection ribbons (makes metallic car clearcoat gleam!)
+  for(let i=0;i<20;i++){
+    const lx=(i+0.5)*(W/20);
+    const kind=i%4;
+    const c0=kind===0?'rgba(85,235,255,0.95)':(kind===3?'rgba(255,105,185,0.82)':'rgba(255,226,162,0.96)');
+    const c1=kind===0?'rgba(32,165,245,0.34)':(kind===3?'rgba(210,45,140,0.28)':'rgba(255,165,68,0.36)');
+    const rg=ctx.createRadialGradient(lx,H*0.35,2,lx,H*0.35,24);
+    rg.addColorStop(0,c0);rg.addColorStop(0.48,c1);rg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=rg;ctx.fillRect(lx-28,H*0.16,56,H*0.38);
   }
-  // Distant illuminated skyline band painted onto a soft-blurred layer (silky Forza wet-puddle reflections, ZERO blocky pixels!)
+  // Blurred glowing metropolis skyline band (silky Forza wet-puddle reflections, ZERO blocky pixels!)
   const sc=document.createElement('canvas');sc.width=W;sc.height=H;
   const sctx=sc.getContext('2d');
-  for(let i=0;i<36;i++){
-    const bx=i*(W/36),bh=12+((i*37)%26),bw=9+((i*13)%10);
-    sctx.fillStyle='#0a1322';sctx.fillRect(bx,H*0.5-bh,bw,bh);
-    for(let wy=H*0.5-bh+4;wy<H*0.5-2;wy+=6){
+  for(let i=0;i<40;i++){
+    const bx=i*(W/40),bh=14+((i*37)%28),bw=8+((i*13)%9);
+    sctx.fillStyle='#081120';sctx.fillRect(bx,H*0.5-bh,bw,bh);
+    for(let wy=H*0.5-bh+3;wy<H*0.5-2;wy+=5){
       if(((i*7+wy)%5)<2){
-        sctx.fillStyle=((i+wy)%7===0)?'rgba(56,228,255,0.85)':(((i+wy)%9===0)?'rgba(255,90,150,0.75)':'rgba(255,204,118,0.85)');
-        sctx.fillRect(bx+2,wy,bw-4,3);
+        sctx.fillStyle=((i+wy)%7===0)?'rgba(56,232,255,0.92)':(((i+wy)%9===0)?'rgba(255,82,165,0.84)':'rgba(255,210,126,0.92)');
+        sctx.fillRect(bx+1,wy,bw-2,3);
       }
     }
   }
@@ -399,13 +398,13 @@ function createNightCityEnvTexture(g){
   try{ctx.filter='blur(5px)';}catch(_){}
   ctx.drawImage(sc,0,0);
   ctx.restore();
-  // Smooth vertical reflected amber & cyan ribbons in lower hemisphere
-  for(let i=0;i<18;i++){
-    const sx=i*(W/18)+6;
-    const lg=ctx.createLinearGradient(sx,H*0.50,sx,H*0.92);
-    lg.addColorStop(0,i%3===0?'rgba(56,215,255,0.34)':'rgba(255,184,96,0.38)');
-    lg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=lg;ctx.fillRect(sx-6,H*0.50,18,H*0.42);
+  // Smooth vertical reflected amber, cyan & neon magenta streaks in lower hemisphere (wet road bounce!)
+  for(let i=0;i<22;i++){
+    const sx=i*(W/22)+5;
+    const lg=ctx.createLinearGradient(sx,H*0.50,sx,H*0.95);
+    const col=i%4===0?'rgba(56,225,255,0.44)':(i%4===3?'rgba(255,95,180,0.32)':'rgba(255,190,104,0.46)');
+    lg.addColorStop(0,col);lg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=lg;ctx.fillRect(sx-7,H*0.50,20,H*0.45);
   }
 
   const tex=g.createTexture();
@@ -706,41 +705,44 @@ void main(){
     if(N.y>0.85&&albedo.r>0.6){rough=0.42;} // Slight glossy road paint sheen
   }
 
-  // Primary Moonlight + Twilight Sky Fill + Hemisphere Ambient
+  // Primary Moonlight + Twilight Sky Fill + Hemisphere Ambient (fast Schlick Fresnel, zero pow!)
   vec3 Lmoon=normalize(vec3(-0.42,0.78,0.46));
-  vec3 moonCol=vec3(0.42,0.56,0.82);
+  vec3 moonCol=vec3(0.46,0.62,0.90);
   float ndl=max(dot(N,Lmoon),0.0);
   float ndv=max(dot(N,V),0.001);
   vec3 R=reflect(-V,N);
-  vec3 env=sampleEnv(R);
+  // Wet asphalt stretches skyline/streetlamp reflections vertically toward the camera like real rain tarmac!
+  vec3 Renv=(wetness>0.04)?normalize(vec3(R.x*0.72,max(0.025,R.y*0.56),R.z*0.72)):R;
+  vec3 env=sampleEnv(Renv);
 
   // Ambient sky/ground hemisphere fill
-  vec3 hemi=mix(vec3(0.07,0.09,0.14),vec3(0.18,0.26,0.42),N.y*0.5+0.5);
+  vec3 hemi=mix(vec3(0.075,0.10,0.16),vec3(0.20,0.30,0.48),N.y*0.5+0.5);
   vec3 F0=mix(vec3(0.04),albedo,metal);
-  float fresnel=pow(1.0-ndv,5.0);
+  float omv=1.0-ndv,omv2=omv*omv,fresnel=omv2*omv2*omv;
   vec3 F=F0+(vec3(1.0)-F0)*fresnel;
 
-  vec3 diff=albedo*(1.0-metal)*(hemi+moonCol*ndl*0.85);
-  float specD=ggxSpec(N,V,Lmoon,rough);
-  vec3 spec=F*moonCol*ndl*specD*0.55;
+  vec3 diff=albedo*(1.0-metal)*(hemi+moonCol*ndl*0.90);
+  float specD=(ndl>0.001)?ggxSpec(N,V,Lmoon,rough):0.0;
+  vec3 spec=F*moonCol*ndl*specD*0.62;
 
   // Environment IBL Reflection (strength driven by smoothness + metal + Fresnel)
   float envStr=(1.0-rough)*(1.0-rough);
-  vec3 ibl=env*mix(F,vec3(0.05+0.95*fresnel),clearcoat*0.65)*mix(0.28,1.18,envStr);
-  // Dual-lobe crisp Automotive Clearcoat!
+  vec3 ibl=env*mix(F,vec3(0.06+0.94*fresnel),clearcoat*0.68)*mix(0.32,1.32,envStr);
+  // Dual-lobe crisp Automotive Clearcoat + subtle cool/warm rim highlight so car silhouette pops at night!
   if(clearcoat>0.1){
-    float coatSpec=ggxSpec(N,V,Lmoon,0.055)*0.45;
-    float coatF=0.05+0.95*fresnel;
-    ibl+=env*coatF*clearcoat*0.68+moonCol*ndl*coatSpec*clearcoat;
+    float coatSpec=(ndl>0.001)?ggxSpec(N,V,Lmoon,0.052)*0.52:0.0;
+    float coatF=0.06+0.94*fresnel;
+    vec3 rimCol=mix(vec3(0.18,0.62,0.96),vec3(1.0,0.68,0.38),N.x*0.5+0.5);
+    ibl+=env*coatF*clearcoat*0.84+moonCol*ndl*coatSpec*clearcoat+rimCol*omv2*omv*0.26*clearcoat;
   }
-  // Extra glossy rain-puddle reflection boost on wet asphalt!
+  // Glossy rain-puddle stretched reflection boost on wet asphalt!
   if(wetness>0.04){
-    ibl+=env*(0.05+0.88*pow(1.0-ndv,3.4))*wetness*0.58;
+    ibl+=env*(0.06+0.92*omv2*omv)*wetness*0.74;
   }
 
   vec3 color=diff+spec+ibl+emissive;
 
-  // --- ANALYTICAL REAL-TIME STREETLAMP LIGHTING (0 extra draw calls, casts warm pools on road AND sweeps across car hood!) ---
+  // --- ANALYTICAL REAL-TIME STREETLAMP LIGHTING (0 extra draw calls, casts warm pools + wet streaks!) ---
   float rx=clamp(floor(vW.x/80.0+0.5)*80.0,-160.0,160.0);
   float dxRoad=abs(vW.x-rx);
   float rz=clamp(floor(vW.z/80.0+0.5)*80.0,-160.0,160.0);
@@ -757,35 +759,36 @@ void main(){
   }
   vec3 toLamp=lampPos-vW;
   float lDist=length(toLamp);
-  if(lDist<28.0){
+  if(lDist<30.0){
     vec3 lDir=toLamp/max(lDist,0.001);
-    float cone=smoothstep(0.12,0.68,lDir.y); // Downward cobra luminaire cutoff
-    float atten=cone/(1.0+0.022*lDist*lDist);
     float lNdl=max(dot(N,lDir),0.0);
-    vec3 lampCol=vec3(1.0,0.74,0.40);
-    float lSpec=ggxSpec(N,V,lDir,max(0.08,rough))*mix(0.45,1.35,max(clearcoat,wetness));
-    color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.65);
+    if(lNdl>0.001){
+      float cone=smoothstep(0.10,0.66,lDir.y);
+      float atten=cone/(1.0+0.020*lDist*lDist);
+      vec3 lampCol=vec3(1.0,0.76,0.42);
+      float lSpec=ggxSpec(N,V,lDir,max(0.075,rough))*mix(0.48,1.72,max(clearcoat,wetness));
+      color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*1.02+F*lNdl*lSpec*0.76);
+    }
   }
 
-  // --- DUAL-PROJECTOR XENON HEADLIGHTS (illuminates wet road, curbs, cars & facades up to 72m!) ---
+  // --- DUAL-PROJECTOR XENON HEADLIGHTS (illuminates wet road, curbs, cars & barriers up to 82m!) ---
   vec3 toFrag=vW-uCarPos;
   float hd=length(toFrag);
-  if(hd>0.5&&hd<72.0){
+  if(hd>0.5&&hd<82.0){
     vec3 fDir=toFrag/hd;
     vec3 cFwd=normalize(uCarDir);
     float ang=dot(fDir,cFwd);
-    if(ang>0.76){
-      float cone=smoothstep(0.76,0.955,ang);
-      float atten=(1.0-smoothstep(18.0,72.0,hd))/(1.0+0.032*hd+0.0018*hd*hd);
+    if(ang>0.73){
+      float cone=smoothstep(0.73,0.945,ang);
+      float atten=(1.0-smoothstep(20.0,82.0,hd))/(1.0+0.028*hd+0.0015*hd*hd);
       vec3 cRight=normalize(vec3(-cFwd.z,0.0,cFwd.x));
       float lat=dot(toFrag,cRight);
-      float bL=exp(-pow((lat-0.72)*1.65,2.0));
-      float bR=exp(-pow((lat+0.72)*1.65,2.0));
-      float dual=0.55+0.65*max(bL,bR);
-      vec3 xenon=vec3(0.86,0.94,1.0);
-      float hNdl=max(dot(N,-fDir),0.18);
-      float hSpec=ggxSpec(N,V,-fDir,max(0.10,rough))*(0.35+wetness*1.4);
-      color+=xenon*cone*atten*dual*(albedo*hNdl*0.82+vec3(hSpec)*0.22);
+      float dL=(lat-0.72)*1.55,dR=(lat+0.72)*1.55;
+      float dual=0.58+0.68*max(exp(-dL*dL),exp(-dR*dR));
+      vec3 xenon=vec3(0.86,0.95,1.0);
+      float hNdl=max(dot(N,-fDir),0.20);
+      float hSpec=ggxSpec(N,V,-fDir,max(0.09,rough))*(0.38+wetness*1.65);
+      color+=xenon*cone*atten*dual*(albedo*hNdl*0.92+vec3(hSpec)*0.28);
     }
   }
 
@@ -916,8 +919,8 @@ varying vec2 vUV;
 void main(){
   vec3 c=texture2D(uScene,vUV).rgb;
   float lum=dot(c,vec3(0.2126,0.7152,0.0722));
-  float soft=smoothstep(0.66,1.15,lum);
-  gl_FragColor=vec4(c*soft*1.15,1.0);
+  float soft=smoothstep(0.58,1.08,lum);
+  gl_FragColor=vec4(c*soft*1.20,1.0);
 }`;
 const BLUR_FS=`
 precision mediump float;
@@ -952,10 +955,10 @@ void main(){
     col=texture2D(uScene,vUV).rgb;
   }
   vec3 bloom=texture2D(uBloom,vUV).rgb;
-  col+=bloom*(0.78+uBoost*0.28);
-  // Filmic ACES tone map + gentle contrast & subtle Forza lens vignette
-  col=aces(col*1.06);
-  col*=1.0-r2*(0.34+uBoost*0.16);
+  col+=bloom*(0.84+uBoost*0.30);
+  // Filmic ACES tone map + crisp contrast & subtle Forza lens vignette
+  col=aces(col*1.08);
+  col*=1.0-r2*(0.30+uBoost*0.16);
   gl_FragColor=vec4(col,1.0);
 }`;
 
@@ -965,9 +968,11 @@ void main(){
 class Renderer{
   constructor(canvas,world){
     this.canvas=canvas;this.world=world;
-    const g=this.gl=canvas.getContext('webgl',{alpha:false,antialias:true});
+    this.isMobile=(typeof navigator!=='undefined'&&/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent||''))||(typeof matchMedia!=='undefined'&&matchMedia('(pointer: coarse)').matches);
+    const g=this.gl=canvas.getContext('webgl',{alpha:false,antialias:!this.isMobile,powerPreference:'high-performance',preserveDrawingBuffer:false});
     if(!g)throw Error('WebGL destekli Chrome veya Edge ile aç.');
     this.isRealGL=(typeof g.createTexture==='function'&&typeof g.createFramebuffer==='function'&&typeof document!=='undefined');
+    this.perfTier=this.isMobile?1:2;this.avgFrameMs=16.6;this.perfWarmup=0;this.resScale=1.0;
     this.program=this.programOf(MAIN_VS,MAIN_FS);
     this.att=['P','N','C'].map(n=>g.getAttribLocation(this.program,n));
     this.attUV=g.getAttribLocation(this.program,'UV');
@@ -1065,6 +1070,19 @@ class Renderer{
     box(beaconRed,-0.22,1.26,-0.05,0.26,0.11,0.20,'#ff003b');box(beaconRed,0.22,1.26,-0.05,0.26,0.11,0.20,'#0f2b5c');
     box(beaconBlue,-0.22,1.26,-0.05,0.26,0.11,0.20,'#5c0f1e');box(beaconBlue,0.22,1.26,-0.05,0.26,0.11,0.20,'#0077ff');
     this.policeBeaconRed=this.upload(beaconRed);this.policeBeaconBlue=this.upload(beaconBlue);
+
+    // Lightweight 24-tri distant wheel LOD (cuts ~5,200 tris per distant traffic/rival car on mobile!)
+    const lw=[],lwm=[];
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,b=(i+1)*Math.PI/4,r=.37,ri=.24;
+      const y0=Math.cos(a)*r,z0=Math.sin(a)*r,y1=Math.cos(b)*r,z1=Math.sin(b)*r;
+      const iy0=Math.cos(a)*ri,iz0=Math.sin(a)*ri,iy1=Math.cos(b)*ri,iz1=Math.sin(b)*ri;
+      quad(lw,[-.14,y0,z0],[-.14,y1,z1],[.14,y1,z1],[.14,y0,z0],'#181a1f');
+      tri(lw,[-.14,0,0],[-.14,iy1,iz1],[-.14,iy0,iz0],'#c8d2de',[-1,0,0]);
+      for(let k=0;k<6;k++)lwm.push(MC.RUBBER);
+      for(let k=0;k<3;k++)lwm.push(MC.METAL);
+    }
+    this.lodWheel=this.upload(lw,lwm);
 
     g.enable(g.DEPTH_TEST);
     this.info={version:g.getParameter(g.VERSION),renderer:g.getParameter(g.RENDERER)};
@@ -1214,11 +1232,12 @@ class Renderer{
     this.currentCar={body:this.damageMesh,wheel:this.cleanCar.wheel,lamps:this.cleanCar.lamps,info:this.cleanCar.info,brokenLamps:z.REAR>=62};
   }
 
-  drawVehicle(p,parts,alpha=1,ghost=0){
+  drawVehicle(p,parts,alpha=1,ghost=0,useLodWheel=false){
     this.gl.uniform1f(this.u.uBraking,(p&&p.braking&&!parts.brokenLamps)?1:0);
     const base=model(p,this.baseM),s=parts.info;
     this.draw(parts.body,base,alpha,ghost);
     const a=p.wheelSpin||0,c=Math.cos(a),sn=Math.sin(a),spin=this.spin;
+    const wMesh=(useLodWheel&&this.lodWheel)?this.lodWheel:parts.wheel;
     for(let wi=0;wi<4;wi++){
       const side=wi<2?-1:1,z=wi%2===0?s.front:s.rear;
       // Right-side wheels are mirrored by PI around Y, so negate spin sign so all 4 roll forward synchronously!
@@ -1229,7 +1248,7 @@ class Renderer{
       spin[12]=0;spin[13]=0;spin[14]=0;spin[15]=1;
       const st=z===s.front?(p.steer||0)*.42:0;
       const m=model(at(side*s.track/2,s.radius+.02,z,side===1?Math.PI+st:st));
-      this.draw(parts.wheel,mul(base,mul(m,spin)),alpha,ghost);
+      this.draw(wMesh,mul(base,mul(m,spin)),alpha,ghost);
     }
     // Remastered Blender cars illuminate real sculpted taillight geometry via uBraking; skip legacy flat box overlay
     if(!parts.body.matBuf&&p.braking&&!ghost&&!parts.brokenLamps)this.draw(parts.lamps,base,alpha,0);
@@ -1504,7 +1523,9 @@ class Renderer{
 
   resize(){
     const dpr=typeof devicePixelRatio!=='undefined'?devicePixelRatio:1;
-    const d=Math.max(1,this.quality==='low'?1:this.quality==='high'?Math.min(dpr||1,2):Math.min(dpr||1,1.5));
+    const autoCap=this.isMobile?1.08:1.5;
+    const baseD=this.quality==='low'?1:this.quality==='high'?Math.min(dpr||1,this.isMobile?1.5:2):Math.min(dpr||1,autoCap);
+    const d=Math.max(0.75,baseD*(this.quality==='auto'?this.resScale:1));
     const w=Math.max(1,Math.floor(this.canvas.clientWidth*d)),h=Math.max(1,Math.floor(this.canvas.clientHeight*d));
     if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
     this.gl.viewport(0,0,w,h);
@@ -1591,6 +1612,19 @@ class Renderer{
     g.uniform1f(pu.coSpd,this.reduced?0:speedRatio);
     g.uniform1f(pu.coBoost,this.reduced?0:(boost?1:0));
     g.drawArrays(g.TRIANGLES,0,3);
+    // Lightweight 24-tri distant wheel LOD (cuts ~5,200 tris per distant traffic/rival car on mobile!)
+    const lw=[],lwm=[];
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,b=(i+1)*Math.PI/4,r=.37,ri=.24;
+      const y0=Math.cos(a)*r,z0=Math.sin(a)*r,y1=Math.cos(b)*r,z1=Math.sin(b)*r;
+      const iy0=Math.cos(a)*ri,iz0=Math.sin(a)*ri,iy1=Math.cos(b)*ri,iz1=Math.sin(b)*ri;
+      quad(lw,[-.14,y0,z0],[-.14,y1,z1],[.14,y1,z1],[.14,y0,z0],'#181a1f');
+      tri(lw,[-.14,0,0],[-.14,iy1,iz1],[-.14,iy0,iz0],'#c8d2de',[-1,0,0]);
+      for(let k=0;k<6;k++)lwm.push(MC.RUBBER);
+      for(let k=0;k<3;k++)lwm.push(MC.METAL);
+    }
+    this.lodWheel=this.upload(lw,lwm);
+
     g.enable(g.DEPTH_TEST);
   }
 
@@ -1611,8 +1645,20 @@ class Renderer{
     const projM=perspective(fov*Math.PI/180,aspect,this.projM);
     const vp=mul(projM,viewM,this.vpM);
 
-    // Enable HDR Bloom FBO pipeline on real browsers (direct ACES fallback on 'low' or mockGL)
-    const usePost=this.hasPost&&this.isRealGL&&this.quality!=='low';
+    // Adaptive mobile/GPU performance governor (only adapts in 'auto' while actively driving)
+    if(this.isRealGL&&this.quality==='auto'&&!paused&&!menu&&dt>0.002&&dt<0.095){
+      const ms=dt*1000;
+      this.avgFrameMs=this.avgFrameMs*0.92+ms*0.08;
+      this.perfWarmup++;
+      if(this.perfWarmup>45){
+        if(this.avgFrameMs>26&&this.perfTier>1){this.perfTier=1;this.perfWarmup=0;}
+        else if(this.avgFrameMs>34&&this.perfTier>0){this.perfTier=0;this.resScale=0.84;this.resize();this.perfWarmup=0;}
+        else if(this.avgFrameMs<14.5&&this.perfTier===0){this.perfTier=1;this.resScale=1.0;this.resize();this.perfWarmup=0;}
+        else if(!this.isMobile&&this.avgFrameMs<14.0&&this.perfTier===1){this.perfTier=2;this.perfWarmup=0;}
+      }
+    }
+    // Enable HDR Bloom FBO pipeline on 'high', or desktop 'auto' at perfTier>=2 (mobile 'auto' uses crisp fast Direct ACES!)
+    const usePost=this.hasPost&&this.isRealGL&&(this.quality==='high'||(this.quality==='auto'&&this.perfTier>=2));
     if(usePost){
       this._ensureFBOs(this.canvas.width,this.canvas.height);
       if(this.sceneFBO){g.bindFramebuffer(g.FRAMEBUFFER,this.sceneFBO.fb);g.viewport(0,0,this.sceneFBO.w,this.sceneFBO.h);}
@@ -1635,6 +1681,19 @@ class Renderer{
       g.uniform1f(this.skyU.uToneDirect,usePost?0:1);
     }
     g.drawArrays(g.TRIANGLES,0,3);st.draws++;st.triangles++;
+    // Lightweight 24-tri distant wheel LOD (cuts ~5,200 tris per distant traffic/rival car on mobile!)
+    const lw=[],lwm=[];
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,b=(i+1)*Math.PI/4,r=.37,ri=.24;
+      const y0=Math.cos(a)*r,z0=Math.sin(a)*r,y1=Math.cos(b)*r,z1=Math.sin(b)*r;
+      const iy0=Math.cos(a)*ri,iz0=Math.sin(a)*ri,iy1=Math.cos(b)*ri,iz1=Math.sin(b)*ri;
+      quad(lw,[-.14,y0,z0],[-.14,y1,z1],[.14,y1,z1],[.14,y0,z0],'#181a1f');
+      tri(lw,[-.14,0,0],[-.14,iy1,iz1],[-.14,iy0,iz0],'#c8d2de',[-1,0,0]);
+      for(let k=0;k<6;k++)lwm.push(MC.RUBBER);
+      for(let k=0;k<3;k++)lwm.push(MC.METAL);
+    }
+    this.lodWheel=this.upload(lw,lwm);
+
     g.enable(g.DEPTH_TEST);
 
     // 2. Main Forza PBR Pass
@@ -1713,28 +1772,45 @@ class Renderer{
       this.draw(this.getNeonMesh(p.neonColor),model(at(p.x,C.groundAt(p.x,p.z,isPro,p.y)+.028,p.z,p.yaw||0,p.pitch||0)),.55);
       g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
     }
-    const drawShadow=(st,op)=>{
+    const maxDrawDist=(this.isMobile||this.perfTier===0)?115:155;
+    const lodDist=(this.isMobile||this.perfTier===0)?20:30;
+    const isCarVis=(st)=>{
+      const dx=st.x-this.eye[0],dz=st.z-this.eye[2],d2=dx*dx+dz*dz;
+      if(d2>maxDrawDist*maxDrawDist)return false;
+      if(d2<196)return true;
+      return (dx*BASIS.fx+dz*BASIS.fz)>-Math.sqrt(d2)*0.18;
+    };
+    const drawShadow=(st,op,near=true)=>{
       const gY=C.groundAt(st.x,st.z,isPro,st.y),sy=Math.min(st.y||0,gY),alt=Math.max(0,(st.y||0)-sy);
       const fade=Math.max(0.10,1-alt*0.26);
       const sp=alt<0.25?C.clamp(st.pitch||0,-0.25,0.25):0;
       const sm=model(at(st.x,sy,st.z,st.yaw||0,sp));
       this.draw(this.shadow,sm,op*fade);
-      if(this.isRealGL)this.draw(this.shadowOuter,sm,op*0.42*fade);
+      if(this.isRealGL&&near&&!this.isMobile)this.draw(this.shadowOuter,sm,op*0.42*fade);
     };
-    drawShadow(p,.52);
-    for(const bot of rivals)drawShadow(bot.state||bot,.44);
-    for(const bot of traffic)if(Math.hypot(bot.state.x-p.x,bot.state.z-p.z)<150)drawShadow(bot.state,.38);
+    drawShadow(p,.52,true);
+    for(const bot of rivals){const bs=bot.state||bot;if(isCarVis(bs))drawShadow(bs,.44,Math.hypot(bs.x-p.x,bs.z-p.z)<36);}
+    for(const bot of traffic){if(isCarVis(bot.state))drawShadow(bot.state,.38,Math.hypot(bot.state.x-p.x,bot.state.z-p.z)<32);}
     g.depthMask(true);g.disable(g.BLEND);
 
-    // 5. Vehicles (Blender 5.2 Remastered PBR + Clearcoat + AO + Forged Wheels!)
-    for(const bot of traffic)if(Math.hypot(bot.state.x-p.x,bot.state.z-p.z)<150)this.drawVehicle(bot.state,this.meshFor(bot.spec,bot.color));
-    for(const bot of rivals)this.drawVehicle(bot.state,this.meshFor(bot.spec,bot.color));
+    // 5. Vehicles (Frustum + Distance Culled, Automatic Distant Wheel LOD for 60 FPS mobile!)
+    for(const bot of traffic){
+      if(!isCarVis(bot.state))continue;
+      const dist=Math.hypot(bot.state.x-p.x,bot.state.z-p.z);
+      this.drawVehicle(bot.state,this.meshFor(bot.spec,bot.color),1,0,dist>lodDist);
+    }
+    for(const bot of rivals){
+      const bs=bot.state||bot;
+      if(!isCarVis(bs))continue;
+      const dist=Math.hypot(bs.x-p.x,bs.z-p.z);
+      this.drawVehicle(bs,this.meshFor(bot.spec,bot.color),1,0,dist>lodDist);
+    }
     if(mode==='trial'&&ghost&&Math.hypot(ghost.x-p.x,ghost.z-p.z)>3.5){
       g.enable(g.BLEND);g.depthMask(false);
-      this.drawVehicle(ghost,this.ghostParts,.32,1);
+      this.drawVehicle(ghost,this.ghostParts,.32,1,true);
       g.depthMask(true);g.disable(g.BLEND);
     }
-    this.drawVehicle(p,this.currentCar);
+    this.drawVehicle(p,this.currentCar,1,0,false);
 
     // 6. Volumetric Additive Nitro Plasma Jet & Headlight/Taillight Flares
     if(p.boost){
@@ -1749,7 +1825,7 @@ class Renderer{
     this._drawHeadAndTailFlares(p,rivals,traffic,!!p.braking&&!this.currentCar?.brokenLamps);
 
     // 7. Particles (Tire Smoke, Sparks, Nitro Embers, Speed Streaks)
-    if((speedRatio>.62||p.boost)&&!menu&&!paused&&!this.reduced)this.particles.speedStreaks(this.eye,this.target,p.boost?3:1);
+    if((speedRatio>.62||p.boost)&&!menu&&!paused&&!this.reduced&&this.perfTier>0)this.particles.speedStreaks(this.eye,this.target,p.boost?(this.isMobile?2:3):1);
     if(!menu&&!paused)this.particles.update(dt);
     this.particles.flush(this.eye);
     if(this.particles.count){
