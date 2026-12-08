@@ -220,9 +220,29 @@ function calibrateGyro(){
 function showEventBanner(t,c='#fbbf24'){const b=$('eventBanner');if(!b)return;b.textContent=t;b.style.borderColor=c;b.style.boxShadow=`0 0 35px ${c}, 0 12px 30px rgba(0,0,0,0.8)`;b.hidden=false;if(bannerTimer)clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{b.hidden=true;},1800);}
 function flashScreen(){const o=$('flashOverlay');if(!o)return;o.hidden=false;o.classList.add('active');setTimeout(()=>{o.classList.remove('active');setTimeout(()=>{o.hidden=true;},160);},60);}
 function cycleRadio(){audio.unlock();if(!radio)radio=new F.KiyiRadio(audio.ctx);else if(audio.ctx)radio.setAudioContext(audio.ctx);const st=radio.cycleStation();toast(st.name||'RADYO');}
-function cycleCamera(){if(renderer&&renderer.camera){if(renderer.autoCam){renderer.autoCam=false;const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','false');}const m=renderer.camera.cycleMode();const names=['KAMERA: STANDART TAKİP','KAMERA: YAKIN AKSİYON','KAMERA: KAPUT / 1. ŞAHIS'];toast(names[m]||'KAMERA');}}
-const ENV_ORDER=['morning','tropic','golden','blue'];
-const ENV_LABELS={morning:'🌅 Sabah',tropic:'☀ Tropik',golden:'🌇 Altın',blue:'🌙 Mavi Saat'};
+function cycleCamera(){
+  if(!renderer||!renderer.camera)return;
+  if(renderer.resetCameraDrag)renderer.resetCameraDrag();
+  if(renderer.autoCam){
+    renderer.autoCam=false;
+    renderer.camera.setMode(0);
+    const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','false');
+    toast('🎥 KAMERA: GECE GEÇİT TAKİP');
+    return;
+  }
+  const cur=renderer.camera.mode||0;
+  if(cur===2){
+    renderer.autoCam=true;
+    const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','true');
+    toast('🎥 KAMERA: SİNEMATİK ORBİT (SÜRÜKLEYEREK DÖNDÜR)');
+    return;
+  }
+  const m=renderer.camera.cycleMode();
+  const names=['🎥 KAMERA: GECE GEÇİT TAKİP','🎥 KAMERA: YAKIN AKSİYON','🎥 KAMERA: KAPUT / 1. ŞAHIS'];
+  toast(names[m]||'KAMERA');
+}
+const ENV_ORDER=['underpass','morning','tropic','golden','blue'];
+const ENV_LABELS={underpass:'🌃 Gece Geçit',morning:'🌅 Sabah',tropic:'☀ Tropik',golden:'🌇 Altın',blue:'🌙 Mavi Saat'};
 function setEnvironmentMode(id,silent=false){
   if(!renderer||!renderer.setEnvironment)return;
   const active=renderer.setEnvironment(id);
@@ -858,6 +878,8 @@ function handleCombatEvents(){
 }
 function syncPowerupHUD(){
   const hudEl=$('powerupHud');if(!hudEl)return;
+  const hasAny=combat.slots.some(Boolean);
+  hudEl.hidden=!hasAny&&race?.mode!=='pro_circuit';
   const key=combat.slots.join('|')+'#'+combat.activeSlot;
   if(key!==lastPowerupKey){
     lastPowerupKey=key;
@@ -947,19 +969,16 @@ if(race.mode==='pro_circuit'&&mp){
 $('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='pro_circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · PRO GP PİSTİ':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}const eb=$('eventBanner');$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd||(eb&&!eb.hidden);if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown'){const cdVal=Math.max(1,Math.ceil(race.countdown));$('countdown').textContent=cdVal;if(cdVal!==lastCountdownStep){lastCountdownStep=cdVal;if(progress.data.sound)synth.playCountdown(cdVal,false);}}const mapInterval=(renderer&&renderer.isMobile)?95:55;if(now-lastMapDraw>=mapInterval){lastMapDraw=now;map();}syncPowerupHUD();}
 function gamepad(){let p;try{p=[...(navigator.getGamepads?.()||[])].find(x=>x?.connected&&x.mapping==='standard')}catch{}const zero={throttle:0,brake:0,steer:0,handbrake:false,nitro:false};if(!p){padButtons=[];return zero}const val=i=>p.buttons[i]?.value||0,down=i=>val(i)>.5,rise=i=>down(i)&&!padButtons[i],ids=Object.keys(C.MODES);if(overlay==='menu'){if(rise(14))choose(ids[(ids.indexOf(mode)+ids.length-1)%ids.length]);if(rise(15))choose(ids[(ids.indexOf(mode)+1)%ids.length]);if(rise(0))commands.push('start');if(rise(3))commands.push('garage')}else if((overlay==='garage'||overlay==='goals')&&rise(1))commands.push('menu');else if(rise(9))commands.push('pause');if(!overlay&&rise(8))commands.push('reset');if(!overlay&&rise(2))commands.push('fire_powerup');if(!overlay&&rise(5))commands.push('cycle_powerup');padButtons=p.buttons.map(b=>b.value>.5);const a=p.axes[0]||0,v={throttle:val(7),brake:val(6),steer:Math.abs(a)<.12?0:Math.sign(a)*(Math.abs(a)-.12)/.88,handbrake:down(0),nitro:down(1)};if(padNeutral){if(v.throttle<.05&&v.brake<.05&&Math.abs(v.steer)<.05&&!v.handbrake&&!v.nitro)padNeutral=false;return zero}return v}
 function sample(){const p=gamepad(),t=new Set(touches.values()),has=(...k)=>k.some(x=>keys.has(x));const btnSteer=(t.has('right')||has('KeyD','ArrowRight')?1:0)-(t.has('left')||has('KeyA','ArrowLeft')?1:0);const brake=Math.max(p.brake,t.has('brake')||has('KeyS','ArrowDown')?1:0);let throttle=Math.max(p.throttle,t.has('throttle')||has('KeyW','ArrowUp')?1:0);if(progress.data.settings?.autoGas&&brake<=0)throttle=1;const touchOrKeySteer=joySteer+btnSteer;const effSteer=(gyroEnabled&&Math.abs(touchOrKeySteer)<0.05&&Math.abs(p.steer)<0.05)?gyroSteer:(p.steer+touchOrKeySteer);return{throttle,brake,steer:C.clamp(effSteer,-1,1),handbrake:p.handbrake||t.has('handbrake')||has('Space'),nitro:p.nitro||t.has('nitro')||has('ShiftLeft','ShiftRight')}}
-window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(e.code==='KeyT'&&!overlay&&!e.repeat){e.preventDefault();const cur=renderer?.envId||'tropic';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);return}if(e.code==='KeyO'&&!overlay&&!e.repeat){e.preventDefault();toggleOrbitCam();return}if((e.code==='KeyE'||e.code==='KeyF')&&!overlay&&!e.repeat){e.preventDefault();commands.push('fire_powerup');return}if(e.code==='KeyQ'&&!overlay&&!e.repeat){e.preventDefault();commands.push('cycle_powerup');return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();gyroZero=null;gyroSteer=0;pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(e.code==='KeyT'&&!overlay&&!e.repeat){e.preventDefault();const cur=renderer?.envId||'underpass';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);return}if(e.code==='KeyO'&&!overlay&&!e.repeat){e.preventDefault();toggleOrbitCam();return}if((e.code==='KeyE'||e.code==='KeyF')&&!overlay&&!e.repeat){e.preventDefault();commands.push('fire_powerup');return}if(e.code==='KeyQ'&&!overlay&&!e.repeat){e.preventDefault();commands.push('cycle_powerup');return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();gyroZero=null;gyroSteer=0;pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
 for(const b of document.querySelectorAll('[data-input]')){b.addEventListener('pointerdown',e=>{if(overlay)return;e.preventDefault();audio.unlock();try{b.setPointerCapture(e.pointerId);}catch{}touches.set(e.pointerId,b.dataset.input);b.dataset.active='true';if(navigator.vibrate)try{navigator.vibrate(10);}catch{}haptic({duration:12,strong:0.15,weak:0.1});});for(const name of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>{touches.delete(e.pointerId);b.dataset.active=String([...touches.values()].includes(b.dataset.input))})}
 const joyZone=$('joystickZone'),joyBase=$('joyBase'),joyStick=$('joyStick');
 if(joyZone&&joyBase&&joyStick){
   function moveJoy(cx,cy){
     const r=joyBase.getBoundingClientRect();
     const bx=r.left+r.width/2,by=r.top+r.height/2;
-    const maxR=r.width/2-10;
+    const maxR=r.width/2-12;
     const dx=cx-bx,dy=cy-by;
-    const dist=Math.hypot(dx,dy);
-    const clamped=Math.min(dist,maxR);
-    const ang=Math.atan2(dy,dx);
-    const mx=Math.cos(ang)*clamped,my=Math.sin(ang)*clamped;
+    const mx=C.clamp(dx,-maxR,maxR),my=C.clamp(dy,-12,12);
     joyStick.style.transform=`translate(${mx}px,${my}px)`;
     const nx=mx/maxR;
     joySteer=Math.abs(nx)<0.08?0:Math.sign(nx)*(Math.abs(nx)-0.08)/0.92;
@@ -997,6 +1016,38 @@ if(joyZone&&joyBase&&joyStick){
   joyZone.addEventListener('lostpointercapture',stopJoy);
   window.addEventListener('pointerup',stopJoy);
   window.addEventListener('pointercancel',stopJoy);
+}
+// 1-Finger Touch / Mouse Drag Free Camera directly on 3D canvas (swipe anywhere to orbit car, double-tap to center!)
+const worldCanvas=$('world');
+if(worldCanvas){
+  let camPtr=null,camLastX=0,camLastY=0,lastTapTime=0,camMoved=0;
+  worldCanvas.addEventListener('pointerdown',e=>{
+    if(overlay||e.button>0||touches.has(e.pointerId)||e.pointerId===joyTouchId)return;
+    camPtr=e.pointerId;camLastX=e.clientX;camLastY=e.clientY;camMoved=0;
+    try{worldCanvas.setPointerCapture(e.pointerId);}catch{}
+  });
+  worldCanvas.addEventListener('pointermove',e=>{
+    if(camPtr===null||e.pointerId!==camPtr||overlay||!renderer)return;
+    const dx=e.clientX-camLastX,dy=e.clientY-camLastY;
+    camLastX=e.clientX;camLastY=e.clientY;camMoved+=Math.hypot(dx,dy);
+    if(camMoved>4&&renderer.dragCamera)renderer.dragCamera(dx,dy);
+  });
+  const endCamDrag=e=>{
+    if(camPtr===null||e.pointerId!==camPtr)return;
+    camPtr=null;
+    if(renderer&&renderer.endCameraDrag)renderer.endCameraDrag();
+    if(camMoved<8){
+      const now=performance.now();
+      if(now-lastTapTime<320&&renderer&&renderer.resetCameraDrag){
+        renderer.resetCameraDrag();
+        toast('🎥 Kamera ortalandı');
+      }
+      lastTapTime=now;
+    }
+  };
+  worldCanvas.addEventListener('pointerup',endCamDrag);
+  worldCanvas.addEventListener('pointercancel',endCamDrag);
+  worldCanvas.addEventListener('lostpointercapture',endCamDrag);
 }
 const CORE_PILLARS=[
   {id:'circuit',num:'01',icon:'🏆',title:'PİST YARIŞI (KARİYER)',sub:'Bölge şampiyonluğu. 3 AI rakip, podyum ve nakit ödül.',pr:320},
@@ -1084,8 +1135,14 @@ if($('gyroBtn'))$('gyroBtn').onclick=()=>{setGyroMode(!gyroEnabled);};
 if($('gyroHudBar'))$('gyroHudBar').onclick=calibrateGyro;
 if($('firePowerupBtn'))$('firePowerupBtn').onclick=e=>{e.stopPropagation();fireActivePowerup();};
 document.querySelectorAll('[data-env]').forEach(btn=>{btn.onclick=e=>{e.stopPropagation();setEnvironmentMode(btn.dataset.env);};});
-if($('envCycleMobile'))$('envCycleMobile').onclick=e=>{e.stopPropagation();const cur=renderer?.envId||'tropic';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);};
+if($('envCycleMobile'))$('envCycleMobile').onclick=e=>{e.stopPropagation();const cur=renderer?.envId||'underpass';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);};
 if($('orbitCamBtn'))$('orbitCamBtn').onclick=e=>{e.stopPropagation();toggleOrbitCam();};
+if($('mpQuickPlayBtn'))$('mpQuickPlayBtn').onclick=()=>{
+  choose('pro_circuit');
+  const mpEl=$('mpPanel');
+  if(mpEl){mpEl.hidden=false;mpEl.scrollIntoView({behavior:'smooth',block:'center'});}
+  toast('🌐 1v1 Oda hazır! WhatsApp veya link ile arkadaşını davet et.');
+};
 document.querySelectorAll('.pu-slot').forEach(btn=>{
   btn.onclick=e=>{
     e.stopPropagation();

@@ -64,30 +64,30 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
 .drift-bar{height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#f59e0b);transition:width .05s linear}
 .drift-status{font-size:13px;font-weight:800;letter-spacing:.08em;color:#f8fafc;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 
-/* Modern Minimalist HUD & Virtual Joystick Styles */
+/* Ultra-Clean Minimalist 2-3 Thumb Mobile Cockpit (Midnight Underpass Edition) */
 .controls{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:80;display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
-.joy-zone{pointer-events:auto;width:116px;height:116px;position:relative;touch-action:none;user-select:none}
-.joy-base{width:110px;height:110px;position:absolute;bottom:0;left:0;border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.15) 0%,rgba(15,23,42,.75) 100%);border:2px solid rgba(56,189,248,.4);box-shadow:0 0 20px rgba(14,165,233,.25),inset 0 0 16px rgba(0,0,0,.6);display:flex;overflow:hidden;backdrop-filter:blur(8px)}
-.joy-btn{flex:1;height:100%;background:transparent;border:none;color:rgba(186,230,253,.7);font-size:20px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;min-width:44px;min-height:44px;padding:0;transition:background .15s ease,color .15s ease,text-shadow .15s ease,box-shadow .15s ease}
-.joy-btn small{font-size:10px;font-weight:700;margin-top:2px;letter-spacing:.04em}
-.joy-btn.left{border-right:1px solid rgba(56,189,248,.2)}
-.joy-btn:active,.joy-btn[data-active="true"]{background:radial-gradient(circle,rgba(56,189,248,.35) 0%,rgba(14,165,233,.15) 100%);color:#38bdf8;text-shadow:0 0 12px #38bdf8,0 0 24px rgba(56,189,248,.8);box-shadow:inset 0 0 18px rgba(56,189,248,.4)}
-.joy-stick{position:absolute;top:50%;left:50%;width:48px;height:48px;margin-top:-24px;margin-left:-24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#38bdf8 0%,#0284c7 70%,#0369a1 100%);border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 14px rgba(0,0,0,.6),0 0 16px rgba(56,189,248,.7);pointer-events:none;transform:translate(0,0);transition:transform .08s ease-out;z-index:5}
-.joy-zone.active .joy-stick{transition:none;box-shadow:0 4px 18px rgba(0,0,0,.8),0 0 26px rgba(56,189,248,1)}
+.joy-zone{pointer-events:auto;width:124px;height:62px;position:relative;touch-action:none;user-select:none}
+.joy-base{width:124px;height:58px;position:absolute;bottom:0;left:0;border-radius:999px;background:rgba(10,16,24,.56);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;overflow:hidden;backdrop-filter:blur(14px)}
+.joy-btn{flex:1;height:100%;background:transparent;border:none;color:rgba(241,245,249,.86);font-size:22px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;min-width:52px;min-height:48px;padding:0;transition:background .12s ease,color .12s ease}
+.joy-btn small{font-size:9px;font-weight:700;margin-top:0;letter-spacing:.08em;opacity:.62}
+.joy-btn.left{border-right:1px solid rgba(255,255,255,.12)}
+.joy-btn:active,.joy-btn[data-active="true"]{background:rgba(255,255,255,.18);color:#fff}
+.joy-stick{position:absolute;top:50%;left:50%;width:14px;height:14px;margin-top:-7px;margin-left:-7px;border-radius:50%;background:rgba(255,255,255,.78);box-shadow:0 0 10px rgba(255,255,255,.55);pointer-events:none;transform:translate(0,0);transition:transform .08s ease-out;z-index:5;opacity:0}
+.joy-zone.active .joy-stick{transition:none;opacity:.85}
 .pedal-zone{pointer-events:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.pedal-aux-row{display:flex;gap:10px;align-items:flex-end;justify-content:flex-end;padding-right:2px}
-.pedal-main-row{display:flex;gap:10px;align-items:flex-end;justify-content:flex-end}
-.drive{touch-action:none;user-select:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.3);border-radius:14px;background:rgba(15,30,38,.75);color:#f8fafc;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.5);padding:0;transition:transform .1s ease,box-shadow .1s ease,background .1s ease}
-.drive:active,.drive[data-active="true"]{transform:scale(.96) translateY(2px)}
-.drive small{font-size:11px;font-weight:800;letter-spacing:.04em;margin-top:2px}
-.drive.gas{width:66px;height:92px;border-radius:18px;background:linear-gradient(180deg,rgba(245,158,11,.95),rgba(217,119,6,.95));border:2px solid rgba(251,191,36,.9);color:#0b1320;font-size:26px;font-weight:900;box-shadow:0 6px 20px rgba(245,158,11,.45),0 0 14px rgba(245,158,11,.2)}
-.drive.gas:active,.drive.gas[data-active="true"]{background:linear-gradient(180deg,#fef08a,#f59e0b);box-shadow:0 2px 10px rgba(245,158,11,.7),0 0 24px rgba(251,191,36,.8)}
-.drive.brake{width:54px;height:68px;border-radius:14px;background:rgba(239,68,68,.25);border:1.5px solid rgba(239,68,68,.55);color:#fca5a5;font-size:22px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-.drive.brake:active,.drive.brake[data-active="true"]{background:rgba(239,68,68,.6);color:#fff;border-color:#ef4444;box-shadow:0 0 20px rgba(239,68,68,.7)}
-.drive.aux.nitro{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,rgba(6,182,212,.45),rgba(37,99,235,.45));border:2px solid rgba(56,189,248,.75);color:#38bdf8;font-size:20px;font-weight:900;box-shadow:0 0 16px rgba(6,182,212,.4);transform:translateY(-2px) rotate(4deg)}
-.drive.aux.nitro:active,.drive.aux.nitro[data-active="true"]{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;box-shadow:0 0 26px rgba(6,182,212,.85);transform:translateY(-2px) scale(.96)}
-.drive.aux.drift{width:50px;height:50px;border-radius:50%;background:rgba(100,116,139,.28);border:1.5px solid rgba(148,163,184,.45);color:#e2e8f0;font-size:18px;font-weight:800;transform:translateY(4px) rotate(-6deg)}
-.drive.aux.drift:active,.drive.aux.drift[data-active="true"]{background:rgba(148,163,184,.6);color:#fff;border-color:#f1f5f9;box-shadow:0 0 18px rgba(241,245,249,.6);transform:translateY(4px) scale(.96)}
+.pedal-aux-row{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.pedal-main-row{display:flex;gap:8px;align-items:flex-end;justify-content:flex-end}
+.drive{touch-action:none;user-select:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(10,16,24,.56);color:#f8fafc;backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(0,0,0,.42);padding:0;transition:transform .1s ease,background .12s ease,opacity .12s ease}
+.drive:active,.drive[data-active="true"]{transform:scale(.95) translateY(1px)}
+.drive small{font-size:9.5px;font-weight:800;letter-spacing:.06em;margin-top:1px}
+.drive.gas{width:64px;height:78px;border-radius:20px;background:linear-gradient(180deg,rgba(245,180,82,.88),rgba(217,130,36,.88));border:1.5px solid rgba(254,240,138,.65);color:#0a111a;font-size:22px;font-weight:900;box-shadow:0 6px 22px rgba(245,158,11,.32)}
+.drive.gas:active,.drive.gas[data-active="true"]{background:linear-gradient(180deg,#fef08a,#f59e0b);box-shadow:0 0 24px rgba(251,191,36,.75)}
+.drive.brake{width:54px;height:60px;border-radius:16px;background:rgba(15,20,28,.62);border:1px solid rgba(248,113,113,.38);color:#fca5a5;font-size:18px;font-weight:900}
+.drive.brake:active,.drive.brake[data-active="true"]{background:rgba(220,38,38,.62);color:#fff;border-color:#f87171}
+.drive.aux.nitro{width:46px;height:46px;border-radius:50%;background:rgba(10,22,36,.52);border:1px solid rgba(56,189,248,.42);color:#bae6fd;font-size:15px;font-weight:800;opacity:.62}
+.drive.aux.nitro:active,.drive.aux.nitro[data-active="true"]{background:rgba(14,165,233,.82);color:#fff;opacity:1;box-shadow:0 0 18px rgba(56,189,248,.75)}
+.drive.aux.drift{width:46px;height:46px;border-radius:50%;background:rgba(10,16,24,.48);border:1px solid rgba(255,255,255,.18);color:#cbd5e1;font-size:14px;font-weight:800;opacity:.52}
+.drive.aux.drift:active,.drive.aux.drift[data-active="true"]{background:rgba(255,255,255,.26);color:#fff;opacity:1;border-color:#fff}
 
 /* Refined HALCYON-Inspired Luxury Minimalist Glass HUD */
 .top{position:absolute;top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;z-index:25;pointer-events:none}
@@ -95,8 +95,9 @@ body[data-impact="overlay"] #world{filter:grayscale(.5) saturate(.55)}
 .district small{font-size:10px;letter-spacing:.12em;color:rgba(226,232,240,.72);font-weight:700}
 .district strong{font-size:13.5px;color:#fff;font-weight:800;letter-spacing:.04em}
 .hud-actions{display:flex;gap:6px;align-items:center;pointer-events:auto;margin-right:88px}
-body[data-driving="true"] .hud-actions{margin-right:0}
+body[data-driving="true"] .hud-actions{margin-right:0!important}
 body[data-driving="true"] .admin-btn{display:none!important}
+@media(pointer:fine) and (min-width:900px){#gyroBtn{display:none}}
 .icon{width:34px;height:34px;border-radius:50%;background:rgba(10,18,28,.56);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;color:#f8fafc;font-size:14px;padding:0;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .icon:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.55)}
 
@@ -147,6 +148,7 @@ body[data-driving="true"] .admin-btn{display:none!important}
 @media(pointer:coarse),(max-width:700px){
   body[data-driving=true] .controls{display:flex}
   .hint{display:none!important}
+  #radioBtn,#quickRestartBtn,#sound,#full{display:none!important}
   .map-wrap{left:14px;bottom:132px}
   .map-circle{width:82px;height:82px}
   .speed{right:14px;bottom:132px;min-width:112px;padding:6px 10px}
@@ -203,16 +205,16 @@ body[data-driving="true"] .admin-btn{display:none!important}
   .bar{height:3px;margin-top:4px}
   .nitro-label{font-size:9px;margin-top:2px}
   .controls{bottom:max(8px,env(safe-area-inset-bottom));left:12px;right:12px}
-  .joy-zone{width:96px;height:96px}
-  .joy-base{width:92px;height:92px}
-  .joy-stick{width:38px;height:38px;margin-top:-19px;margin-left:-19px}
+  .joy-zone{width:112px;height:54px}
+  .joy-base{width:112px;height:52px}
+  .joy-btn{min-width:48px;min-height:46px;font-size:19px}
   .pedal-zone{gap:6px}
-  .pedal-aux-row{gap:8px;margin-bottom:4px}
-  .pedal-main-row{gap:8px}
-  .drive.gas{width:58px;height:78px}
-  .drive.brake{width:50px;height:60px}
-  .drive.aux.nitro{width:48px;height:48px}
-  .drive.aux.drift{width:48px;height:48px}
+  .pedal-aux-row{gap:6px}
+  .pedal-main-row{gap:7px}
+  .drive.gas{width:58px;height:68px}
+  .drive.brake{width:50px;height:54px}
+  .drive.aux.nitro{width:44px;height:44px}
+  .drive.aux.drift{width:44px;height:44px}
   .drift-hud{top:48px;right:120px}
 }
 
@@ -331,10 +333,11 @@ body[data-driving="true"] .admin-btn{display:none!important}
 .mp-actions-row{display:flex;gap:6px;flex-wrap:nowrap}
 .mp-share-btn{flex:1;min-width:0;min-height:42px;padding:8px 6px;font-size:11px;font-weight:800;border-radius:10px;cursor:pointer;background:rgba(56,189,248,.15);border:1px solid #38bdf8;color:#38bdf8;transition:all .2s ease;white-space:nowrap}
 .mp-share-btn:hover{background:#38bdf8;color:#0b1320;box-shadow:0 0 15px rgba(56,189,248,.5)}
-.gyro-wrap{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 158px);z-index:25;display:flex;align-items:center;gap:6px;pointer-events:none}
-.gyro-toggle-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:rgba(8,20,32,.78);border:1.5px solid rgba(148,163,184,.42);color:#cbd5e1;font-size:11px;font-weight:900;letter-spacing:.05em;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.gyro-toggle-pill.gyro-on{border-color:#38bdf8;background:rgba(14,52,78,.9);color:#e0f2fe;box-shadow:0 0 14px rgba(56,189,248,.48)}
-.gyro-hud{display:flex;flex-direction:column;gap:4px;padding:6px 10px;border-radius:12px;background:rgba(8,20,32,.86);border:1.5px solid rgba(56,189,248,.55);box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(8px);pointer-events:auto;cursor:pointer;min-width:128px}
+.gyro-wrap{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(94px,calc(env(safe-area-inset-top) + 84px));bottom:auto;z-index:25;display:flex;align-items:center;gap:6px;pointer-events:none}
+.gyro-hud{display:flex;flex-direction:column;gap:4px;padding:5px 10px;border-radius:12px;background:rgba(10,16,24,.78);border:1px solid rgba(56,189,248,.5);box-shadow:0 6px 20px rgba(0,0,0,.45);backdrop-filter:blur(10px);pointer-events:auto;cursor:pointer;min-width:112px}
+.icon.gyro-on{border-color:#38bdf8;background:rgba(14,52,78,.9);color:#e0f2fe;box-shadow:0 0 12px rgba(56,189,248,.48)}
+.mp-quick-btn{background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(37,99,235,.22));border-color:#38bdf8;color:#e0f2fe;font-size:14px;padding:12px 14px;white-space:nowrap}
+.mp-quick-btn:hover{background:#38bdf8;color:#081520}
 .gyro-hud[hidden]{display:none}
 .gyro-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:.06em;color:#7dd3fc}
 .gyro-head b{color:#fbbf24;font-size:9.5px}
@@ -394,7 +397,7 @@ body[data-driving="true"] .admin-btn{display:none!important}
   .env-dock .env-pill:not(.env-cycle-mobile),.env-dock .env-sep{display:none}
   .env-dock .env-cycle-mobile{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;min-height:26px!important;font-size:10px;line-height:1.1;background:rgba(255,255,255,.16);color:#fff}
   .drift-hud{top:214px;right:12px}
-  .toast{top:100px;font-size:11px;padding:4px 12px}
+  .toast{top:194px;font-size:11px;padding:4px 12px}
   .pu-hud{left:auto;right:10px;transform:none;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 160px);padding:4px 6px;gap:5px;border-radius:14px}
   .pu-slots{gap:4px}
   .pu-slot{width:44px;height:44px;border-radius:10px}
@@ -481,21 +484,18 @@ body[data-driving="true"] .admin-btn{display:none!important}
     <div id="driftBar" class="drift-bar"></div>
   </div>
   <div id="driftStatus" class="drift-status">İYİ AÇI</div>
-</div><div id="bossHUD" class="boss-hud-tag" hidden><div class="boss-hud-inner"><span class="boss-crown">👑</span><div class="boss-meta"><small>BÖLGE LİDERİ</small><strong id="bossNameHUD">LİDER: DEMİR</strong></div></div></div><div class="top"><div class="district"><small>KIYI / SEKTÖR <span id="sector">02</span></small><strong id="district">BAKIR HAT</strong></div><div class="hud-actions"><button id="radioBtn" class="icon" aria-label="Radyo istasyonu">📻</button><button id="cameraBtn" class="icon" aria-label="Kamera açısı">🎥</button><button id="quickRestartBtn" class="icon" aria-label="Hızlı Yeniden Başlat" title="Hızlı Yeniden Başlat (R)">↺</button><button id="sound" class="icon" aria-label="Sesi aç veya kapat">♪</button><button id="full" class="icon" aria-label="Tam ekran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button id="pauseOpen" class="icon" aria-label="Duraklat">Ⅱ</button></div></div><div id="envDock" class="env-dock" role="group" aria-label="Atmosfer ve Kamera"><button type="button" class="env-pill" data-env="morning" aria-pressed="false">Sabah</button><button type="button" class="env-pill" data-env="tropic" aria-pressed="true">Tropik</button><button type="button" class="env-pill" data-env="golden" aria-pressed="false">Altın</button><button type="button" class="env-pill" data-env="blue" aria-pressed="false">Mavi Saat</button><i class="env-sep" aria-hidden="true"></i><button type="button" id="orbitCamBtn" class="env-pill" aria-pressed="false" title="Sinematik Orbit Kamera (O)">Orbit</button><button type="button" id="envCycleMobile" class="env-pill env-cycle-mobile" aria-label="Atmosfer değiştir">☀ Tropik</button></div><div id="racePanel" class="race-panel"><small id="raceTitle">SERBEST GEZİNTİ</small><div id="timer">ŞEHİR SENİN</div><div id="detail">0 KREDİ · 3 BÖLGE</div><div id="position" hidden></div><div id="mpGap" class="mp-gap-tag" hidden><span id="mpGapIcon">⚡</span><span id="mpGapText">FARK: +0 m</span></div></div><div id="threatAlert" class="threat-alert" hidden>⚠️ FÜZE GELİYOR! · KALKAN / ŞOK / MAYIN</div><div id="route" class="route" hidden><b id="arrow">↑</b><span id="distance">60 m</span><small>SONRAKİ KAPI</small></div><div class="map-wrap"><div class="map-circle"><canvas id="map" width="356" height="356" aria-label="Şehir, rota, araç ve rozet haritası"></canvas></div><div id="mapLabel">ROZET 0 / 12</div></div><div class="speed"><div id="damageText" class="damage-status">TEMİZ · 0%</div><div class="speed-row"><output id="speed">000</output><div class="speed-unit"><span id="gear">N</span><span>KM/H</span></div></div><div class="bar"><div id="nitroFill"></div></div><div class="nitro-label"><span id="nitroState">NİTRO</span><span id="nitroText">100%</span></div></div><div id="shieldPill" class="shield-pill" hidden>🛡 KALKAN AKTİF · 5.0s</div><div id="powerupHud" class="pu-hud" aria-label="Blur Güç Slotları"><div class="pu-slots"><button type="button" class="pu-slot" data-slot="0" aria-label="Slot 1"><span class="pu-idx">1</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="1" aria-label="Slot 2"><span class="pu-idx">2</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="2" aria-label="Slot 3"><span class="pu-idx">3</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button></div><button type="button" id="firePowerupBtn" class="pu-fire-btn" aria-label="Aktif gücü ateşle"><b>BOŞ</b><small>E / Q</small></button></div><div class="hint">WASD sür · SPACE drift · SHIFT nitro<br>E güç · Q slot · T hava/saat · O orbit</div></div>
+</div><div id="bossHUD" class="boss-hud-tag" hidden><div class="boss-hud-inner"><span class="boss-crown">👑</span><div class="boss-meta"><small>BÖLGE LİDERİ</small><strong id="bossNameHUD">LİDER: DEMİR</strong></div></div></div><div class="top"><div class="district"><small>KIYI / SEKTÖR <span id="sector">02</span></small><strong id="district">BAKIR HAT</strong></div><div class="hud-actions"><button id="gyroBtn" type="button" class="icon" aria-pressed="false" aria-label="Jiroskop direksiyon modu" title="Jiroskop Direksiyon">🧭</button><button id="radioBtn" class="icon" aria-label="Radyo istasyonu">📻</button><button id="cameraBtn" class="icon" aria-label="Kamera açısı">🎥</button><button id="quickRestartBtn" class="icon" aria-label="Hızlı Yeniden Başlat" title="Hızlı Yeniden Başlat (R)">↺</button><button id="sound" class="icon" aria-label="Sesi aç veya kapat">♪</button><button id="full" class="icon" aria-label="Tam ekran"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button id="pauseOpen" class="icon" aria-label="Duraklat">Ⅱ</button></div></div><div id="envDock" class="env-dock" role="group" aria-label="Atmosfer ve Kamera"><button type="button" class="env-pill is-active" data-env="underpass" aria-pressed="true">Gece Geçit</button><button type="button" class="env-pill" data-env="morning" aria-pressed="false">Sabah</button><button type="button" class="env-pill" data-env="tropic" aria-pressed="false">Tropik</button><button type="button" class="env-pill" data-env="golden" aria-pressed="false">Altın</button><button type="button" class="env-pill" data-env="blue" aria-pressed="false">Mavi Saat</button><i class="env-sep" aria-hidden="true"></i><button type="button" id="orbitCamBtn" class="env-pill" aria-pressed="false" title="Sinematik Orbit Kamera (O)">Orbit</button><button type="button" id="envCycleMobile" class="env-pill env-cycle-mobile" aria-label="Atmosfer değiştir">🌃 Gece Geçit</button></div><div id="racePanel" class="race-panel"><small id="raceTitle">SERBEST GEZİNTİ</small><div id="timer">ŞEHİR SENİN</div><div id="detail">0 KREDİ · 3 BÖLGE</div><div id="position" hidden></div><div id="mpGap" class="mp-gap-tag" hidden><span id="mpGapIcon">⚡</span><span id="mpGapText">FARK: +0 m</span></div></div><div id="threatAlert" class="threat-alert" hidden>⚠️ FÜZE GELİYOR! · KALKAN / ŞOK / MAYIN</div><div id="route" class="route" hidden><b id="arrow">↑</b><span id="distance">60 m</span><small>SONRAKİ KAPI</small></div><div class="map-wrap"><div class="map-circle"><canvas id="map" width="356" height="356" aria-label="Şehir, rota, araç ve rozet haritası"></canvas></div><div id="mapLabel">ROZET 0 / 12</div></div><div class="speed"><div id="damageText" class="damage-status">TEMİZ · 0%</div><div class="speed-row"><output id="speed">000</output><div class="speed-unit"><span id="gear">N</span><span>KM/H</span></div></div><div class="bar"><div id="nitroFill"></div></div><div class="nitro-label"><span id="nitroState">NİTRO</span><span id="nitroText">100%</span></div></div><div id="shieldPill" class="shield-pill" hidden>🛡 KALKAN AKTİF · 5.0s</div><div id="powerupHud" class="pu-hud" hidden aria-label="Blur Güç Slotları"><div class="pu-slots"><button type="button" class="pu-slot" data-slot="0" aria-label="Slot 1"><span class="pu-idx">1</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="1" aria-label="Slot 2"><span class="pu-idx">2</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button><button type="button" class="pu-slot" data-slot="2" aria-label="Slot 3"><span class="pu-idx">3</span><span class="pu-ico">·</span><span class="pu-lbl">BOŞ</span></button></div><button type="button" id="firePowerupBtn" class="pu-fire-btn" aria-label="Aktif gücü ateşle"><b>BOŞ</b><small>E / Q</small></button></div><div class="hint">WASD sür · Ekranda sürükle: serbest kamera · C açı<br>SPACE drift · SHIFT nitro · T atmosfer · O orbit</div></div>
 <div id="controls" class="controls" hidden>
-  <div class="gyro-wrap"><button id="gyroBtn" type="button" class="gyro-toggle-pill" aria-pressed="false" aria-label="Jiroskop direksiyon modu">🧭 JİRO</button><button id="gyroHudBar" type="button" class="gyro-hud" hidden aria-label="Jiroskop merkezini sıfırla"><div class="gyro-head"><span>EĞİM</span><b>SIFIRLA</b></div><div class="gyro-track"><i class="gyro-center"></i><i id="gyroThumb" class="gyro-thumb"></i></div></button></div>
+  <div class="gyro-wrap"><button id="gyroHudBar" type="button" class="gyro-hud" hidden aria-label="Jiroskop merkezini sıfırla"><div class="gyro-head"><span>EĞİM</span><b>SIFIRLA</b></div><div class="gyro-track"><i class="gyro-center"></i><i id="gyroThumb" class="gyro-thumb"></i></div></button></div>
   <div id="joystickZone" class="joy-zone">
     <div id="joyBase" class="joy-base">
-      <button class="drive joy-btn left" data-input="left" aria-label="Sola dön">←<small>SOL</small></button>
-      <button class="drive joy-btn right" data-input="right" aria-label="Sağa dön">→<small>SAĞ</small></button>
+      <button class="drive joy-btn left" data-input="left" aria-label="Sola dön">‹<small>SOL</small></button>
+      <button class="drive joy-btn right" data-input="right" aria-label="Sağa dön">›<small>SAĞ</small></button>
       <div id="joyStick" class="joy-stick"></div>
     </div>
   </div>
   <div class="pedal-zone">
     <div class="pedal-aux-row">
-      <button class="drive aux radio-btn" id="mobileRadioBtn" aria-label="Radyo">📻<small>FM</small></button>
-      <button class="drive aux cam-btn" id="mobileCamBtn" aria-label="Kamera">🎥<small>CAM</small></button>
-      <button class="drive aux" id="mobileRestartBtn" style="width:46px;height:46px;border-radius:50%;background:rgba(15,23,42,.7);border:1.5px solid rgba(148,163,184,.4);color:#bae6fd;font-size:16px;font-weight:800;" aria-label="Yeniden Başlat">↺<small>RST</small></button>
       <button class="drive aux drift" data-input="handbrake" aria-label="El freni">〰<small>EL</small></button>
       <button class="drive aux nitro" data-input="nitro" aria-label="Nitro">ϟ<small>N₂O</small></button>
     </div>
@@ -505,7 +505,7 @@ body[data-driving="true"] .admin-btn{display:none!important}
     </div>
   </div>
 </div><div id="countdown" class="countdown" hidden>3</div><div id="toast" class="toast" role="status" hidden></div>
-<section id="menu" class="overlay menu" aria-label="Ana menü"><div class="menu-inner"><div class="driver-profile"><div class="driver-badge"><span class="driver-level-tag" id="driverLevelTag">LVL 1</span><span class="driver-title" id="driverTitle">SOKAK ÇAYLAĞI</span></div><div class="driver-xp-wrap"><div class="driver-xp-bar" id="driverXpBar" style="width:0%"></div></div></div><div class="eyebrow">AÇIK ŞEHİR / ARCADE YARIŞ</div><h1>KIYI <span class="edition">02</span></h1><p class="tagline">Bir şehir. Kendi rotan.</p><div class="career-wrap"><div class="career-header"><span class="career-title">KARİYER BÖLGELERİ</span><button id="bossDuelBtn" class="boss-duel-toggle" aria-pressed="false" type="button"><span class="boss-duel-icon">⚡</span><span id="bossDuelLabel">BOSS DÜELLOSU</span></button></div><div id="chapterGrid" class="chapter-grid" role="radiogroup" aria-label="Kariyer Bölgeleri"></div></div><div class="next-goal-card" id="menuNextGoalCard"><div class="next-goal-header"><span class="next-goal-badge">🎯 SIRADAKİ HEDEF</span><span class="next-goal-sub" id="menuNextGoalSub">BÖLÜM 1: KIZIL LİMAN</span></div><div class="next-goal-title" id="menuNextGoalTitle">⚔️ DEMİR DÜELLOSU</div><p class="next-goal-desc" id="menuNextGoalDesc">Kızıl Liman rıhtımında Demir'e meydan oku ve Bakır Hat vizesini kap.</p><button id="menuNextGoalBtn" class="primary pulse-btn next-goal-action-btn">HEDEFİ BAŞLAT ➔</button></div><div id="modeGrid" class="modes"></div><div id="mpPanel" class="mp-lobby-panel" hidden><div class="mp-lobby-header"><span class="mp-badge">🌐 1v1 CANLI PARKUR</span><div class="mp-room-wrap"><span class="mp-room-tag" id="mpRoomCode">ODA: GP-XXXX</span><button id="mpRefreshBtn" type="button" class="mp-mini-btn" title="Bağlantıyı yenile" aria-label="Bağlantıyı yenile">↻</button></div></div><div class="mp-lobby-body"><div class="mp-status-row"><span class="mp-status-dot" id="mpStatusDot"></span><span id="mpPeerStatus">ARKADAŞIN BEKLENİYOR...</span><span class="mp-role-tag" id="mpRoleTag">P1 (HOST)</span></div><div class="mp-actions-row"><button id="mpWhatsappBtn" type="button" class="secondary mp-share-btn" style="background:rgba(37,211,102,0.2);border-color:#25d366;color:#86efac">💬 WHATSAPP</button><button id="mpShareBtn" type="button" class="secondary mp-share-btn">🔗 LİNK</button><button id="mpWebrtcBtn" type="button" class="secondary mp-share-btn" style="flex:0 0 auto;padding:8px 10px" title="Yedek manuel WebRTC kod alışverişi">📡 KOD</button></div><div class="mp-join-row"><input id="mpJoinInput" class="mp-join-input" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ODA KODU (ÖRN: 7K9M)" aria-label="Oda kodu ile katıl"><button id="mpJoinBtn" type="button" class="mp-join-btn">KATIL ➔</button></div><div class="mp-hint">Linki WhatsApp'tan at — arkadaşın tıklayınca otomatik 1v1 bağlanır. 6 hız pedi · 2 rampa · 6'lı start gridi.</div></div></div><div class="settings"><span id="modeNote">12 rozetin izini sür.</span><label id="tierWrap" hidden>LİG <select id="raceTier" aria-label="Yarış ligi"><option value="1">Tier 1 · Sokak</option><option value="2">Tier 2 · Gece Yarı-Pro</option><option value="3">Tier 3 · Outlaw</option></select></label><label id="lapWrap" hidden>TUR <select id="laps" aria-label="Tur sayısı"><option>2</option><option>3</option><option>4</option></select></label><label>GRAFİK <select id="quality" aria-label="Grafik kalitesi"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label></div><div class="actions"><button id="play" class="primary"><span>SÜRÜŞE BAŞLA</span><span>↗</span></button><button id="garageOpen">GARAJ</button></div><div class="meta"><div class="meta-left"><span id="carName">PHOENIX 455 '71</span><div class="pr-badge"><small>GÜÇ</small><strong id="carPR">PR 285</strong></div></div><b><span id="coins">0</span> KREDİ · <span id="rep">0</span> REP</b></div><button class="goal-summary" id="goalsOpen" aria-label="Hedefler ve ödüller">HEDEFLER</button><div class="note"><span>Tek oyunculu · Çevrimdışı</span><span id="saveStatus">Bu tarayıcıda yerel kayıt</span></div></div><div class="scene-label"><small>KIYI ŞEHRİ / 3 BÖLGE</small><strong>Bakır Hat</strong><p>Bir sonraki virajda başka bir hikâye.</p></div></section>
+<section id="menu" class="overlay menu" aria-label="Ana menü"><div class="menu-inner"><div class="driver-profile"><div class="driver-badge"><span class="driver-level-tag" id="driverLevelTag">LVL 1</span><span class="driver-title" id="driverTitle">SOKAK ÇAYLAĞI</span></div><div class="driver-xp-wrap"><div class="driver-xp-bar" id="driverXpBar" style="width:0%"></div></div></div><div class="eyebrow">AÇIK ŞEHİR / ARCADE YARIŞ</div><h1>KIYI <span class="edition">02</span></h1><p class="tagline">Bir şehir. Kendi rotan.</p><div class="career-wrap"><div class="career-header"><span class="career-title">KARİYER BÖLGELERİ</span><button id="bossDuelBtn" class="boss-duel-toggle" aria-pressed="false" type="button"><span class="boss-duel-icon">⚡</span><span id="bossDuelLabel">BOSS DÜELLOSU</span></button></div><div id="chapterGrid" class="chapter-grid" role="radiogroup" aria-label="Kariyer Bölgeleri"></div></div><div class="next-goal-card" id="menuNextGoalCard"><div class="next-goal-header"><span class="next-goal-badge">🎯 SIRADAKİ HEDEF</span><span class="next-goal-sub" id="menuNextGoalSub">BÖLÜM 1: KIZIL LİMAN</span></div><div class="next-goal-title" id="menuNextGoalTitle">⚔️ DEMİR DÜELLOSU</div><p class="next-goal-desc" id="menuNextGoalDesc">Kızıl Liman rıhtımında Demir'e meydan oku ve Bakır Hat vizesini kap.</p><button id="menuNextGoalBtn" class="primary pulse-btn next-goal-action-btn">HEDEFİ BAŞLAT ➔</button></div><div id="modeGrid" class="modes"></div><div id="mpPanel" class="mp-lobby-panel" hidden><div class="mp-lobby-header"><span class="mp-badge">🌐 1v1 CANLI PARKUR</span><div class="mp-room-wrap"><span class="mp-room-tag" id="mpRoomCode">ODA: GP-XXXX</span><button id="mpRefreshBtn" type="button" class="mp-mini-btn" title="Bağlantıyı yenile" aria-label="Bağlantıyı yenile">↻</button></div></div><div class="mp-lobby-body"><div class="mp-status-row"><span class="mp-status-dot" id="mpStatusDot"></span><span id="mpPeerStatus">ARKADAŞIN BEKLENİYOR...</span><span class="mp-role-tag" id="mpRoleTag">P1 (HOST)</span></div><div class="mp-actions-row"><button id="mpWhatsappBtn" type="button" class="secondary mp-share-btn" style="background:rgba(37,211,102,0.2);border-color:#25d366;color:#86efac">💬 WHATSAPP</button><button id="mpShareBtn" type="button" class="secondary mp-share-btn">🔗 LİNK</button><button id="mpWebrtcBtn" type="button" class="secondary mp-share-btn" style="flex:0 0 auto;padding:8px 10px" title="Yedek manuel WebRTC kod alışverişi">📡 KOD</button></div><div class="mp-join-row"><input id="mpJoinInput" class="mp-join-input" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="ODA KODU (ÖRN: 7K9M)" aria-label="Oda kodu ile katıl"><button id="mpJoinBtn" type="button" class="mp-join-btn">KATIL ➔</button></div><div class="mp-hint">Linki WhatsApp'tan at — arkadaşın tıklayınca otomatik 1v1 bağlanır. 6 hız pedi · 2 rampa · 6'lı start gridi.</div></div></div><div class="settings"><span id="modeNote">12 rozetin izini sür.</span><label id="tierWrap" hidden>LİG <select id="raceTier" aria-label="Yarış ligi"><option value="1">Tier 1 · Sokak</option><option value="2">Tier 2 · Gece Yarı-Pro</option><option value="3">Tier 3 · Outlaw</option></select></label><label id="lapWrap" hidden>TUR <select id="laps" aria-label="Tur sayısı"><option>2</option><option>3</option><option>4</option></select></label><label>GRAFİK <select id="quality" aria-label="Grafik kalitesi"><option value="auto">Otomatik</option><option value="low">Düşük</option><option value="high">Yüksek</option></select></label></div><div class="actions"><button id="play" class="primary"><span>SÜRÜŞE BAŞLA</span><span>↗</span></button><button id="mpQuickPlayBtn" type="button" class="mp-quick-btn">🌐 1v1</button><button id="garageOpen">GARAJ</button></div><div class="meta"><div class="meta-left"><span id="carName">PHOENIX 455 '71</span><div class="pr-badge"><small>GÜÇ</small><strong id="carPR">PR 285</strong></div></div><b><span id="coins">0</span> KREDİ · <span id="rep">0</span> REP</b></div><button class="goal-summary" id="goalsOpen" aria-label="Hedefler ve ödüller">HEDEFLER</button><div class="note"><span>Tek oyunculu · Çevrimdışı</span><span id="saveStatus">Bu tarayıcıda yerel kayıt</span></div></div><div class="scene-label"><small>KIYI ŞEHRİ / 3 BÖLGE</small><strong>Bakır Hat</strong><p>Bir sonraki virajda başka bir hikâye.</p></div></section>
 <section id="garage" class="overlay" hidden aria-label="Garaj"><div class="panel garage"><div class="garage-head"><div><div class="caps">KOLEKSİYONUN</div><h2>Garaj</h2><p id="wallet">0 kredi</p><div class="garage-pr-box"><small>ARAÇ GÜCÜ</small><strong id="garageCarPR">PR 285</strong><span class="pr-upgrade-delta" id="prUpgradeDelta" hidden>+35 PR</span></div></div><button class="icon" id="garageClose" aria-label="Garajı kapat">×</button></div><p class="preview-tip">Modelleri çevirmek için üzerlerinde sürükle.</p><div id="cars" class="cars"></div><div class="garage-tools"><div id="paints" class="paints"><span>GÖVDE</span></div><div id="neons" class="paints"><span>GÖVDE ALTI NEON</span></div><div class="upgrade"><span id="level">MOTOR / SEVİYE 0 / 3</span><button id="upgrade" class="primary">YÜKSELT · 150</button></div></div><section class="condition-panel" aria-label="Araç kondisyonu"><div><strong id="condition">TEMİZ</strong><p id="conditionNote"></p></div><div class="repair-actions"><button id="repair">TAM ONARIM</button><button id="assistRepair" hidden>KISMİ YOL DESTEĞİ · ÜCRETSİZ</button></div></section><fieldset class="comfort"><legend>Sürüş geri bildirimi</legend><label><input id="reduceVfx" type="checkbox"> Azaltılmış efektler</label><label><input id="hapticsSetting" type="checkbox"> Titreşim</label><label><input id="autoGasSetting" type="checkbox"> Otomatik Gaz</label><label><input id="gyroSetting" type="checkbox"> Jiroskop Direksiyon</label><label>Kamera sarsıntısı <select id="shakeSetting"><option value="0">Kapalı</option><option value="0.5">Az</option><option value="1">Normal</option></select></label></fieldset><div class="garage-note">Tüm krediler oyun içidir. Satın alma veya hesap gerekmez. Gelişim yalnız bu tarayıcıda saklanır.</div></div></section>
 <section id="goals" class="overlay" hidden aria-label="Hedefler ve ödüller"><div class="panel goals-panel"><div class="garage-head"><div><div class="caps">BİR SONRAKİ HEDEFİN</div><h2>Şehir ligi</h2><p>Topla. Yarış. Yeni araçlarını aç.</p></div><button id="goalsClose" class="icon" aria-label="Hedefleri kapat">×</button></div><div id="goalList"></div><div class="save-actions"><button id="exportSave">KAYDI DIŞA AKTAR</button><button id="importSave">KAYDI İÇE AKTAR</button><input type="file" id="saveFile" accept="application/json,.json" hidden></div><p class="garage-note">Ödüller bir kez alınır. Kayıt dosyası cihazlar arasında elle taşınabilir.</p></div></section>
 <section id="pause" class="overlay" hidden aria-label="Duraklatıldı"><div class="panel"><div class="caps">BİR NEFES ARASI</div><h2>Şehir bekler.</h2><p>Sürüş ve yarış saati duraklatıldı.</p><div class="stack"><button id="resume" class="primary">SÜRÜŞE DÖN</button><button id="quickRetryBtn" class="secondary" style="background:#1e3a47;border-color:#38bdf8;color:#e0f2fe">YARIŞI BAŞTAN BAŞLAT ↺</button><button id="forfeit" style="background:#402020;border-color:#b44d42;color:#ffd7d2">PES ET / GÜVENLİ ÇEKİLME</button><button id="reset">YOLA DÖN · R</button><button id="quit">YARIŞI BIRAK / ANA MENÜ</button></div></div></section>
@@ -4351,8 +4351,8 @@ function unpackVehiclePart(part){
 
 function upgradePaintColor(hex){
   const c=col(hex);
-  // Elevate pitch-black starter paint to sleek Metallic Obsidian Graphite so clearcoat reflections sing!
-  if(c[0]<0.08&&c[1]<0.09&&c[2]<0.11)return [0.16,0.195,0.25];
+  // True deep piano/obsidian jet-black lacquer for Midnight Underpass clearcoat reflections!
+  if(c[0]<0.08&&c[1]<0.09&&c[2]<0.11)return [0.036,0.042,0.054];
   return c;
 }
 
@@ -4376,10 +4376,10 @@ function buildColoredStream(geo,palette){
 
 function makePalette(shape,paint,wheelTier){
   const pc=upgradePaintColor(paint);
-  // Contrasting Forza livery stripe colors per car & base paint
+  // Contrasting Forza livery stripe colors per car & base paint (subtle satin graphite on jet-black fastback!)
   const lum=pc[0]*0.3+pc[1]*0.59+pc[2]*0.11;
   let stripe=[0.95,0.28,0.06];
-  if(shape===0)stripe=lum<0.25?[0.88,0.72,0.34]:[0.10,0.12,0.15];
+  if(shape===0)stripe=lum<0.10?[0.065,0.072,0.088]:(lum<0.25?[0.88,0.72,0.34]:[0.10,0.12,0.15]);
   else if(shape===1)stripe=[0.96,0.30,0.04]; // Iconic Gulf Heritage Orange
   else stripe=[0.92,0.10,0.14];             // Iconic Audi Sport Crimson
 
@@ -5326,8 +5326,24 @@ function ortho(l,r,b,t,n,f,out){
   o[12]=-(r+l)/(r-l);o[13]=-(t+b)/(t-b);o[14]=-(f+n)/(f-n);o[15]=1;
   return o;
 }
-/* 4 Photographic Atmosphere Presets (HALCYON / Forza Coastal Realism) */
+/* 5 Photographic Atmosphere Presets (Midnight Underpass + HALCYON / Forza Coastal Realism) */
 const ENV_PRESETS={
+  underpass:{
+    id:'underpass',label:'Gece Geçit',
+    sunDir:norm([-0.46,0.34,-0.82]),
+    sunCol:[0.72,0.78,0.92],
+    skyZenith:[0.060,0.088,0.145],
+    skyMid:[0.140,0.178,0.252],
+    skyHorizon:[0.225,0.258,0.325],
+    cloudLit:[0.34,0.38,0.45],
+    cloudDark:[0.088,0.106,0.152],
+    fogCol:[0.155,0.188,0.242],
+    ambLow:[0.085,0.095,0.115],
+    ambHigh:[0.25,0.30,0.39],
+    waterShallow:[0.03,0.22,0.30],
+    waterDeep:[0.012,0.06,0.13],
+    nightMix:0.72,wetBoost:0.95,exposure:1.12
+  },
   tropic:{
     id:'tropic',label:'Tropik',
     sunDir:norm([-0.54,0.54,-0.64]),
@@ -5456,11 +5472,12 @@ function createAsphaltTexture(g){
     // Subtle longitudinal tire wear darken
     const laneTrack=Math.exp(-Math.pow((u-0.28)*7,2))+Math.exp(-Math.pow((u-0.72)*7,2));
     const grain=h[y*S+x];
-    const alb=Math.max(18,Math.min(72,Math.round((0.11+grain*0.09-laneTrack*0.025)*255)));
-    const nx=Math.max(-1,Math.min(1,(hL-hR)*2.2));
-    const nz=Math.max(-1,Math.min(1,(hD-hU)*2.2));
-    // Wet puddles (low-frequency seamless FBM pockets)
-    const pud=Math.max(0,Math.min(1,(_fbm(u*4,v*4,4)-0.43)*3.1+laneTrack*0.18));
+    const alb=Math.max(16,Math.min(62,Math.round((0.095+grain*0.075-laneTrack*0.022)*255)));
+    const nx=Math.max(-1,Math.min(1,(hL-hR)*1.8));
+    const nz=Math.max(-1,Math.min(1,(hD-hU)*1.8));
+    // Large, organic silky rain-puddle sheets (Midnight Underpass wet-road signature!)
+    const macro=_vnoise(u*2,v*2,2)*0.64+_vnoise(u*4,v*4,4)*0.26+_vnoise(u*8,v*8,8)*0.10;
+    const pud=Math.max(0,Math.min(1,(macro-0.36)*2.85+laneTrack*0.16));
     data[idx]=alb;
     data[idx+1]=Math.round((nx*0.5+0.5)*255);
     data[idx+2]=Math.round((nz*0.5+0.5)*255);
@@ -5862,7 +5879,7 @@ precision mediump float;
 uniform vec3 eye,uCarPos,uCarDir,uTailPos;
 uniform vec3 uSunDir,uSunCol,uSkyZenith,uSkyHorizon,uFogCol,uAmbLow,uAmbHigh,uWaterShallow,uWaterDeep;
 uniform vec2 uRes;
-uniform float alpha,ghost,uTime,uHasTex,uHasRefl,uHasShadow,uClipY,uNightMix,uWetBoost,uExposure,uBraking,uPostActive,uToneDirect,uShadowTexel;
+uniform float alpha,ghost,uTime,uHasTex,uHasRefl,uHasShadow,uClipY,uNightMix,uWetBoost,uExposure,uBraking,uPostActive,uToneDirect,uShadowTexel,uLowQual;
 uniform sampler2D uTexAtlas,uTexAsphalt,uTexEnv,uTexRefl,uTexShadow;
 varying vec3 vC,vN,vW;
 varying vec2 vUV;
@@ -6043,21 +6060,22 @@ void main(){
   float wetness=0.0;
 
   if(mc<0.035){
-    // REALISTIC MICRO-GRAIN CHARCOAL ASPHALT + LOCALIZED PLANAR-REFLECTING RAIN PUDDLES
+    // SILKY RAIN-SLICKED CHARCOAL ASPHALT + LARGE MIRROR PUDDLES (Midnight Underpass wet road!)
     if(uHasTex>0.5){
-      vec4 aTex=texture2D(uTexAsphalt,vW.xz*0.095);
-      vec2 microN=(aTex.gb*2.0-1.0)*0.22;
-      wetness=smoothstep(0.48,0.86,aTex.a)*uWetBoost;
-      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.80));
-      float grain=0.66+aTex.r*1.45;
-      albedo=vC*grain*(1.0-wetness*0.36);
-      rough=mix(0.76,0.10,wetness);
+      vec4 aMacro=texture2D(uTexAsphalt,vW.xz*0.036);
+      vec4 aFine=texture2D(uTexAsphalt,vW.xz*0.145);
+      vec2 microN=(aFine.gb*2.0-1.0)*0.19;
+      wetness=smoothstep(0.30,0.78,aMacro.a)*uWetBoost;
+      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.88));
+      float grain=0.64+aFine.r*1.32;
+      albedo=vC*grain*(1.0-wetness*0.46);
+      rough=mix(0.72,0.055,wetness);
     }else{
       rough=0.66;wetness=uWetBoost*0.25;
     }
   }else if(mc>0.09&&mc<0.16){
-    // AUTOMOTIVE METALLIC CLEARCOAT LACQUER (photographic mirror coat + deep paint pigment)
-    rough=0.19;metal=0.46;clearcoat=1.0;
+    // GLOSSY AUTOMOTIVE CLEARCOAT LACQUER (deep obsidian pigment + crisp sky/streetlamp mirror coat!)
+    rough=0.14;metal=0.28;clearcoat=1.0;
   }else if(mc>0.17&&mc<0.47){
     // ARCHITECTURAL FACADES (Sleek Reflective Glass in Daylight -> Warm Lit Offices at Dusk/Night!)
     if(uHasTex>0.5){
@@ -6078,10 +6096,27 @@ void main(){
         rough=mix(0.76,0.24,litMask*uNightMix);
         emissive=fTex.rgb*litMask*1.50*smoothstep(0.22,0.85,uNightMix);
       }else{
-        // Harbor Corrugated Industrial
-        albedo=fTex.rgb*vC*1.05;
-        rough=0.52;metal=0.42;
-        emissive=fTex.rgb*litMask*1.20*smoothstep(0.25,0.85,uNightMix);
+        // Harbor Corrugated Industrial OR Weathered Street-Art Mural Concrete (mc ~ 0.46)
+        if(mc>0.452){
+          // Smooth organic painted street-art hibiscus/graffiti swirls + weathered concrete grime!
+          float angM=atan(N.z,N.x);
+          vec2 mp=vec2(angM*2.4+vW.z*0.18,vW.y*0.85);
+          float sw1=wNoise(mp*1.35+vec2(wNoise(mp*2.2),wNoise(mp*2.2+4.7))*1.35);
+          float sw2=wNoise(mp*2.6-vec2(sw1*2.1,vW.y*0.4));
+          vec3 mA=vec3(0.76,0.16,0.22); // Deep hibiscus crimson
+          vec3 mB=vec3(0.88,0.46,0.12); // Warm marigold orange
+          vec3 mC=vec3(0.08,0.52,0.58); // Tropical teal
+          vec3 mD=vec3(0.24,0.22,0.56); // Dusk violet-blue
+          vec3 mural=mix(mix(mA,mB,smoothstep(0.22,0.68,sw1)),mix(mC,mD,smoothstep(0.25,0.75,sw2)),smoothstep(0.32,0.68,wNoise(mp*0.9+3.1)));
+          // Subtle warm concrete weathering at top & curb splash grime at bottom
+          float grime=smoothstep(0.9,2.1,vW.y)*smoothstep(7.35,6.4,vW.y);
+          albedo=mix(vec3(0.24,0.26,0.29),mural*0.85,grime*0.88);
+          rough=0.78;metal=0.02;
+        }else{
+          albedo=fTex.rgb*vC*1.05;
+          rough=0.52;metal=0.42;
+          emissive=fTex.rgb*litMask*1.20*smoothstep(0.25,0.85,uNightMix);
+        }
       }
     }else{
       rough=0.42;metal=0.18;
@@ -6149,22 +6184,23 @@ void main(){
   float specD=(ndl>0.001)?ggxSpec(N,V,uSunDir,rough):0.0;
   vec3 spec=F*uSunCol*ndl*shadow*specD*0.68;
 
-  // Physical Environment IBL Reflection + Dual-Lobe Automotive Clearcoat
+  // Physical Environment IBL Reflection + Physically Conserved Dual-Lobe Automotive Clearcoat
   float envStr=(1.0-rough)*(1.0-rough);
-  vec3 ibl=env*mix(F,vec3(0.05+0.95*fresnel),clearcoat*0.72)*mix(0.24,1.18,envStr)*ao;
+  vec3 ibl=env*F*mix(0.18,0.88,envStr)*(1.0-clearcoat*0.56)*ao;
   if(clearcoat>0.1){
-    float coatSpec=(ndl>0.001)?ggxSpec(N,V,uSunDir,0.045)*0.65*shadow:0.0;
-    float coatF=0.05+0.95*fresnel;
-    ibl+=env*coatF*clearcoat*0.76+uSunCol*ndl*coatSpec*clearcoat;
+    float coatSpec=(ndl>0.001)?ggxSpec(N,V,uSunDir,0.042)*0.72*shadow:0.0;
+    float coatF=0.04+0.96*fresnel;
+    ibl+=env*coatF*clearcoat*0.92+uSunCol*ndl*coatSpec*clearcoat;
   }
   if(wetness>0.04){
-    ibl+=env*(0.05+0.95*omv2*omv)*wetness*0.78;
+    float wetF=0.08+0.92*omv2*omv;
+    ibl+=env*wetF*wetness*0.96;
   }
 
   vec3 color=diff+spec+ibl+emissive;
 
-  // Night / Blue-Hour Analytical Streetlights, Headlights & Taillights (fade smoothly in bright daylight!)
-  float nightL=smoothstep(0.14,0.78,uNightMix);
+  // Soft Night / Underpass Analytical Streetlights, Warm Overpass Recessed Lights & Headlights
+  float nightL=smoothstep(0.14,0.72,uNightMix)*(1.0-uLowQual);
   if(nightL>0.02){
     float rx=clamp(floor(vW.x/80.0+0.5)*80.0,-160.0,160.0);
     float dxRoad=abs(vW.x-rx);
@@ -6188,9 +6224,25 @@ void main(){
       if(lNdl>0.001){
         float cone=smoothstep(0.10,0.66,lDir.y);
         float atten=cone/(1.0+0.020*lDist*lDist);
-        vec3 lampCol=vec3(1.0,0.76,0.42)*nightL;
-        float lSpec=ggxSpec(N,V,lDir,max(0.075,rough))*mix(0.45,1.55,max(clearcoat,wetness));
-        color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.70);
+        vec3 lampCol=vec3(1.0,0.74,0.40)*nightL;
+        float lSpec=ggxSpec(N,V,lDir,max(0.070,rough))*mix(0.45,1.65,max(clearcoat,wetness));
+        color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.76);
+      }
+    }
+    // Warm amber recessed ceiling lights under the elevated Midnight Underpass viaduct (x ~ 16.5, y = 7.35)!
+    if(abs(vW.x-14.5)<26.0&&vW.y<7.5&&abs(vW.z)<186.0){
+      float uz=clamp(floor(vW.z/14.0+0.5)*14.0,-176.0,176.0);
+      vec3 uPos=vec3(16.2,7.30,uz);
+      vec3 toU=uPos-vW;
+      float ud=length(toU);
+      if(ud<24.0){
+        vec3 uDir=toU/max(ud,0.001);
+        float uNdl=max(dot(N,uDir),0.0);
+        float uCone=smoothstep(0.06,0.58,uDir.y);
+        float uAtten=uCone/(1.0+0.024*ud*ud);
+        vec3 uCol=vec3(1.0,0.66,0.30)*nightL*0.95;
+        float uSpec=ggxSpec(N,V,uDir,max(0.065,rough))*mix(0.4,1.8,max(clearcoat,wetness));
+        color+=uCol*uAtten*(albedo*(1.0-metal)*uNdl*0.88+F*uNdl*uSpec*0.82);
       }
     }
     vec3 toFrag=vW-uCarPos;
@@ -6283,8 +6335,8 @@ void main(){
   float sunDisc=smoothstep(0.9991,0.99965,sDot);
   col+=uSunCol*sunDisc*mix(4.2,1.6,uNightMix);
 
-  // 2. Crisp Anti-Aliased Twinkling Stars (ONLY visible in Blue Hour / twilight!)
-  if(uNightMix>0.42&&elev>0.08){
+  // 2. Crisp Anti-Aliased Twinkling Stars (ONLY visible in clear Blue Hour, NOT overcast Midnight Underpass!)
+  if(uNightMix>0.82&&elev>0.08){
     vec2 suv=vec2(az*42.0,elev*76.0);
     vec2 sid=floor(suv);
     vec2 sf=fract(suv)-0.5;
@@ -6293,7 +6345,7 @@ void main(){
       vec2 jitter=(vec2(hash21(sid+11.1),hash21(sid+27.7))-0.5)*0.55;
       float d2=length(sf-jitter);
       float twinkle=0.72+0.28*sin(uTime*2.4+r*90.0);
-      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.08,0.34,elev)*twinkle*smoothstep(0.42,0.92,uNightMix);
+      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.08,0.34,elev)*twinkle*smoothstep(0.82,0.94,uNightMix);
       vec3 sCol=mix(vec3(0.84,0.92,1.0),vec3(1.0,0.90,0.76),fract(r*17.3));
       col+=sCol*star*1.4;
     }
@@ -6415,7 +6467,8 @@ class Renderer{
     this.isSoftware=this.isRealGL&&/SwiftShader|llvmpipe|Software|Basic Render/i.test(String(g.getParameter(g.RENDERER)||'')+' '+unmaskedRend);
     this.perfTier=(this.isMobile||this.isSoftware)?1:2;this.avgFrameMs=16.6;this.perfWarmup=0;this.resScale=1.0;
     this.shadowReady=false;this.reflReady=false;
-    this.envId='tropic';this.env=ENV_PRESETS.tropic;this.autoCam=false;
+    this.envId='underpass';this.env=ENV_PRESETS.underpass;this.autoCam=false;
+    this.camDragYaw=0;this.camDragPitch=0;this.camDragIdle=99;this.camDragging=false;
     this.program=this.programOf(MAIN_VS,MAIN_FS);
     this.att=['P','N','C'].map(n=>g.getAttribLocation(this.program,n));
     this.attUV=g.getAttribLocation(this.program,'UV');
@@ -6423,7 +6476,7 @@ class Renderer{
     this.u=Object.fromEntries([
       'VP','M','uLightVP','eye','alpha','ghost','uCarPos','uCarDir','uTailPos',
       'uSunDir','uSunCol','uSkyZenith','uSkyHorizon','uFogCol','uAmbLow','uAmbHigh','uWaterShallow','uWaterDeep',
-      'uRes','uTime','uHasTex','uHasRefl','uHasShadow','uClipY','uNightMix','uWetBoost','uExposure','uBraking','uPostActive','uToneDirect','uShadowTexel',
+      'uRes','uTime','uHasTex','uHasRefl','uHasShadow','uClipY','uNightMix','uWetBoost','uExposure','uBraking','uPostActive','uToneDirect','uShadowTexel','uLowQual',
       'uTexAtlas','uTexAsphalt','uTexEnv','uTexRefl','uTexShadow'
     ].map(n=>[n,g.getUniformLocation(this.program,n)]));
 
@@ -6654,6 +6707,16 @@ class Renderer{
     this.shadowReady=false;this.reflReady=false;
     return this.envId;
   }
+
+  dragCamera(dx,dy){
+    this.camDragYaw=C.wrap((this.camDragYaw||0)-dx*0.0068);
+    this.camDragPitch=C.clamp((this.camDragPitch||0)+dy*0.0046,-0.24,0.68);
+    this.camDragIdle=0;
+    this.camDragging=true;
+    if(this.autoCam)this.autoCam=false;
+  }
+  endCameraDrag(){this.camDragging=false;this.camDragIdle=0;}
+  resetCameraDrag(){this.camDragYaw=0;this.camDragPitch=0;this.camDragIdle=99;this.camDragging=false;}
 
   _makeFBO(w,h,withDepth,nearest=false){
     const g=this.gl;
@@ -7126,6 +7189,158 @@ class Renderer{
       const ocean=[];
       plane12(ocean,-160,-0.62,40,1750,1750,'#0e5c6b',MC.WATER);
       this.oceanMesh=this.upload12(ocean);
+
+      // 1c. MIDNIGHT UNDERPASS ARCHITECTURAL CORRIDOR (Elevated Concrete Highway Viaduct, Vibrant Street-Art Mural
+      // Columns, Warm Recessed Ceiling Lights, Illuminated Storefronts, Curved Tropical Palms & Overhead Utility Wires!)
+      const up=[];
+      const isCrossRoad=z=>C.ROADS.some(r=>Math.abs(z-r)<14.0);
+      // Helper: draw thin oriented 3D wire / cable beam between two points
+      const addWire=(a,b,rad,hex)=>{
+        const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+        const l=Math.hypot(dx,dy,dz)||1;
+        const px=-dz/l*rad,pz=dx/l*rad;
+        quad12(up,[a[0]-px,a[1],a[2]-pz],[a[0]+px,a[1],a[2]+pz],[b[0]+px,b[1],b[2]+pz],[b[0]-px,b[1],b[2]-pz],hex,MC.METAL,[0,1,0]);
+        quad12(up,[a[0],a[1]-rad,a[2]],[a[0],a[1]+rad,a[2]],[b[0],b[1]+rad,b[2]],[b[0],b[1]-rad,b[2]],hex,MC.METAL,[1,0,0]);
+      };
+      // Helper: lush curved tropical palm tree with 8 arched radiating fronds (ZERO low-poly octahedrons!)
+      const addPalm=(px,pz,h,leanX,leanZ,seed)=>{
+        let cx=px,cy=0.14,cz=pz;
+        const segs=5,sh=h/segs;
+        for(let i=0;i<segs;i++){
+          const nx=cx+leanX*(i*0.18+0.12),ny=cy+sh,nz=cz+leanZ*(i*0.18+0.12);
+          const r0=0.25-i*0.028,r1=0.25-(i+1)*0.028;
+          const bark=(i%2===0)?'#3d3128':'#4b3c31';
+          for(let s=0;s<6;s++){
+            const a=s*Math.PI/3,b=(s+1)*Math.PI/3;
+            quad12(up,[cx+Math.cos(a)*r0,cy,cz+Math.sin(a)*r0],[cx+Math.cos(b)*r0,cy,cz+Math.sin(b)*r0],[nx+Math.cos(b)*r1,ny,nz+Math.sin(b)*r1],[nx+Math.cos(a)*r1,ny,nz+Math.sin(a)*r1],bark,MC.CONCRETE);
+          }
+          cx=nx;cy=ny;cz=nz;
+        }
+        // Lush 12-frond double-tier tropical palm crown (silhouettes organically against overcast twilight sky!)
+        for(let fi=0;fi<12;fi++){
+          const tier=fi<6?0:1;
+          const ang=(fi%6)*(Math.PI/3)+seed*0.7+tier*0.52;
+          const dirX=Math.cos(ang),dirZ=Math.sin(ang);
+          const sideX=-dirZ,sideZ=dirX;
+          const fLen=(tier===0?3.8:2.9)+(fi%3)*0.35;
+          const arch=tier===0?(0.55+(fi%2)*0.25):(1.25+(fi%2)*0.22);
+          const droop=tier===0?-0.95:-0.25;
+          const p0=[cx,cy+tier*0.18,cz];
+          const p1=[cx+dirX*fLen*0.48,cy+arch,cz+dirZ*fLen*0.48];
+          const p2=[cx+dirX*fLen,cy+droop,cz+dirZ*fLen];
+          const w1=0.44,w2=0.30;
+          const fCol=tier===0?'#18361c':'#234824';
+          tri12(up,p0,[p1[0]-sideX*w1,p1[1],p1[2]-sideZ*w1],[p1[0]+sideX*w1,p1[1],p1[2]+sideZ*w1],fCol,MC.FOLIAGE,[0,1,0]);
+          tri12(up,p0,[p1[0]+sideX*w1,p1[1],p1[2]+sideZ*w1],[p1[0]-sideX*w1,p1[1],p1[2]-sideZ*w1],'#132a16',MC.FOLIAGE,[0,-1,0]);
+          tri12(up,[p1[0]-sideX*w2,p1[1],p1[2]-sideZ*w2],p2,[p1[0]+sideX*w2,p1[1],p1[2]+sideZ*w2],'#264c26',MC.FOLIAGE,[0,1,0]);
+          tri12(up,[p1[0]+sideX*w2,p1[1],p1[2]+sideZ*w2],p2,[p1[0]-sideX*w2,p1[1],p1[2]-sideZ*w2],'#142c17',MC.FOLIAGE,[0,-1,0]);
+        }
+      };
+
+      // A. Monumental Elevated Concrete Highway Viaduct running down the RIGHT flank of the central x=0 boulevard!
+      // Positioned cleanly at x = 13.0 .. 22.8 (100% clear of the x = -12 .. +12 roadway!)
+      box12(up,18.0,8.25,-4,9.8,1.55,356,'#4a4f56',MC.CONCRETE); // Main box-girder concrete deck
+      box12(up,13.15,9.45,-4,0.48,0.95,356,'#595f67',MC.CONCRETE); // West concrete Jersey barrier facing boulevard
+      box12(up,22.85,9.45,-4,0.48,0.95,356,'#43484f',MC.CONCRETE); // East concrete barrier
+      box12(up,13.2,7.48,-4,0.65,0.22,356,'#343940',MC.CONCRETE); // Ribbed fascia shadow ledge
+      // Upper viaduct sleek streetlamp standards
+      for(let z=-170;z<=166;z+=24){
+        box12(up,13.18,12.1,z,0.18,4.6,0.18,'#181e27',MC.METAL);
+        box12(up,13.9,14.3,z,1.5,0.14,0.18,'#181e27',MC.METAL);
+        box12(up,14.5,14.18,z,0.55,0.10,0.34,'#ffd89c',MC.EMISSIVE);
+      }
+      // Ribbed concrete underside cross-beams + Linear Warm Amber Recessed Underpass Ceiling Lights!
+      for(let z=-174;z<=170;z+=14){
+        box12(up,18.0,7.36,z,9.4,0.26,0.62,'#373c44',MC.CONCRETE);
+        box12(up,15.6,7.42,z,1.15,0.08,0.52,'#ffb454',MC.EMISSIVE);
+        box12(up,20.2,7.42,z,1.15,0.08,0.52,'#ffa947',MC.EMISSIVE);
+      }
+
+      // B. Cylindrical Street-Art Mural Support Columns on Square Concrete Pedestals (organic swirling mural shader mc=0.46!)
+      for(let z=-172;z<=168;z+=20){
+        if(isCrossRoad(z))continue;
+        for(const px of[13.85,21.65]){
+          // Square concrete base pedestal + subtle curb grass tuft
+          box12(up,px,0.52,z,2.15,0.86,2.15,'#484d55',MC.CONCRETE);
+          box12(up,px-1.18,0.22,z+0.8,0.35,0.28,0.55,'#254020',MC.FOLIAGE);
+          // 12-sided smooth cylindrical pier rendered with smooth organic painted street-art mural shader (mc=0.46)!
+          const yStart=0.95,yTop=7.42,rad=0.84,mMc=px<18?0.46:MC.CONCRETE;
+          for(let s=0;s<12;s++){
+            const a=s*Math.PI/6,b=(s+1)*Math.PI/6;
+            const nx=Math.cos((a+b)*0.5),nz=Math.sin((a+b)*0.5);
+            quad12(up,[px+Math.cos(a)*rad,yStart,z+Math.sin(a)*rad],[px+Math.cos(b)*rad,yStart,z+Math.sin(b)*rad],[px+Math.cos(b)*rad,yTop,z+Math.sin(b)*rad],[px+Math.cos(a)*rad,yTop,z+Math.sin(a)*rad],'#50565e',mMc,[nx,0,nz]);
+          }
+          // Concrete pier capital beam
+          box12(up,px,7.28,z,2.35,0.44,2.35,'#42474f',MC.CONCRETE);
+        }
+      }
+
+      // C. Distant Concrete Overpass Cross-Spans (placed cleanly at z=36 & z=-92 — leaves spawn sky & z=112 gantry wide open!)
+      for(const cz of[36,-92]){
+        box12(up,-2.5,8.65,cz,31.0,1.45,9.2,'#464b53',MC.CONCRETE);
+        box12(up,-2.5,9.75,cz-4.4,31.0,0.85,0.45,'#575d66',MC.CONCRETE);
+        box12(up,-2.5,9.75,cz+4.4,31.0,0.85,0.45,'#575d66',MC.CONCRETE);
+        for(const lx of[-7.5,0.0,7.5]){
+          box12(up,lx,7.90,cz,2.6,0.08,0.65,'#ffb85c',MC.EMISSIVE);
+        }
+        box12(up,-14.4,4.0,cz,2.4,7.9,2.4,'#444951',0.46);
+      }
+
+      // D. Architectural Multi-Pane Warm-Lit Urban Storefronts (mullioned shop bays, dark tinted glass, subtle warm interior glow & teal awnings!)
+      const shopAwningCols=['#0f5e59','#8c3f12','#144f6e','#7a1c36','#1d5c38'];
+      const shopPaneCols=['#6b4e2a','#234b46','#5c4328','#264359','#634224'];
+      const shopSignCols=['#d98a36','#38bdf8','#f59e0b','#34d399','#f472b6'];
+      let si=0;
+      const addStorefront=(xWall,faceSign,z)=>{
+        const awC=shopAwningCols[si%shopAwningCols.length];
+        const pnC=shopPaneCols[si%shopPaneCols.length];
+        const sgC=shopSignCols[si%shopSignCols.length];
+        si++;
+        const xBox=xWall-faceSign*1.8;
+        // Dark brick/concrete storefront masonry block + cornice
+        box12(up,xBox,2.55,z,3.6,5.1,12.2,'#1d1c22',MC.CONCRETE);
+        box12(up,xWall+faceSign*0.08,5.1,z,0.35,0.28,12.4,'#2d3038',MC.CONCRETE);
+        // 3 framed storefront window bays separated by dark steel mullions + kickplate!
+        const xF=xWall+faceSign*0.03;
+        for(let bi=-1;bi<=1;bi++){
+          const bz=z+bi*3.55;
+          const z0=bz-1.45,z1=bz+1.45;
+          const a0=faceSign>0?z0:z1,a1=faceSign>0?z1:z0;
+          // Deep warm-lit shop interior pane (reflective tinted glass + subtle interior warmth, NOT blown-out flat white!)
+          quad12(up,[xF,0.75,a0],[xF,0.75,a1],[xF,2.85,a1],[xF,2.85,a0],pnC,MC.GLASS,[faceSign,0,0]);
+          // Subtle warm upper shop interior light bar behind window transom
+          quad12(up,[xF+faceSign*0.01,2.55,a0],[xF+faceSign*0.01,2.55,a1],[xF+faceSign*0.01,2.82,a1],[xF+faceSign*0.01,2.82,a0],'#d89a4a',MC.EMISSIVE,[faceSign,0,0]);
+        }
+        // Subtle painted mural frieze above awning + small glowing shopfront sign plaque
+        const fz0=faceSign>0?(z-5.6):(z+5.6),fz1=faceSign>0?(z+5.6):(z-5.6);
+        quad12(up,[xF,3.62,fz0],[xF,3.62,fz1],[xF,4.78,fz1],[xF,4.78,fz0],'#35323b',0.46,[faceSign,0,0]);
+        const sz0=faceSign>0?(z-1.6):(z+1.6),sz1=faceSign>0?(z+1.6):(z-1.6);
+        quad12(up,[xF+faceSign*0.05,3.88,sz0],[xF+faceSign*0.05,3.88,sz1],[xF+faceSign*0.05,4.42,sz1],[xF+faceSign*0.05,4.42,sz0],sgC,MC.EMISSIVE,[faceSign,0,0]);
+        // Slanted fabric awning over sidewalk
+        const az0=faceSign>0?(z-5.6):(z+5.6),az1=faceSign>0?(z+5.6):(z-5.6);
+        quad12(up,[xWall,3.52,az0],[xWall,3.52,az1],[xWall+faceSign*1.15,3.02,az1],[xWall+faceSign*1.15,3.02,az0],awC,MC.CONCRETE,[faceSign*0.45,0.89,0]);
+      };
+      for(let z=-156;z<=156;z+=18){
+        if(isCrossRoad(z))continue;
+        addStorefront(-14.6,1,z);  // Left promenade shopfronts
+        addStorefront(23.2,-1,z);  // Under-overpass east shopfronts
+      }
+
+      // E. Lush Curved Tropical Palm Trees along left promenade & overpass bays + Overhead Diagonal Utility Wires!
+      let pi=0;
+      for(let z=-166;z<=162;z+=22){
+        if(isCrossRoad(z))continue;
+        addPalm(-13.2,z,7.4+(pi%3)*0.9,0.22+(pi%2)*0.12,(pi%2===0?0.12:-0.12),pi);
+        if(pi%2===0)addPalm(12.6,z+9,6.0,-0.20,0.08,pi+3);
+        // Dark metal gooseneck utility pole on left curb + diagonal overhead power lines across sky!
+        box12(up,-12.9,4.5,z+6,0.18,9.0,0.18,'#151a22',MC.METAL);
+        box12(up,-12.0,8.7,z+6,2.0,0.12,0.14,'#151a22',MC.METAL);
+        box12(up,-11.2,8.58,z+6,0.52,0.09,0.28,'#ffe3ad',MC.EMISSIVE);
+        addWire([-12.9,8.95,z+6],[13.15,9.75,z-10],0.032,'#10151d');
+        addWire([-12.9,8.45,z+6],[13.15,9.35,z-10],0.026,'#10151d');
+        pi++;
+      }
+      this.underpassMesh=this.upload12(up);
     }
 
     // 2. Pro GP Start/Finish Grid & Gantry (ONLY drawn in mode === 'pro_circuit', NEVER blocks free-roam city!)
@@ -7355,6 +7570,7 @@ class Renderer{
     if(isPro&&this.proCircuitMesh){
       this._drawShadowMesh(this.proCircuitMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length){
+      if(this.underpassMesh)this._drawShadowMesh(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible([cx,0,cz],220))this._drawShadowMesh(ck.mesh,IDENTITY);
@@ -7413,6 +7629,7 @@ class Renderer{
     if(isPro&&this.proCircuitMesh){
       this.draw(this.proCircuitMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length){
+      if(this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible(this.eye,420))this.draw(ck.mesh,IDENTITY);
@@ -7507,13 +7724,29 @@ class Renderer{
     const cam=this.camera.update(p,paused?0:dt,portrait,menu,this.reduced,camWorld);
     this.eye=[cam.eye[0],cam.eye[1],cam.eye[2]];
     this.target=[cam.target[0],cam.target[1],cam.target[2]];
-    // Cinematic HALCYON-style Auto Camera orbit mode (toggleable live while cruising!)
+    // Cinematic Auto Camera orbit OR 1-Finger Touch/Mouse Drag Free Camera (with smooth spring auto-return!)
+    if(!this.camDragging&&this.camDragIdle<10)this.camDragIdle+=(paused?0:dt);
+    if(!this.camDragging&&this.camDragIdle>2.2&&(Math.abs(this.camDragYaw)>0.002||Math.abs(this.camDragPitch)>0.002)){
+      const ret=1-Math.exp(-3.6*(paused?0:dt));
+      this.camDragYaw*=(1-ret);this.camDragPitch*=(1-ret);
+      if(Math.abs(this.camDragYaw)<0.002)this.camDragYaw=0;
+      if(Math.abs(this.camDragPitch)<0.002)this.camDragPitch=0;
+    }
     if(this.autoCam&&!menu&&this.isRealGL){
-      const oa=(time||0)*0.34,rad=9.2;
-      this.eye=[p.x+Math.sin(oa)*rad,(p.y||0)+2.85+Math.sin(oa*0.6)*0.75,p.z+Math.cos(oa)*rad];
+      const oa=(time||0)*0.34,rad=8.4;
+      this.eye=[p.x+Math.sin(oa)*rad,(p.y||0)+2.15+Math.sin(oa*0.6)*0.55,p.z+Math.cos(oa)*rad];
       this.target=[p.x,(p.y||0)+0.95,p.z];
+    }else if(!menu&&this.isRealGL&&(Math.abs(this.camDragYaw)>0.002||Math.abs(this.camDragPitch)>0.002)){
+      const baseYaw=(this.camera.yaw||p.yaw||0)+this.camDragYaw;
+      const dist=portrait?7.8:6.2;
+      const elev=C.clamp(0.24+this.camDragPitch,0.06,0.92);
+      const horiz=Math.cos(elev)*dist,vert=Math.sin(elev)*dist;
+      const fx=Math.sin(baseYaw),fz=-Math.cos(baseYaw);
+      this.eye=[p.x-fx*horiz,(p.y||0)+0.88+vert,p.z-fz*horiz];
+      this.target=[p.x+fx*2.6,(p.y||0)+0.98,p.z+fz*2.6];
     }else if(!menu&&!this.reduced&&this.isRealGL){
-      // Subtle high-speed suspension micro-feel & natural corner apex look-outside
+      // Sleek low-slung Midnight Underpass chase angle + suspension micro-feel + corner apex swing
+      if(this.camera.mode===0&&!portrait){this.eye[1]-=0.34;this.target[1]-=0.14;}
       const spdN=Math.min(1,Math.abs(p.speed||0)/55);
       const latSwing=(p.steer||0)*spdN*0.55;
       const rx=Math.cos(p.yaw||0),rz=Math.sin(p.yaw||0);
@@ -7607,6 +7840,7 @@ class Renderer{
       g.uniform1f(this.u.uHasRefl,didRefl?1:0);
       g.uniform1f(this.u.uHasShadow,didShadow?1:0);
       g.uniform1f(this.u.uShadowTexel,this.shadowFBO?(1.0/this.shadowFBO.w):0.001);
+      g.uniform1f(this.u.uLowQual,this.quality==='low'?1:0);
       this._uploadEnvUniforms(false,usePost);
     }
 
@@ -7631,12 +7865,14 @@ class Renderer{
       if(!this.proCircuitIsForza&&this.proGpStartMesh)this.draw(this.proGpStartMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length&&this.isRealGL){
       this.draw(this.forzaBase,IDENTITY);
+      if(this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible(this.eye,chunkRange))this.draw(ck.mesh,IDENTITY);
       }
     }else if(this.chunks&&this.chunks.length){
       this.draw(this.isRealGL?this.forzaBase:this.cityBase,IDENTITY);
+      if(this.isRealGL&&this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.chunks.length;i++){
         const ck=this.chunks[i];
         if(ck.isVisible(this.eye,lowMode?260:380))this.draw(ck.mesh,IDENTITY);
@@ -8647,9 +8883,29 @@ function calibrateGyro(){
 function showEventBanner(t,c='#fbbf24'){const b=$('eventBanner');if(!b)return;b.textContent=t;b.style.borderColor=c;b.style.boxShadow=`0 0 35px ${c}, 0 12px 30px rgba(0,0,0,0.8)`;b.hidden=false;if(bannerTimer)clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>{b.hidden=true;},1800);}
 function flashScreen(){const o=$('flashOverlay');if(!o)return;o.hidden=false;o.classList.add('active');setTimeout(()=>{o.classList.remove('active');setTimeout(()=>{o.hidden=true;},160);},60);}
 function cycleRadio(){audio.unlock();if(!radio)radio=new F.KiyiRadio(audio.ctx);else if(audio.ctx)radio.setAudioContext(audio.ctx);const st=radio.cycleStation();toast(st.name||'RADYO');}
-function cycleCamera(){if(renderer&&renderer.camera){if(renderer.autoCam){renderer.autoCam=false;const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','false');}const m=renderer.camera.cycleMode();const names=['KAMERA: STANDART TAKİP','KAMERA: YAKIN AKSİYON','KAMERA: KAPUT / 1. ŞAHIS'];toast(names[m]||'KAMERA');}}
-const ENV_ORDER=['morning','tropic','golden','blue'];
-const ENV_LABELS={morning:'🌅 Sabah',tropic:'☀ Tropik',golden:'🌇 Altın',blue:'🌙 Mavi Saat'};
+function cycleCamera(){
+  if(!renderer||!renderer.camera)return;
+  if(renderer.resetCameraDrag)renderer.resetCameraDrag();
+  if(renderer.autoCam){
+    renderer.autoCam=false;
+    renderer.camera.setMode(0);
+    const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','false');
+    toast('🎥 KAMERA: GECE GEÇİT TAKİP');
+    return;
+  }
+  const cur=renderer.camera.mode||0;
+  if(cur===2){
+    renderer.autoCam=true;
+    const ob=$('orbitCamBtn');if(ob)ob.setAttribute('aria-pressed','true');
+    toast('🎥 KAMERA: SİNEMATİK ORBİT (SÜRÜKLEYEREK DÖNDÜR)');
+    return;
+  }
+  const m=renderer.camera.cycleMode();
+  const names=['🎥 KAMERA: GECE GEÇİT TAKİP','🎥 KAMERA: YAKIN AKSİYON','🎥 KAMERA: KAPUT / 1. ŞAHIS'];
+  toast(names[m]||'KAMERA');
+}
+const ENV_ORDER=['underpass','morning','tropic','golden','blue'];
+const ENV_LABELS={underpass:'🌃 Gece Geçit',morning:'🌅 Sabah',tropic:'☀ Tropik',golden:'🌇 Altın',blue:'🌙 Mavi Saat'};
 function setEnvironmentMode(id,silent=false){
   if(!renderer||!renderer.setEnvironment)return;
   const active=renderer.setEnvironment(id);
@@ -9285,6 +9541,8 @@ function handleCombatEvents(){
 }
 function syncPowerupHUD(){
   const hudEl=$('powerupHud');if(!hudEl)return;
+  const hasAny=combat.slots.some(Boolean);
+  hudEl.hidden=!hasAny&&race?.mode!=='pro_circuit';
   const key=combat.slots.join('|')+'#'+combat.activeSlot;
   if(key!==lastPowerupKey){
     lastPowerupKey=key;
@@ -9374,19 +9632,16 @@ if(race.mode==='pro_circuit'&&mp){
 $('mapLabel').textContent=race.mode==='free'?'ROZET '+progress.data.badges.length+' / 12':'ROTA / KAPI '+Math.min(race.index+1,race.gates.length);$('raceTitle').textContent=race.isBoss?('BOSS: '+(C.CHAPTERS[race.chapterIndex||0]?.boss||'DEMİR').toUpperCase()):C.MODES[race.mode].title.toLocaleUpperCase('tr-TR');$('racePanel').classList.toggle('danger',race.mode==='sprint'&&race.remaining<10);$('racePanel').dataset.racemode=race.mode;$('timer').textContent=race.mode==='free'?'ŞEHİR SENİN':race.mode==='sprint'?Math.max(0,race.remaining).toFixed(1)+' sn':race.mode==='elimination'?'ELEME: '+Math.max(0,race.elimTimer).toFixed(1)+' sn':race.mode==='outrun'?'FARK: '+Math.round(race.leadDistance)+' m':C.formatTime(race.elapsed);$('detail').textContent=race.isBoss?('👑 '+(C.CHAPTERS[race.chapterIndex||0]?.title||'BÖLÜM')+' · TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps):race.mode==='free'?progress.data.coins+' KREDİ · 3 BÖLGE':race.mode==='pro_circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · PRO GP PİSTİ':race.mode==='circuit'?'TUR '+Math.min(race.completedLaps+1,race.laps)+' / '+race.laps+' · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='elimination'?'KALAN: '+race.aliveCars+' / 4 · TUR '+(race.completedLaps+1):race.mode==='speedtrap'?'RADAR: '+Math.round(race.totalTrapSpeed)+' km/h · KAPI '+Math.min(race.index+1,race.gates.length)+' / '+race.gates.length:race.mode==='outrun'?'HEDEF: 150m · '+(race.leadDistance>=0?'+':'')+Math.round(race.leadDistance)+'m':race.mode==='drift'?'DRIFT SALDIRISI · TUR '+(race.completedLaps+1):race.mode==='trial'?(!race.valid?'TUR KAYIT DIŞI · HASAR / CEZA':record?'EN İYİ '+C.formatTime(record.time):'İLK TEMİZ TURUNU KAYDET'):'KAPI '+Math.min(race.index+1,9)+' / 9 · +7 sn';if(heat&&$('detail')){if(heat.level>0)$('detail').textContent+=' · HEAT '+heat.level+' (x'+heat.multiplier.toFixed(1)+')';if(heat.bustMeter>.05)$('detail').textContent+=' [BUST: '+Math.round(heat.bustMeter*100)+'%]';}const eb=$('eventBanner');$('route').hidden=!g||!!overlay||race.status==='countdown'||now<toastEnd||(eb&&!eb.hidden);if(g){const dx=g.x-s.x,dz=g.z-s.z,a=C.wrap(Math.atan2(dx,-dz)-s.yaw);$('arrow').textContent=Math.abs(a)>2.2?'↶':a>.45?'↗':a<-.45?'↖':'↑';$('distance').textContent=Math.round(Math.hypot(dx,dz))+' m'}$('countdown').hidden=!!overlay||race.status!=='countdown';if(race.status==='countdown'){const cdVal=Math.max(1,Math.ceil(race.countdown));$('countdown').textContent=cdVal;if(cdVal!==lastCountdownStep){lastCountdownStep=cdVal;if(progress.data.sound)synth.playCountdown(cdVal,false);}}const mapInterval=(renderer&&renderer.isMobile)?95:55;if(now-lastMapDraw>=mapInterval){lastMapDraw=now;map();}syncPowerupHUD();}
 function gamepad(){let p;try{p=[...(navigator.getGamepads?.()||[])].find(x=>x?.connected&&x.mapping==='standard')}catch{}const zero={throttle:0,brake:0,steer:0,handbrake:false,nitro:false};if(!p){padButtons=[];return zero}const val=i=>p.buttons[i]?.value||0,down=i=>val(i)>.5,rise=i=>down(i)&&!padButtons[i],ids=Object.keys(C.MODES);if(overlay==='menu'){if(rise(14))choose(ids[(ids.indexOf(mode)+ids.length-1)%ids.length]);if(rise(15))choose(ids[(ids.indexOf(mode)+1)%ids.length]);if(rise(0))commands.push('start');if(rise(3))commands.push('garage')}else if((overlay==='garage'||overlay==='goals')&&rise(1))commands.push('menu');else if(rise(9))commands.push('pause');if(!overlay&&rise(8))commands.push('reset');if(!overlay&&rise(2))commands.push('fire_powerup');if(!overlay&&rise(5))commands.push('cycle_powerup');padButtons=p.buttons.map(b=>b.value>.5);const a=p.axes[0]||0,v={throttle:val(7),brake:val(6),steer:Math.abs(a)<.12?0:Math.sign(a)*(Math.abs(a)-.12)/.88,handbrake:down(0),nitro:down(1)};if(padNeutral){if(v.throttle<.05&&v.brake<.05&&Math.abs(v.steer)<.05&&!v.handbrake&&!v.nitro)padNeutral=false;return zero}return v}
 function sample(){const p=gamepad(),t=new Set(touches.values()),has=(...k)=>k.some(x=>keys.has(x));const btnSteer=(t.has('right')||has('KeyD','ArrowRight')?1:0)-(t.has('left')||has('KeyA','ArrowLeft')?1:0);const brake=Math.max(p.brake,t.has('brake')||has('KeyS','ArrowDown')?1:0);let throttle=Math.max(p.throttle,t.has('throttle')||has('KeyW','ArrowUp')?1:0);if(progress.data.settings?.autoGas&&brake<=0)throttle=1;const touchOrKeySteer=joySteer+btnSteer;const effSteer=(gyroEnabled&&Math.abs(touchOrKeySteer)<0.05&&Math.abs(p.steer)<0.05)?gyroSteer:(p.steer+touchOrKeySteer);return{throttle,brake,steer:C.clamp(effSteer,-1,1),handbrake:p.handbrake||t.has('handbrake')||has('Space'),nitro:p.nitro||t.has('nitro')||has('ShiftLeft','ShiftRight')}}
-window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(e.code==='KeyT'&&!overlay&&!e.repeat){e.preventDefault();const cur=renderer?.envId||'tropic';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);return}if(e.code==='KeyO'&&!overlay&&!e.repeat){e.preventDefault();toggleOrbitCam();return}if((e.code==='KeyE'||e.code==='KeyF')&&!overlay&&!e.repeat){e.preventDefault();commands.push('fire_powerup');return}if(e.code==='KeyQ'&&!overlay&&!e.repeat){e.preventDefault();commands.push('cycle_powerup');return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();gyroZero=null;gyroSteer=0;pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
+window.addEventListener('keydown',e=>{if(e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement||e.target instanceof HTMLTextAreaElement)return;if(['Escape','KeyP'].includes(e.code)&&!e.repeat){e.preventDefault();if(overlay==='garage'||overlay==='result'||overlay==='goals')toMenu();else commands.push('pause');return}if(e.code==='KeyR'&&!e.repeat){e.preventDefault();commands.push('reset');return}if(e.code==='KeyC'&&!e.repeat){e.preventDefault();cycleCamera();return}if(e.code==='KeyM'&&!e.repeat){e.preventDefault();cycleRadio();return}if(e.code==='KeyT'&&!overlay&&!e.repeat){e.preventDefault();const cur=renderer?.envId||'underpass';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);return}if(e.code==='KeyO'&&!overlay&&!e.repeat){e.preventDefault();toggleOrbitCam();return}if((e.code==='KeyE'||e.code==='KeyF')&&!overlay&&!e.repeat){e.preventDefault();commands.push('fire_powerup');return}if(e.code==='KeyQ'&&!overlay&&!e.repeat){e.preventDefault();commands.push('cycle_powerup');return}if(!overlay&&['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','ShiftLeft','ShiftRight'].includes(e.code)){e.preventDefault();keys.add(e.code)}});window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{clear();pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();pause()}});window.addEventListener('orientationchange',()=>{clear();gyroZero=null;gyroSteer=0;pause()});document.addEventListener('click',e=>{if(progress.data.sound&&e.target.closest('button,select,[data-input],.paint,.mode,.chapter-card')){audio.unlock();synth.playClick();}});
 for(const b of document.querySelectorAll('[data-input]')){b.addEventListener('pointerdown',e=>{if(overlay)return;e.preventDefault();audio.unlock();try{b.setPointerCapture(e.pointerId);}catch{}touches.set(e.pointerId,b.dataset.input);b.dataset.active='true';if(navigator.vibrate)try{navigator.vibrate(10);}catch{}haptic({duration:12,strong:0.15,weak:0.1});});for(const name of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(name,e=>{touches.delete(e.pointerId);b.dataset.active=String([...touches.values()].includes(b.dataset.input))})}
 const joyZone=$('joystickZone'),joyBase=$('joyBase'),joyStick=$('joyStick');
 if(joyZone&&joyBase&&joyStick){
   function moveJoy(cx,cy){
     const r=joyBase.getBoundingClientRect();
     const bx=r.left+r.width/2,by=r.top+r.height/2;
-    const maxR=r.width/2-10;
+    const maxR=r.width/2-12;
     const dx=cx-bx,dy=cy-by;
-    const dist=Math.hypot(dx,dy);
-    const clamped=Math.min(dist,maxR);
-    const ang=Math.atan2(dy,dx);
-    const mx=Math.cos(ang)*clamped,my=Math.sin(ang)*clamped;
+    const mx=C.clamp(dx,-maxR,maxR),my=C.clamp(dy,-12,12);
     joyStick.style.transform=`translate(${mx}px,${my}px)`;
     const nx=mx/maxR;
     joySteer=Math.abs(nx)<0.08?0:Math.sign(nx)*(Math.abs(nx)-0.08)/0.92;
@@ -9424,6 +9679,38 @@ if(joyZone&&joyBase&&joyStick){
   joyZone.addEventListener('lostpointercapture',stopJoy);
   window.addEventListener('pointerup',stopJoy);
   window.addEventListener('pointercancel',stopJoy);
+}
+// 1-Finger Touch / Mouse Drag Free Camera directly on 3D canvas (swipe anywhere to orbit car, double-tap to center!)
+const worldCanvas=$('world');
+if(worldCanvas){
+  let camPtr=null,camLastX=0,camLastY=0,lastTapTime=0,camMoved=0;
+  worldCanvas.addEventListener('pointerdown',e=>{
+    if(overlay||e.button>0||touches.has(e.pointerId)||e.pointerId===joyTouchId)return;
+    camPtr=e.pointerId;camLastX=e.clientX;camLastY=e.clientY;camMoved=0;
+    try{worldCanvas.setPointerCapture(e.pointerId);}catch{}
+  });
+  worldCanvas.addEventListener('pointermove',e=>{
+    if(camPtr===null||e.pointerId!==camPtr||overlay||!renderer)return;
+    const dx=e.clientX-camLastX,dy=e.clientY-camLastY;
+    camLastX=e.clientX;camLastY=e.clientY;camMoved+=Math.hypot(dx,dy);
+    if(camMoved>4&&renderer.dragCamera)renderer.dragCamera(dx,dy);
+  });
+  const endCamDrag=e=>{
+    if(camPtr===null||e.pointerId!==camPtr)return;
+    camPtr=null;
+    if(renderer&&renderer.endCameraDrag)renderer.endCameraDrag();
+    if(camMoved<8){
+      const now=performance.now();
+      if(now-lastTapTime<320&&renderer&&renderer.resetCameraDrag){
+        renderer.resetCameraDrag();
+        toast('🎥 Kamera ortalandı');
+      }
+      lastTapTime=now;
+    }
+  };
+  worldCanvas.addEventListener('pointerup',endCamDrag);
+  worldCanvas.addEventListener('pointercancel',endCamDrag);
+  worldCanvas.addEventListener('lostpointercapture',endCamDrag);
 }
 const CORE_PILLARS=[
   {id:'circuit',num:'01',icon:'🏆',title:'PİST YARIŞI (KARİYER)',sub:'Bölge şampiyonluğu. 3 AI rakip, podyum ve nakit ödül.',pr:320},
@@ -9511,8 +9798,14 @@ if($('gyroBtn'))$('gyroBtn').onclick=()=>{setGyroMode(!gyroEnabled);};
 if($('gyroHudBar'))$('gyroHudBar').onclick=calibrateGyro;
 if($('firePowerupBtn'))$('firePowerupBtn').onclick=e=>{e.stopPropagation();fireActivePowerup();};
 document.querySelectorAll('[data-env]').forEach(btn=>{btn.onclick=e=>{e.stopPropagation();setEnvironmentMode(btn.dataset.env);};});
-if($('envCycleMobile'))$('envCycleMobile').onclick=e=>{e.stopPropagation();const cur=renderer?.envId||'tropic';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);};
+if($('envCycleMobile'))$('envCycleMobile').onclick=e=>{e.stopPropagation();const cur=renderer?.envId||'underpass';setEnvironmentMode(ENV_ORDER[(ENV_ORDER.indexOf(cur)+1)%ENV_ORDER.length]);};
 if($('orbitCamBtn'))$('orbitCamBtn').onclick=e=>{e.stopPropagation();toggleOrbitCam();};
+if($('mpQuickPlayBtn'))$('mpQuickPlayBtn').onclick=()=>{
+  choose('pro_circuit');
+  const mpEl=$('mpPanel');
+  if(mpEl){mpEl.hidden=false;mpEl.scrollIntoView({behavior:'smooth',block:'center'});}
+  toast('🌐 1v1 Oda hazır! WhatsApp veya link ile arkadaşını davet et.');
+};
 document.querySelectorAll('.pu-slot').forEach(btn=>{
   btn.onclick=e=>{
     e.stopPropagation();

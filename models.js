@@ -99,8 +99,8 @@ function unpackVehiclePart(part){
 
 function upgradePaintColor(hex){
   const c=col(hex);
-  // Elevate pitch-black starter paint to sleek Metallic Obsidian Graphite so clearcoat reflections sing!
-  if(c[0]<0.08&&c[1]<0.09&&c[2]<0.11)return [0.16,0.195,0.25];
+  // True deep piano/obsidian jet-black lacquer for Midnight Underpass clearcoat reflections!
+  if(c[0]<0.08&&c[1]<0.09&&c[2]<0.11)return [0.036,0.042,0.054];
   return c;
 }
 
@@ -124,10 +124,10 @@ function buildColoredStream(geo,palette){
 
 function makePalette(shape,paint,wheelTier){
   const pc=upgradePaintColor(paint);
-  // Contrasting Forza livery stripe colors per car & base paint
+  // Contrasting Forza livery stripe colors per car & base paint (subtle satin graphite on jet-black fastback!)
   const lum=pc[0]*0.3+pc[1]*0.59+pc[2]*0.11;
   let stripe=[0.95,0.28,0.06];
-  if(shape===0)stripe=lum<0.25?[0.88,0.72,0.34]:[0.10,0.12,0.15];
+  if(shape===0)stripe=lum<0.10?[0.065,0.072,0.088]:(lum<0.25?[0.88,0.72,0.34]:[0.10,0.12,0.15]);
   else if(shape===1)stripe=[0.96,0.30,0.04]; // Iconic Gulf Heritage Orange
   else stripe=[0.92,0.10,0.14];             // Iconic Audi Sport Crimson
 

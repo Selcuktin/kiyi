@@ -98,8 +98,24 @@ function ortho(l,r,b,t,n,f,out){
   o[12]=-(r+l)/(r-l);o[13]=-(t+b)/(t-b);o[14]=-(f+n)/(f-n);o[15]=1;
   return o;
 }
-/* 4 Photographic Atmosphere Presets (HALCYON / Forza Coastal Realism) */
+/* 5 Photographic Atmosphere Presets (Midnight Underpass + HALCYON / Forza Coastal Realism) */
 const ENV_PRESETS={
+  underpass:{
+    id:'underpass',label:'Gece Geçit',
+    sunDir:norm([-0.46,0.34,-0.82]),
+    sunCol:[0.72,0.78,0.92],
+    skyZenith:[0.060,0.088,0.145],
+    skyMid:[0.140,0.178,0.252],
+    skyHorizon:[0.225,0.258,0.325],
+    cloudLit:[0.34,0.38,0.45],
+    cloudDark:[0.088,0.106,0.152],
+    fogCol:[0.155,0.188,0.242],
+    ambLow:[0.085,0.095,0.115],
+    ambHigh:[0.25,0.30,0.39],
+    waterShallow:[0.03,0.22,0.30],
+    waterDeep:[0.012,0.06,0.13],
+    nightMix:0.72,wetBoost:0.95,exposure:1.12
+  },
   tropic:{
     id:'tropic',label:'Tropik',
     sunDir:norm([-0.54,0.54,-0.64]),
@@ -228,11 +244,12 @@ function createAsphaltTexture(g){
     // Subtle longitudinal tire wear darken
     const laneTrack=Math.exp(-Math.pow((u-0.28)*7,2))+Math.exp(-Math.pow((u-0.72)*7,2));
     const grain=h[y*S+x];
-    const alb=Math.max(18,Math.min(72,Math.round((0.11+grain*0.09-laneTrack*0.025)*255)));
-    const nx=Math.max(-1,Math.min(1,(hL-hR)*2.2));
-    const nz=Math.max(-1,Math.min(1,(hD-hU)*2.2));
-    // Wet puddles (low-frequency seamless FBM pockets)
-    const pud=Math.max(0,Math.min(1,(_fbm(u*4,v*4,4)-0.43)*3.1+laneTrack*0.18));
+    const alb=Math.max(16,Math.min(62,Math.round((0.095+grain*0.075-laneTrack*0.022)*255)));
+    const nx=Math.max(-1,Math.min(1,(hL-hR)*1.8));
+    const nz=Math.max(-1,Math.min(1,(hD-hU)*1.8));
+    // Large, organic silky rain-puddle sheets (Midnight Underpass wet-road signature!)
+    const macro=_vnoise(u*2,v*2,2)*0.64+_vnoise(u*4,v*4,4)*0.26+_vnoise(u*8,v*8,8)*0.10;
+    const pud=Math.max(0,Math.min(1,(macro-0.36)*2.85+laneTrack*0.16));
     data[idx]=alb;
     data[idx+1]=Math.round((nx*0.5+0.5)*255);
     data[idx+2]=Math.round((nz*0.5+0.5)*255);
@@ -634,7 +651,7 @@ precision mediump float;
 uniform vec3 eye,uCarPos,uCarDir,uTailPos;
 uniform vec3 uSunDir,uSunCol,uSkyZenith,uSkyHorizon,uFogCol,uAmbLow,uAmbHigh,uWaterShallow,uWaterDeep;
 uniform vec2 uRes;
-uniform float alpha,ghost,uTime,uHasTex,uHasRefl,uHasShadow,uClipY,uNightMix,uWetBoost,uExposure,uBraking,uPostActive,uToneDirect,uShadowTexel;
+uniform float alpha,ghost,uTime,uHasTex,uHasRefl,uHasShadow,uClipY,uNightMix,uWetBoost,uExposure,uBraking,uPostActive,uToneDirect,uShadowTexel,uLowQual;
 uniform sampler2D uTexAtlas,uTexAsphalt,uTexEnv,uTexRefl,uTexShadow;
 varying vec3 vC,vN,vW;
 varying vec2 vUV;
@@ -815,21 +832,22 @@ void main(){
   float wetness=0.0;
 
   if(mc<0.035){
-    // REALISTIC MICRO-GRAIN CHARCOAL ASPHALT + LOCALIZED PLANAR-REFLECTING RAIN PUDDLES
+    // SILKY RAIN-SLICKED CHARCOAL ASPHALT + LARGE MIRROR PUDDLES (Midnight Underpass wet road!)
     if(uHasTex>0.5){
-      vec4 aTex=texture2D(uTexAsphalt,vW.xz*0.095);
-      vec2 microN=(aTex.gb*2.0-1.0)*0.22;
-      wetness=smoothstep(0.48,0.86,aTex.a)*uWetBoost;
-      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.80));
-      float grain=0.66+aTex.r*1.45;
-      albedo=vC*grain*(1.0-wetness*0.36);
-      rough=mix(0.76,0.10,wetness);
+      vec4 aMacro=texture2D(uTexAsphalt,vW.xz*0.036);
+      vec4 aFine=texture2D(uTexAsphalt,vW.xz*0.145);
+      vec2 microN=(aFine.gb*2.0-1.0)*0.19;
+      wetness=smoothstep(0.30,0.78,aMacro.a)*uWetBoost;
+      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.88));
+      float grain=0.64+aFine.r*1.32;
+      albedo=vC*grain*(1.0-wetness*0.46);
+      rough=mix(0.72,0.055,wetness);
     }else{
       rough=0.66;wetness=uWetBoost*0.25;
     }
   }else if(mc>0.09&&mc<0.16){
-    // AUTOMOTIVE METALLIC CLEARCOAT LACQUER (photographic mirror coat + deep paint pigment)
-    rough=0.19;metal=0.46;clearcoat=1.0;
+    // GLOSSY AUTOMOTIVE CLEARCOAT LACQUER (deep obsidian pigment + crisp sky/streetlamp mirror coat!)
+    rough=0.14;metal=0.28;clearcoat=1.0;
   }else if(mc>0.17&&mc<0.47){
     // ARCHITECTURAL FACADES (Sleek Reflective Glass in Daylight -> Warm Lit Offices at Dusk/Night!)
     if(uHasTex>0.5){
@@ -850,10 +868,27 @@ void main(){
         rough=mix(0.76,0.24,litMask*uNightMix);
         emissive=fTex.rgb*litMask*1.50*smoothstep(0.22,0.85,uNightMix);
       }else{
-        // Harbor Corrugated Industrial
-        albedo=fTex.rgb*vC*1.05;
-        rough=0.52;metal=0.42;
-        emissive=fTex.rgb*litMask*1.20*smoothstep(0.25,0.85,uNightMix);
+        // Harbor Corrugated Industrial OR Weathered Street-Art Mural Concrete (mc ~ 0.46)
+        if(mc>0.452){
+          // Smooth organic painted street-art hibiscus/graffiti swirls + weathered concrete grime!
+          float angM=atan(N.z,N.x);
+          vec2 mp=vec2(angM*2.4+vW.z*0.18,vW.y*0.85);
+          float sw1=wNoise(mp*1.35+vec2(wNoise(mp*2.2),wNoise(mp*2.2+4.7))*1.35);
+          float sw2=wNoise(mp*2.6-vec2(sw1*2.1,vW.y*0.4));
+          vec3 mA=vec3(0.76,0.16,0.22); // Deep hibiscus crimson
+          vec3 mB=vec3(0.88,0.46,0.12); // Warm marigold orange
+          vec3 mC=vec3(0.08,0.52,0.58); // Tropical teal
+          vec3 mD=vec3(0.24,0.22,0.56); // Dusk violet-blue
+          vec3 mural=mix(mix(mA,mB,smoothstep(0.22,0.68,sw1)),mix(mC,mD,smoothstep(0.25,0.75,sw2)),smoothstep(0.32,0.68,wNoise(mp*0.9+3.1)));
+          // Subtle warm concrete weathering at top & curb splash grime at bottom
+          float grime=smoothstep(0.9,2.1,vW.y)*smoothstep(7.35,6.4,vW.y);
+          albedo=mix(vec3(0.24,0.26,0.29),mural*0.85,grime*0.88);
+          rough=0.78;metal=0.02;
+        }else{
+          albedo=fTex.rgb*vC*1.05;
+          rough=0.52;metal=0.42;
+          emissive=fTex.rgb*litMask*1.20*smoothstep(0.25,0.85,uNightMix);
+        }
       }
     }else{
       rough=0.42;metal=0.18;
@@ -921,22 +956,23 @@ void main(){
   float specD=(ndl>0.001)?ggxSpec(N,V,uSunDir,rough):0.0;
   vec3 spec=F*uSunCol*ndl*shadow*specD*0.68;
 
-  // Physical Environment IBL Reflection + Dual-Lobe Automotive Clearcoat
+  // Physical Environment IBL Reflection + Physically Conserved Dual-Lobe Automotive Clearcoat
   float envStr=(1.0-rough)*(1.0-rough);
-  vec3 ibl=env*mix(F,vec3(0.05+0.95*fresnel),clearcoat*0.72)*mix(0.24,1.18,envStr)*ao;
+  vec3 ibl=env*F*mix(0.18,0.88,envStr)*(1.0-clearcoat*0.56)*ao;
   if(clearcoat>0.1){
-    float coatSpec=(ndl>0.001)?ggxSpec(N,V,uSunDir,0.045)*0.65*shadow:0.0;
-    float coatF=0.05+0.95*fresnel;
-    ibl+=env*coatF*clearcoat*0.76+uSunCol*ndl*coatSpec*clearcoat;
+    float coatSpec=(ndl>0.001)?ggxSpec(N,V,uSunDir,0.042)*0.72*shadow:0.0;
+    float coatF=0.04+0.96*fresnel;
+    ibl+=env*coatF*clearcoat*0.92+uSunCol*ndl*coatSpec*clearcoat;
   }
   if(wetness>0.04){
-    ibl+=env*(0.05+0.95*omv2*omv)*wetness*0.78;
+    float wetF=0.08+0.92*omv2*omv;
+    ibl+=env*wetF*wetness*0.96;
   }
 
   vec3 color=diff+spec+ibl+emissive;
 
-  // Night / Blue-Hour Analytical Streetlights, Headlights & Taillights (fade smoothly in bright daylight!)
-  float nightL=smoothstep(0.14,0.78,uNightMix);
+  // Soft Night / Underpass Analytical Streetlights, Warm Overpass Recessed Lights & Headlights
+  float nightL=smoothstep(0.14,0.72,uNightMix)*(1.0-uLowQual);
   if(nightL>0.02){
     float rx=clamp(floor(vW.x/80.0+0.5)*80.0,-160.0,160.0);
     float dxRoad=abs(vW.x-rx);
@@ -960,9 +996,25 @@ void main(){
       if(lNdl>0.001){
         float cone=smoothstep(0.10,0.66,lDir.y);
         float atten=cone/(1.0+0.020*lDist*lDist);
-        vec3 lampCol=vec3(1.0,0.76,0.42)*nightL;
-        float lSpec=ggxSpec(N,V,lDir,max(0.075,rough))*mix(0.45,1.55,max(clearcoat,wetness));
-        color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.70);
+        vec3 lampCol=vec3(1.0,0.74,0.40)*nightL;
+        float lSpec=ggxSpec(N,V,lDir,max(0.070,rough))*mix(0.45,1.65,max(clearcoat,wetness));
+        color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.76);
+      }
+    }
+    // Warm amber recessed ceiling lights under the elevated Midnight Underpass viaduct (x ~ 16.5, y = 7.35)!
+    if(abs(vW.x-14.5)<26.0&&vW.y<7.5&&abs(vW.z)<186.0){
+      float uz=clamp(floor(vW.z/14.0+0.5)*14.0,-176.0,176.0);
+      vec3 uPos=vec3(16.2,7.30,uz);
+      vec3 toU=uPos-vW;
+      float ud=length(toU);
+      if(ud<24.0){
+        vec3 uDir=toU/max(ud,0.001);
+        float uNdl=max(dot(N,uDir),0.0);
+        float uCone=smoothstep(0.06,0.58,uDir.y);
+        float uAtten=uCone/(1.0+0.024*ud*ud);
+        vec3 uCol=vec3(1.0,0.66,0.30)*nightL*0.95;
+        float uSpec=ggxSpec(N,V,uDir,max(0.065,rough))*mix(0.4,1.8,max(clearcoat,wetness));
+        color+=uCol*uAtten*(albedo*(1.0-metal)*uNdl*0.88+F*uNdl*uSpec*0.82);
       }
     }
     vec3 toFrag=vW-uCarPos;
@@ -1055,8 +1107,8 @@ void main(){
   float sunDisc=smoothstep(0.9991,0.99965,sDot);
   col+=uSunCol*sunDisc*mix(4.2,1.6,uNightMix);
 
-  // 2. Crisp Anti-Aliased Twinkling Stars (ONLY visible in Blue Hour / twilight!)
-  if(uNightMix>0.42&&elev>0.08){
+  // 2. Crisp Anti-Aliased Twinkling Stars (ONLY visible in clear Blue Hour, NOT overcast Midnight Underpass!)
+  if(uNightMix>0.82&&elev>0.08){
     vec2 suv=vec2(az*42.0,elev*76.0);
     vec2 sid=floor(suv);
     vec2 sf=fract(suv)-0.5;
@@ -1065,7 +1117,7 @@ void main(){
       vec2 jitter=(vec2(hash21(sid+11.1),hash21(sid+27.7))-0.5)*0.55;
       float d2=length(sf-jitter);
       float twinkle=0.72+0.28*sin(uTime*2.4+r*90.0);
-      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.08,0.34,elev)*twinkle*smoothstep(0.42,0.92,uNightMix);
+      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.08,0.34,elev)*twinkle*smoothstep(0.82,0.94,uNightMix);
       vec3 sCol=mix(vec3(0.84,0.92,1.0),vec3(1.0,0.90,0.76),fract(r*17.3));
       col+=sCol*star*1.4;
     }
@@ -1187,7 +1239,8 @@ class Renderer{
     this.isSoftware=this.isRealGL&&/SwiftShader|llvmpipe|Software|Basic Render/i.test(String(g.getParameter(g.RENDERER)||'')+' '+unmaskedRend);
     this.perfTier=(this.isMobile||this.isSoftware)?1:2;this.avgFrameMs=16.6;this.perfWarmup=0;this.resScale=1.0;
     this.shadowReady=false;this.reflReady=false;
-    this.envId='tropic';this.env=ENV_PRESETS.tropic;this.autoCam=false;
+    this.envId='underpass';this.env=ENV_PRESETS.underpass;this.autoCam=false;
+    this.camDragYaw=0;this.camDragPitch=0;this.camDragIdle=99;this.camDragging=false;
     this.program=this.programOf(MAIN_VS,MAIN_FS);
     this.att=['P','N','C'].map(n=>g.getAttribLocation(this.program,n));
     this.attUV=g.getAttribLocation(this.program,'UV');
@@ -1195,7 +1248,7 @@ class Renderer{
     this.u=Object.fromEntries([
       'VP','M','uLightVP','eye','alpha','ghost','uCarPos','uCarDir','uTailPos',
       'uSunDir','uSunCol','uSkyZenith','uSkyHorizon','uFogCol','uAmbLow','uAmbHigh','uWaterShallow','uWaterDeep',
-      'uRes','uTime','uHasTex','uHasRefl','uHasShadow','uClipY','uNightMix','uWetBoost','uExposure','uBraking','uPostActive','uToneDirect','uShadowTexel',
+      'uRes','uTime','uHasTex','uHasRefl','uHasShadow','uClipY','uNightMix','uWetBoost','uExposure','uBraking','uPostActive','uToneDirect','uShadowTexel','uLowQual',
       'uTexAtlas','uTexAsphalt','uTexEnv','uTexRefl','uTexShadow'
     ].map(n=>[n,g.getUniformLocation(this.program,n)]));
 
@@ -1426,6 +1479,16 @@ class Renderer{
     this.shadowReady=false;this.reflReady=false;
     return this.envId;
   }
+
+  dragCamera(dx,dy){
+    this.camDragYaw=C.wrap((this.camDragYaw||0)-dx*0.0068);
+    this.camDragPitch=C.clamp((this.camDragPitch||0)+dy*0.0046,-0.24,0.68);
+    this.camDragIdle=0;
+    this.camDragging=true;
+    if(this.autoCam)this.autoCam=false;
+  }
+  endCameraDrag(){this.camDragging=false;this.camDragIdle=0;}
+  resetCameraDrag(){this.camDragYaw=0;this.camDragPitch=0;this.camDragIdle=99;this.camDragging=false;}
 
   _makeFBO(w,h,withDepth,nearest=false){
     const g=this.gl;
@@ -1898,6 +1961,158 @@ class Renderer{
       const ocean=[];
       plane12(ocean,-160,-0.62,40,1750,1750,'#0e5c6b',MC.WATER);
       this.oceanMesh=this.upload12(ocean);
+
+      // 1c. MIDNIGHT UNDERPASS ARCHITECTURAL CORRIDOR (Elevated Concrete Highway Viaduct, Vibrant Street-Art Mural
+      // Columns, Warm Recessed Ceiling Lights, Illuminated Storefronts, Curved Tropical Palms & Overhead Utility Wires!)
+      const up=[];
+      const isCrossRoad=z=>C.ROADS.some(r=>Math.abs(z-r)<14.0);
+      // Helper: draw thin oriented 3D wire / cable beam between two points
+      const addWire=(a,b,rad,hex)=>{
+        const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];
+        const l=Math.hypot(dx,dy,dz)||1;
+        const px=-dz/l*rad,pz=dx/l*rad;
+        quad12(up,[a[0]-px,a[1],a[2]-pz],[a[0]+px,a[1],a[2]+pz],[b[0]+px,b[1],b[2]+pz],[b[0]-px,b[1],b[2]-pz],hex,MC.METAL,[0,1,0]);
+        quad12(up,[a[0],a[1]-rad,a[2]],[a[0],a[1]+rad,a[2]],[b[0],b[1]+rad,b[2]],[b[0],b[1]-rad,b[2]],hex,MC.METAL,[1,0,0]);
+      };
+      // Helper: lush curved tropical palm tree with 8 arched radiating fronds (ZERO low-poly octahedrons!)
+      const addPalm=(px,pz,h,leanX,leanZ,seed)=>{
+        let cx=px,cy=0.14,cz=pz;
+        const segs=5,sh=h/segs;
+        for(let i=0;i<segs;i++){
+          const nx=cx+leanX*(i*0.18+0.12),ny=cy+sh,nz=cz+leanZ*(i*0.18+0.12);
+          const r0=0.25-i*0.028,r1=0.25-(i+1)*0.028;
+          const bark=(i%2===0)?'#3d3128':'#4b3c31';
+          for(let s=0;s<6;s++){
+            const a=s*Math.PI/3,b=(s+1)*Math.PI/3;
+            quad12(up,[cx+Math.cos(a)*r0,cy,cz+Math.sin(a)*r0],[cx+Math.cos(b)*r0,cy,cz+Math.sin(b)*r0],[nx+Math.cos(b)*r1,ny,nz+Math.sin(b)*r1],[nx+Math.cos(a)*r1,ny,nz+Math.sin(a)*r1],bark,MC.CONCRETE);
+          }
+          cx=nx;cy=ny;cz=nz;
+        }
+        // Lush 12-frond double-tier tropical palm crown (silhouettes organically against overcast twilight sky!)
+        for(let fi=0;fi<12;fi++){
+          const tier=fi<6?0:1;
+          const ang=(fi%6)*(Math.PI/3)+seed*0.7+tier*0.52;
+          const dirX=Math.cos(ang),dirZ=Math.sin(ang);
+          const sideX=-dirZ,sideZ=dirX;
+          const fLen=(tier===0?3.8:2.9)+(fi%3)*0.35;
+          const arch=tier===0?(0.55+(fi%2)*0.25):(1.25+(fi%2)*0.22);
+          const droop=tier===0?-0.95:-0.25;
+          const p0=[cx,cy+tier*0.18,cz];
+          const p1=[cx+dirX*fLen*0.48,cy+arch,cz+dirZ*fLen*0.48];
+          const p2=[cx+dirX*fLen,cy+droop,cz+dirZ*fLen];
+          const w1=0.44,w2=0.30;
+          const fCol=tier===0?'#18361c':'#234824';
+          tri12(up,p0,[p1[0]-sideX*w1,p1[1],p1[2]-sideZ*w1],[p1[0]+sideX*w1,p1[1],p1[2]+sideZ*w1],fCol,MC.FOLIAGE,[0,1,0]);
+          tri12(up,p0,[p1[0]+sideX*w1,p1[1],p1[2]+sideZ*w1],[p1[0]-sideX*w1,p1[1],p1[2]-sideZ*w1],'#132a16',MC.FOLIAGE,[0,-1,0]);
+          tri12(up,[p1[0]-sideX*w2,p1[1],p1[2]-sideZ*w2],p2,[p1[0]+sideX*w2,p1[1],p1[2]+sideZ*w2],'#264c26',MC.FOLIAGE,[0,1,0]);
+          tri12(up,[p1[0]+sideX*w2,p1[1],p1[2]+sideZ*w2],p2,[p1[0]-sideX*w2,p1[1],p1[2]-sideZ*w2],'#142c17',MC.FOLIAGE,[0,-1,0]);
+        }
+      };
+
+      // A. Monumental Elevated Concrete Highway Viaduct running down the RIGHT flank of the central x=0 boulevard!
+      // Positioned cleanly at x = 13.0 .. 22.8 (100% clear of the x = -12 .. +12 roadway!)
+      box12(up,18.0,8.25,-4,9.8,1.55,356,'#4a4f56',MC.CONCRETE); // Main box-girder concrete deck
+      box12(up,13.15,9.45,-4,0.48,0.95,356,'#595f67',MC.CONCRETE); // West concrete Jersey barrier facing boulevard
+      box12(up,22.85,9.45,-4,0.48,0.95,356,'#43484f',MC.CONCRETE); // East concrete barrier
+      box12(up,13.2,7.48,-4,0.65,0.22,356,'#343940',MC.CONCRETE); // Ribbed fascia shadow ledge
+      // Upper viaduct sleek streetlamp standards
+      for(let z=-170;z<=166;z+=24){
+        box12(up,13.18,12.1,z,0.18,4.6,0.18,'#181e27',MC.METAL);
+        box12(up,13.9,14.3,z,1.5,0.14,0.18,'#181e27',MC.METAL);
+        box12(up,14.5,14.18,z,0.55,0.10,0.34,'#ffd89c',MC.EMISSIVE);
+      }
+      // Ribbed concrete underside cross-beams + Linear Warm Amber Recessed Underpass Ceiling Lights!
+      for(let z=-174;z<=170;z+=14){
+        box12(up,18.0,7.36,z,9.4,0.26,0.62,'#373c44',MC.CONCRETE);
+        box12(up,15.6,7.42,z,1.15,0.08,0.52,'#ffb454',MC.EMISSIVE);
+        box12(up,20.2,7.42,z,1.15,0.08,0.52,'#ffa947',MC.EMISSIVE);
+      }
+
+      // B. Cylindrical Street-Art Mural Support Columns on Square Concrete Pedestals (organic swirling mural shader mc=0.46!)
+      for(let z=-172;z<=168;z+=20){
+        if(isCrossRoad(z))continue;
+        for(const px of[13.85,21.65]){
+          // Square concrete base pedestal + subtle curb grass tuft
+          box12(up,px,0.52,z,2.15,0.86,2.15,'#484d55',MC.CONCRETE);
+          box12(up,px-1.18,0.22,z+0.8,0.35,0.28,0.55,'#254020',MC.FOLIAGE);
+          // 12-sided smooth cylindrical pier rendered with smooth organic painted street-art mural shader (mc=0.46)!
+          const yStart=0.95,yTop=7.42,rad=0.84,mMc=px<18?0.46:MC.CONCRETE;
+          for(let s=0;s<12;s++){
+            const a=s*Math.PI/6,b=(s+1)*Math.PI/6;
+            const nx=Math.cos((a+b)*0.5),nz=Math.sin((a+b)*0.5);
+            quad12(up,[px+Math.cos(a)*rad,yStart,z+Math.sin(a)*rad],[px+Math.cos(b)*rad,yStart,z+Math.sin(b)*rad],[px+Math.cos(b)*rad,yTop,z+Math.sin(b)*rad],[px+Math.cos(a)*rad,yTop,z+Math.sin(a)*rad],'#50565e',mMc,[nx,0,nz]);
+          }
+          // Concrete pier capital beam
+          box12(up,px,7.28,z,2.35,0.44,2.35,'#42474f',MC.CONCRETE);
+        }
+      }
+
+      // C. Distant Concrete Overpass Cross-Spans (placed cleanly at z=36 & z=-92 — leaves spawn sky & z=112 gantry wide open!)
+      for(const cz of[36,-92]){
+        box12(up,-2.5,8.65,cz,31.0,1.45,9.2,'#464b53',MC.CONCRETE);
+        box12(up,-2.5,9.75,cz-4.4,31.0,0.85,0.45,'#575d66',MC.CONCRETE);
+        box12(up,-2.5,9.75,cz+4.4,31.0,0.85,0.45,'#575d66',MC.CONCRETE);
+        for(const lx of[-7.5,0.0,7.5]){
+          box12(up,lx,7.90,cz,2.6,0.08,0.65,'#ffb85c',MC.EMISSIVE);
+        }
+        box12(up,-14.4,4.0,cz,2.4,7.9,2.4,'#444951',0.46);
+      }
+
+      // D. Architectural Multi-Pane Warm-Lit Urban Storefronts (mullioned shop bays, dark tinted glass, subtle warm interior glow & teal awnings!)
+      const shopAwningCols=['#0f5e59','#8c3f12','#144f6e','#7a1c36','#1d5c38'];
+      const shopPaneCols=['#6b4e2a','#234b46','#5c4328','#264359','#634224'];
+      const shopSignCols=['#d98a36','#38bdf8','#f59e0b','#34d399','#f472b6'];
+      let si=0;
+      const addStorefront=(xWall,faceSign,z)=>{
+        const awC=shopAwningCols[si%shopAwningCols.length];
+        const pnC=shopPaneCols[si%shopPaneCols.length];
+        const sgC=shopSignCols[si%shopSignCols.length];
+        si++;
+        const xBox=xWall-faceSign*1.8;
+        // Dark brick/concrete storefront masonry block + cornice
+        box12(up,xBox,2.55,z,3.6,5.1,12.2,'#1d1c22',MC.CONCRETE);
+        box12(up,xWall+faceSign*0.08,5.1,z,0.35,0.28,12.4,'#2d3038',MC.CONCRETE);
+        // 3 framed storefront window bays separated by dark steel mullions + kickplate!
+        const xF=xWall+faceSign*0.03;
+        for(let bi=-1;bi<=1;bi++){
+          const bz=z+bi*3.55;
+          const z0=bz-1.45,z1=bz+1.45;
+          const a0=faceSign>0?z0:z1,a1=faceSign>0?z1:z0;
+          // Deep warm-lit shop interior pane (reflective tinted glass + subtle interior warmth, NOT blown-out flat white!)
+          quad12(up,[xF,0.75,a0],[xF,0.75,a1],[xF,2.85,a1],[xF,2.85,a0],pnC,MC.GLASS,[faceSign,0,0]);
+          // Subtle warm upper shop interior light bar behind window transom
+          quad12(up,[xF+faceSign*0.01,2.55,a0],[xF+faceSign*0.01,2.55,a1],[xF+faceSign*0.01,2.82,a1],[xF+faceSign*0.01,2.82,a0],'#d89a4a',MC.EMISSIVE,[faceSign,0,0]);
+        }
+        // Subtle painted mural frieze above awning + small glowing shopfront sign plaque
+        const fz0=faceSign>0?(z-5.6):(z+5.6),fz1=faceSign>0?(z+5.6):(z-5.6);
+        quad12(up,[xF,3.62,fz0],[xF,3.62,fz1],[xF,4.78,fz1],[xF,4.78,fz0],'#35323b',0.46,[faceSign,0,0]);
+        const sz0=faceSign>0?(z-1.6):(z+1.6),sz1=faceSign>0?(z+1.6):(z-1.6);
+        quad12(up,[xF+faceSign*0.05,3.88,sz0],[xF+faceSign*0.05,3.88,sz1],[xF+faceSign*0.05,4.42,sz1],[xF+faceSign*0.05,4.42,sz0],sgC,MC.EMISSIVE,[faceSign,0,0]);
+        // Slanted fabric awning over sidewalk
+        const az0=faceSign>0?(z-5.6):(z+5.6),az1=faceSign>0?(z+5.6):(z-5.6);
+        quad12(up,[xWall,3.52,az0],[xWall,3.52,az1],[xWall+faceSign*1.15,3.02,az1],[xWall+faceSign*1.15,3.02,az0],awC,MC.CONCRETE,[faceSign*0.45,0.89,0]);
+      };
+      for(let z=-156;z<=156;z+=18){
+        if(isCrossRoad(z))continue;
+        addStorefront(-14.6,1,z);  // Left promenade shopfronts
+        addStorefront(23.2,-1,z);  // Under-overpass east shopfronts
+      }
+
+      // E. Lush Curved Tropical Palm Trees along left promenade & overpass bays + Overhead Diagonal Utility Wires!
+      let pi=0;
+      for(let z=-166;z<=162;z+=22){
+        if(isCrossRoad(z))continue;
+        addPalm(-13.2,z,7.4+(pi%3)*0.9,0.22+(pi%2)*0.12,(pi%2===0?0.12:-0.12),pi);
+        if(pi%2===0)addPalm(12.6,z+9,6.0,-0.20,0.08,pi+3);
+        // Dark metal gooseneck utility pole on left curb + diagonal overhead power lines across sky!
+        box12(up,-12.9,4.5,z+6,0.18,9.0,0.18,'#151a22',MC.METAL);
+        box12(up,-12.0,8.7,z+6,2.0,0.12,0.14,'#151a22',MC.METAL);
+        box12(up,-11.2,8.58,z+6,0.52,0.09,0.28,'#ffe3ad',MC.EMISSIVE);
+        addWire([-12.9,8.95,z+6],[13.15,9.75,z-10],0.032,'#10151d');
+        addWire([-12.9,8.45,z+6],[13.15,9.35,z-10],0.026,'#10151d');
+        pi++;
+      }
+      this.underpassMesh=this.upload12(up);
     }
 
     // 2. Pro GP Start/Finish Grid & Gantry (ONLY drawn in mode === 'pro_circuit', NEVER blocks free-roam city!)
@@ -2127,6 +2342,7 @@ class Renderer{
     if(isPro&&this.proCircuitMesh){
       this._drawShadowMesh(this.proCircuitMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length){
+      if(this.underpassMesh)this._drawShadowMesh(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible([cx,0,cz],220))this._drawShadowMesh(ck.mesh,IDENTITY);
@@ -2185,6 +2401,7 @@ class Renderer{
     if(isPro&&this.proCircuitMesh){
       this.draw(this.proCircuitMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length){
+      if(this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible(this.eye,420))this.draw(ck.mesh,IDENTITY);
@@ -2279,13 +2496,29 @@ class Renderer{
     const cam=this.camera.update(p,paused?0:dt,portrait,menu,this.reduced,camWorld);
     this.eye=[cam.eye[0],cam.eye[1],cam.eye[2]];
     this.target=[cam.target[0],cam.target[1],cam.target[2]];
-    // Cinematic HALCYON-style Auto Camera orbit mode (toggleable live while cruising!)
+    // Cinematic Auto Camera orbit OR 1-Finger Touch/Mouse Drag Free Camera (with smooth spring auto-return!)
+    if(!this.camDragging&&this.camDragIdle<10)this.camDragIdle+=(paused?0:dt);
+    if(!this.camDragging&&this.camDragIdle>2.2&&(Math.abs(this.camDragYaw)>0.002||Math.abs(this.camDragPitch)>0.002)){
+      const ret=1-Math.exp(-3.6*(paused?0:dt));
+      this.camDragYaw*=(1-ret);this.camDragPitch*=(1-ret);
+      if(Math.abs(this.camDragYaw)<0.002)this.camDragYaw=0;
+      if(Math.abs(this.camDragPitch)<0.002)this.camDragPitch=0;
+    }
     if(this.autoCam&&!menu&&this.isRealGL){
-      const oa=(time||0)*0.34,rad=9.2;
-      this.eye=[p.x+Math.sin(oa)*rad,(p.y||0)+2.85+Math.sin(oa*0.6)*0.75,p.z+Math.cos(oa)*rad];
+      const oa=(time||0)*0.34,rad=8.4;
+      this.eye=[p.x+Math.sin(oa)*rad,(p.y||0)+2.15+Math.sin(oa*0.6)*0.55,p.z+Math.cos(oa)*rad];
       this.target=[p.x,(p.y||0)+0.95,p.z];
+    }else if(!menu&&this.isRealGL&&(Math.abs(this.camDragYaw)>0.002||Math.abs(this.camDragPitch)>0.002)){
+      const baseYaw=(this.camera.yaw||p.yaw||0)+this.camDragYaw;
+      const dist=portrait?7.8:6.2;
+      const elev=C.clamp(0.24+this.camDragPitch,0.06,0.92);
+      const horiz=Math.cos(elev)*dist,vert=Math.sin(elev)*dist;
+      const fx=Math.sin(baseYaw),fz=-Math.cos(baseYaw);
+      this.eye=[p.x-fx*horiz,(p.y||0)+0.88+vert,p.z-fz*horiz];
+      this.target=[p.x+fx*2.6,(p.y||0)+0.98,p.z+fz*2.6];
     }else if(!menu&&!this.reduced&&this.isRealGL){
-      // Subtle high-speed suspension micro-feel & natural corner apex look-outside
+      // Sleek low-slung Midnight Underpass chase angle + suspension micro-feel + corner apex swing
+      if(this.camera.mode===0&&!portrait){this.eye[1]-=0.34;this.target[1]-=0.14;}
       const spdN=Math.min(1,Math.abs(p.speed||0)/55);
       const latSwing=(p.steer||0)*spdN*0.55;
       const rx=Math.cos(p.yaw||0),rz=Math.sin(p.yaw||0);
@@ -2379,6 +2612,7 @@ class Renderer{
       g.uniform1f(this.u.uHasRefl,didRefl?1:0);
       g.uniform1f(this.u.uHasShadow,didShadow?1:0);
       g.uniform1f(this.u.uShadowTexel,this.shadowFBO?(1.0/this.shadowFBO.w):0.001);
+      g.uniform1f(this.u.uLowQual,this.quality==='low'?1:0);
       this._uploadEnvUniforms(false,usePost);
     }
 
@@ -2403,12 +2637,14 @@ class Renderer{
       if(!this.proCircuitIsForza&&this.proGpStartMesh)this.draw(this.proGpStartMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length&&this.isRealGL){
       this.draw(this.forzaBase,IDENTITY);
+      if(this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
         if(ck.isVisible(this.eye,chunkRange))this.draw(ck.mesh,IDENTITY);
       }
     }else if(this.chunks&&this.chunks.length){
       this.draw(this.isRealGL?this.forzaBase:this.cityBase,IDENTITY);
+      if(this.isRealGL&&this.underpassMesh)this.draw(this.underpassMesh,IDENTITY);
       for(let i=0;i<this.chunks.length;i++){
         const ck=this.chunks[i];
         if(ck.isVisible(this.eye,lowMode?260:380))this.draw(ck.mesh,IDENTITY);
