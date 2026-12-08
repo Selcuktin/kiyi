@@ -1,6 +1,6 @@
 {
-  "passed": 13,
-  "failed": 0,
+  "passed": 12,
+  "failed": 1,
   "results": [
     {
       "name": "Separated or vertically disjoint cars never collide",
@@ -36,7 +36,8 @@
     },
     {
       "name": "Shared-physics rivals complete 2 ordered laps with live traffic",
-      "pass": true
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(C.onRoad(b.state.x,b.state.z))\n\n    at C:\\Users\\aslan\\Downloads\\KIYI-2.1-integration-candidate\\KIYI-2.1-candidate\\test-dynamics.cjs:14:418\n    at test (C:\\Users\\aslan\\Downloads\\KIYI-2.1-integration-candidate\\KIYI-2.1-candidate\\test-dynamics.cjs:2:54)\n    at Object.<anonymous> (C:\\Users\\aslan\\Downloads\\KIYI-2.1-integration-candidate\\KIYI-2.1-candidate\\test-dynamics.cjs:14:26)\n    at Module._compile (node:internal/modules/cjs/loader:1871:14)\n    at Object..js (node:internal/modules/cjs/loader:2002:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47"
     },
     {
       "name": "Shared-physics rivals complete 3 ordered laps with live traffic",

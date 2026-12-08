@@ -83,13 +83,88 @@ function model(p,out){
   return o;
 }
 function perspective(fovRad,aspect,out){
-  const o=out||scratch(),f=1/Math.tan(fovRad/2),n=.55,d=650,k=1/(n-d);
+  const o=out||scratch(),f=1/Math.tan(fovRad/2),n=.55,d=950,k=1/(n-d);
   o[0]=f/aspect;o[1]=0;o[2]=0;o[3]=0;
   o[4]=0;o[5]=f;o[6]=0;o[7]=0;
   o[8]=0;o[9]=0;o[10]=(d+n)*k;o[11]=-1;
   o[12]=0;o[13]=0;o[14]=2*d*n*k;o[15]=0;
   return o;
 }
+function ortho(l,r,b,t,n,f,out){
+  const o=out||scratch();
+  o[0]=2/(r-l);o[1]=0;o[2]=0;o[3]=0;
+  o[4]=0;o[5]=2/(t-b);o[6]=0;o[7]=0;
+  o[8]=0;o[9]=0;o[10]=-2/(f-n);o[11]=0;
+  o[12]=-(r+l)/(r-l);o[13]=-(t+b)/(t-b);o[14]=-(f+n)/(f-n);o[15]=1;
+  return o;
+}
+/* 4 Photographic Atmosphere Presets (HALCYON / Forza Coastal Realism) */
+const ENV_PRESETS={
+  tropic:{
+    id:'tropic',label:'Tropik',
+    sunDir:norm([-0.54,0.54,-0.64]),
+    sunCol:[1.46,1.35,1.16],
+    skyZenith:[0.07,0.34,0.78],
+    skyMid:[0.26,0.60,0.89],
+    skyHorizon:[0.72,0.88,0.95],
+    cloudLit:[1.06,1.03,0.99],
+    cloudDark:[0.48,0.62,0.78],
+    fogCol:[0.66,0.83,0.92],
+    ambLow:[0.20,0.25,0.28],
+    ambHigh:[0.46,0.66,0.88],
+    waterShallow:[0.04,0.68,0.72],
+    waterDeep:[0.012,0.20,0.36],
+    nightMix:0.0,wetBoost:0.24,exposure:1.06
+  },
+  golden:{
+    id:'golden',label:'Altın',
+    sunDir:norm([-0.74,0.17,-0.65]),
+    sunCol:[1.72,0.94,0.42],
+    skyZenith:[0.13,0.22,0.48],
+    skyMid:[0.50,0.38,0.52],
+    skyHorizon:[0.98,0.60,0.32],
+    cloudLit:[1.18,0.74,0.42],
+    cloudDark:[0.30,0.25,0.42],
+    fogCol:[0.82,0.56,0.42],
+    ambLow:[0.19,0.15,0.14],
+    ambHigh:[0.44,0.38,0.52],
+    waterShallow:[0.06,0.42,0.46],
+    waterDeep:[0.020,0.10,0.20],
+    nightMix:0.28,wetBoost:0.50,exposure:1.08
+  },
+  morning:{
+    id:'morning',label:'Sabah',
+    sunDir:norm([0.66,0.27,-0.70]),
+    sunCol:[1.38,1.20,0.98],
+    skyZenith:[0.16,0.36,0.66],
+    skyMid:[0.48,0.66,0.82],
+    skyHorizon:[0.88,0.84,0.78],
+    cloudLit:[1.08,0.99,0.91],
+    cloudDark:[0.48,0.57,0.69],
+    fogCol:[0.77,0.82,0.85],
+    ambLow:[0.20,0.24,0.28],
+    ambHigh:[0.48,0.62,0.78],
+    waterShallow:[0.06,0.54,0.58],
+    waterDeep:[0.018,0.16,0.28],
+    nightMix:0.06,wetBoost:0.36,exposure:1.06
+  },
+  blue:{
+    id:'blue',label:'Mavi Saat',
+    sunDir:norm([-0.44,0.13,-0.89]),
+    sunCol:[0.62,0.74,1.12],
+    skyZenith:[0.018,0.048,0.135],
+    skyMid:[0.068,0.135,0.29],
+    skyHorizon:[0.26,0.20,0.34],
+    cloudLit:[0.58,0.36,0.49],
+    cloudDark:[0.055,0.095,0.19],
+    fogCol:[0.10,0.15,0.27],
+    ambLow:[0.075,0.095,0.155],
+    ambHigh:[0.18,0.28,0.46],
+    waterShallow:[0.02,0.18,0.30],
+    waterDeep:[0.008,0.045,0.11],
+    nightMix:0.95,wetBoost:0.78,exposure:1.10
+  }
+};
 const BASIS={rx:1,ry:0,rz:0,ux:0,uy:1,uz:0,fx:0,fy:0,fz:-1};
 function lookAt(e,t,out){
   const o=out||scratch();
@@ -350,64 +425,46 @@ function createFacadeAtlasTexture(g){
   return tex;
 }
 
-function createNightCityEnvTexture(g){
-  const W=512,H=256,cv=document.createElement('canvas');
+function createSkyEnvTexture(g,preset,existingTex=null){
+  const P=preset||ENV_PRESETS.tropic;
+  const W=256,H=128,cv=document.createElement('canvas');
   cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d');
-  // Rich Equirectangular Forza Coastal Night Metropolis IBL Reflection Map
+  const toCss=(c,a=1)=>`rgba(${Math.min(255,Math.round(c[0]*255))},${Math.min(255,Math.round(c[1]*255))},${Math.min(255,Math.round(c[2]*255))},${a})`;
   const sky=ctx.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0.00,'#040919');
-  sky.addColorStop(0.24,'#0a1834');
-  sky.addColorStop(0.41,'#1e2e56');
-  sky.addColorStop(0.47,'#6e3b64');
-  sky.addColorStop(0.505,'#ee964f');
-  sky.addColorStop(0.535,'#285272');
-  sky.addColorStop(0.72,'#0c1522');
-  sky.addColorStop(1.00,'#04070d');
+  sky.addColorStop(0.00,toCss(P.skyZenith));
+  sky.addColorStop(0.32,toCss(P.skyMid));
+  sky.addColorStop(0.49,toCss(P.skyHorizon));
+  sky.addColorStop(0.52,toCss(P.waterShallow));
+  sky.addColorStop(0.68,toCss(P.waterDeep));
+  sky.addColorStop(1.00,toCss(P.ambLow));
   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 
-  // Soft moonlight + atmospheric cyan/amber twilight glow lobes
-  const moon=ctx.createRadialGradient(W*0.24,H*0.22,3,W*0.24,H*0.22,68);
-  moon.addColorStop(0,'rgba(235,246,255,1.0)');moon.addColorStop(0.22,'rgba(135,185,250,0.52)');moon.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=moon;ctx.fillRect(0,0,W,H);
+  // Soft sunlit cumulus clouds band across upper dome for realistic car clearcoat sky reflections!
+  for(let i=0;i<18;i++){
+    const cx=((i*43+17)%W),cy=H*(0.16+((i*29)%26)/100),rx=24+(i%4)*12,ry=7+(i%3)*4;
+    const cg=ctx.createRadialGradient(cx,cy,2,cx,cy,rx);
+    cg.addColorStop(0,toCss(P.cloudLit,0.72));
+    cg.addColorStop(0.6,toCss(P.cloudDark,0.28));
+    cg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save();ctx.translate(cx,cy);ctx.scale(1,ry/rx);ctx.translate(-cx,-cy);
+    ctx.fillStyle=cg;ctx.fillRect(cx-rx,cy-rx,rx*2,rx*2);ctx.restore();
+  }
+  // Bright solar reflection highlight on equirectangular dome at exact uSunDir!
+  const az=Math.atan2(P.sunDir[2],P.sunDir[0]);
+  const sunU=(az/(2*Math.PI)+0.5)*W;
+  const sunV=(Math.acos(Math.max(-1,Math.min(1,P.sunDir[1])))/Math.PI)*H;
+  const sg=ctx.createRadialGradient(sunU,sunV,1,sunU,sunV,46);
+  sg.addColorStop(0,toCss([Math.min(1,P.sunCol[0]),Math.min(1,P.sunCol[1]),Math.min(1,P.sunCol[2])],1.0));
+  sg.addColorStop(0.24,toCss(P.cloudLit,0.62));
+  sg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=sg;ctx.fillRect(sunU-48,sunV-48,96,96);
 
-  // Studio-like overhead highway light & neon reflection ribbons (makes metallic car clearcoat gleam!)
-  for(let i=0;i<20;i++){
-    const lx=(i+0.5)*(W/20);
-    const kind=i%4;
-    const c0=kind===0?'rgba(85,235,255,0.95)':(kind===3?'rgba(255,105,185,0.82)':'rgba(255,226,162,0.96)');
-    const c1=kind===0?'rgba(32,165,245,0.34)':(kind===3?'rgba(210,45,140,0.28)':'rgba(255,165,68,0.36)');
-    const rg=ctx.createRadialGradient(lx,H*0.35,2,lx,H*0.35,24);
-    rg.addColorStop(0,c0);rg.addColorStop(0.48,c1);rg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=rg;ctx.fillRect(lx-28,H*0.16,56,H*0.38);
-  }
-  // Blurred glowing metropolis skyline band (silky Forza wet-puddle reflections, ZERO blocky pixels!)
-  const sc=document.createElement('canvas');sc.width=W;sc.height=H;
-  const sctx=sc.getContext('2d');
-  for(let i=0;i<40;i++){
-    const bx=i*(W/40),bh=14+((i*37)%28),bw=8+((i*13)%9);
-    sctx.fillStyle='#081120';sctx.fillRect(bx,H*0.5-bh,bw,bh);
-    for(let wy=H*0.5-bh+3;wy<H*0.5-2;wy+=5){
-      if(((i*7+wy)%5)<2){
-        sctx.fillStyle=((i+wy)%7===0)?'rgba(56,232,255,0.92)':(((i+wy)%9===0)?'rgba(255,82,165,0.84)':'rgba(255,210,126,0.92)');
-        sctx.fillRect(bx+1,wy,bw-2,3);
-      }
-    }
-  }
-  ctx.save();
-  try{ctx.filter='blur(5px)';}catch(_){}
-  ctx.drawImage(sc,0,0);
-  ctx.restore();
-  // Smooth vertical reflected amber, cyan & neon magenta streaks in lower hemisphere (wet road bounce!)
-  for(let i=0;i<22;i++){
-    const sx=i*(W/22)+5;
-    const lg=ctx.createLinearGradient(sx,H*0.50,sx,H*0.95);
-    const col=i%4===0?'rgba(56,225,255,0.44)':(i%4===3?'rgba(255,95,180,0.32)':'rgba(255,190,104,0.46)');
-    lg.addColorStop(0,col);lg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=lg;ctx.fillRect(sx-7,H*0.50,20,H*0.45);
-  }
+  // Subtle horizon coastal mountain & city bounce band
+  ctx.fillStyle=toCss(P.nightMix>0.5?[0.05,0.09,0.16]:[0.18,0.26,0.24],0.55);
+  ctx.fillRect(0,H*0.47,W,H*0.045);
 
-  const tex=g.createTexture();
+  const tex=existingTex||g.createTexture();
   g.bindTexture(g.TEXTURE_2D,tex);
   g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,false);
   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,cv);
@@ -448,6 +505,18 @@ class ParticlePool{
     return this;
   }
   trail(x,y,z,intensity=1){if(!(intensity>0))return this;const n=intensity>.7?2:1;for(let i=0;i<n;i++)this.spawn(DUST,x+(this.rnd()-.5)*.42,y+.08+this.rnd()*.1,z+(this.rnd()-.5)*.42,(this.rnd()-.5)*.45,.25+this.rnd()*.35,(this.rnd()-.5)*.45,.32+this.rnd()*.28*intensity,.14+this.rnd()*.08,.36,.72,.76,.80);return this;}
+  sprayPlume(x,y,z,yaw,speedRatio=0.6,wetBoost=0.35){
+    if(speedRatio<0.28)return this;
+    const sy=Math.sin(yaw),cy=Math.cos(yaw),rx=cy,rz=sy;
+    const bx=x-sy*1.45,bz=z+cy*1.45,inten=Math.min(1,speedRatio*(0.45+wetBoost));
+    for(const side of[-0.88,0.88]){
+      if(this.rnd()>0.58*inten)continue;
+      const sx=bx+rx*side+(this.rnd()-.5)*.22,sz=bz+rz*side+(this.rnd()-.5)*.22;
+      const back=2.2+speedRatio*4.5;
+      this.spawn(WATER,sx,y+0.12+this.rnd()*0.12,sz,-sy*back+(this.rnd()-.5)*1.2,0.65+this.rnd()*1.15*inten,cy*back+(this.rnd()-.5)*1.2,0.28+this.rnd()*0.26,0.14+this.rnd()*0.10,0.48,0.88,0.94,0.98);
+    }
+    return this;
+  }
   nitroTrail(x,y,z,yaw,intensity=1,pitch=0){if(!(intensity>0))return this;const s=Math.sin(yaw),c=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const fx=s*cp,fy=sp,fz=-c*cp;const bx=x-fx*2.38,by=y+.38-fy*2.38,bz=z-fz*2.38;for(let i=0;i<2;i++){const spb=14+this.rnd()*8;this.spawn(NITRO,bx+(this.rnd()-.5)*.28,by+(this.rnd()-.5)*.08,bz+(this.rnd()-.5)*.28,-fx*spb,-fy*spb+(this.rnd()-.5)*.3,-fz*spb,.07+this.rnd()*.06,.13+this.rnd()*.08,-.6,.22,.82,1.0);}return this;}
   backfireBurst(x,y,z,yaw,count=2,pitch=0){const s=Math.sin(yaw),c=Math.cos(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);const fx=s*cp,fy=sp,fz=-c*cp;const bx=x-fx*2.38,by=y+.38-fy*2.38,bz=z-fz*2.38;for(let i=0;i<count*3;i++){const spb=7+this.rnd()*9;this.spawn(BACKFIRE,bx+(this.rnd()-.5)*.26,by+(this.rnd()-.5)*.10,bz+(this.rnd()-.5)*.26,-fx*spb+(this.rnd()-.5)*1.5,-fy*spb+(this.rnd()-.5)*1.0,-fz*spb+(this.rnd()-.5)*1.5,.06+this.rnd()*.07,.20+this.rnd()*.12,-1.2,1.0,.52,.12);}for(let i=0;i<count*2;i++){const spb=5+this.rnd()*7;this.spawn(SPARK,bx,by,bz,-fx*spb+(this.rnd()-.5)*2.5,1+this.rnd()*2.5,-fz*spb+(this.rnd()-.5)*2.5,.14+this.rnd()*.16,.05,-.04,1,.85,.35);}return this;}
   speedStreaks(camEye,camTarget,count=2){let dx=camTarget[0]-camEye[0],dy=camTarget[1]-camEye[1],dz=camTarget[2]-camEye[2];const len=Math.hypot(dx,dy,dz)||1;dx/=len;dy/=len;dz/=len;const rx=BASIS.rx,ry=BASIS.ry,rz=BASIS.rz,ux=BASIS.ux,uy=BASIS.uy,uz=BASIS.uz;for(let i=0;i<count;i++){const angle=this.rnd()*6.28318,r=5.5+this.rnd()*7,d=7+this.rnd()*16;const px=camEye[0]+dx*d+rx*Math.cos(angle)*r+ux*Math.sin(angle)*r,py=camEye[1]+dy*d+ry*Math.cos(angle)*r+uy*Math.sin(angle)*r,pz=camEye[2]+dz*d+rz*Math.cos(angle)*r+uz*Math.sin(angle)*r;const sp=-26-this.rnd()*22;this.spawn(SPEED_STREAK,px,py,pz,dx*sp,dy*sp,dz*sp,.07+this.rnd()*.07,.05,.01,.88,.95,1);}return this;}
@@ -500,22 +569,52 @@ class ParticlePool{
 }
 
 /* ============================================================================
- * GLSL SHADERS — FORZA PBR + WET ASPHALT + ANALYTICAL STREETLIGHTS + SKY + BLOOM
+ * GLSL SHADERS — PHOTOREALISTIC COASTAL PBR + PLANAR REFLECTIONS + PCF SHADOWS + RAYLEIGH SKY
  * ============================================================================ */
+const SHADOW_VS=`
+attribute vec3 P;
+uniform mat4 uLightVP,M;
+varying float vDepth;
+void main(){
+  vec4 lp=uLightVP*M*vec4(P,1.0);
+  vDepth=lp.z*0.5+0.5;
+  gl_Position=lp;
+}`;
+
+const SHADOW_FS=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying float vDepth;
+vec4 packDepth(float d){
+  const vec4 bitShift=vec4(1.0,255.0,65025.0,16581375.0);
+  const vec4 bitMask=vec4(1.0/255.0,1.0/255.0,1.0/255.0,0.0);
+  vec4 enc=fract(d*bitShift);
+  enc-=enc.yzww*bitMask;
+  return enc;
+}
+void main(){
+  gl_FragColor=packDepth(clamp(vDepth,0.0,0.9999));
+}`;
+
 const MAIN_VS=`
 attribute vec3 P,N,C;
 attribute vec2 UV;
 attribute float MC;
-uniform mat4 VP,M;
+uniform mat4 VP,M,uLightVP;
 varying vec3 vC,vN,vW;
 varying vec2 vUV;
 varying float vMC,vEm;
+varying vec4 vLightPos;
 void main(){
   vec4 wp=M*vec4(P,1.0);
   vW=wp.xyz;
   vC=C;
   vUV=UV;
   vMC=MC;
+  vLightPos=uLightVP*wp;
   if(N.z>1.5){
     vN=N;
     vEm=1.0;
@@ -533,11 +632,14 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec3 eye,uCarPos,uCarDir,uTailPos;
-uniform float alpha,ghost,uTime,uHasTex,uBraking,uPostActive,uToneDirect;
-uniform sampler2D uTexAtlas,uTexAsphalt,uTexEnv;
+uniform vec3 uSunDir,uSunCol,uSkyZenith,uSkyHorizon,uFogCol,uAmbLow,uAmbHigh,uWaterShallow,uWaterDeep;
+uniform vec2 uRes;
+uniform float alpha,ghost,uTime,uHasTex,uHasRefl,uHasShadow,uClipY,uNightMix,uWetBoost,uExposure,uBraking,uPostActive,uToneDirect,uShadowTexel;
+uniform sampler2D uTexAtlas,uTexAsphalt,uTexEnv,uTexRefl,uTexShadow;
 varying vec3 vC,vN,vW;
 varying vec2 vUV;
 varying float vMC,vEm;
+varying vec4 vLightPos;
 
 const float PI=3.14159265;
 vec2 dirToEquirect(vec3 d){
@@ -548,86 +650,159 @@ vec2 dirToEquirect(vec3 d){
 vec3 sampleEnv(vec3 R){
   if(uHasTex>0.5)return texture2D(uTexEnv,dirToEquirect(normalize(R))).rgb;
   float y=clamp(R.y*0.5+0.5,0.0,1.0);
-  return mix(vec3(0.05,0.08,0.14),vec3(0.18,0.28,0.44),y);
+  return mix(uSkyHorizon,uSkyZenith,y);
 }
 float ggxSpec(vec3 N,vec3 V,vec3 L,float rough){
   vec3 H=normalize(L+V);
   float ndh=max(dot(N,H),0.0);
-  float a=max(0.03,rough*rough);
+  float a=max(0.025,rough*rough);
   float a2=a*a;
   float d=ndh*ndh*(a2-1.0)+1.0;
   return a2/(PI*d*d+0.0001);
 }
+float unpackDepth(vec4 rgba){
+  return dot(rgba,vec4(1.0,1.0/255.0,1.0/65025.0,1.0/16581375.0));
+}
+float sampleShadow(vec4 lp,float ndl){
+  if(uHasShadow<0.5)return 1.0;
+  vec3 sc=lp.xyz/max(lp.w,0.0001)*0.5+0.5;
+  if(sc.x<=0.01||sc.x>=0.99||sc.y<=0.01||sc.y>=0.99||sc.z<=0.0||sc.z>=0.995)return 1.0;
+  float bias=max(0.0052*(1.0-ndl),0.0026);
+  float tx=uShadowTexel*1.4;
+  float sh=(sc.z-bias<=unpackDepth(texture2D(uTexShadow,sc.xy)))?1.0:0.0;
+  sh+=(sc.z-bias<=unpackDepth(texture2D(uTexShadow,sc.xy+vec2(tx,tx))))?1.0:0.0;
+  sh+=(sc.z-bias<=unpackDepth(texture2D(uTexShadow,sc.xy+vec2(-tx,tx))))?1.0:0.0;
+  sh+=(sc.z-bias<=unpackDepth(texture2D(uTexShadow,sc.xy+vec2(tx,-tx))))?1.0:0.0;
+  sh+=(sc.z-bias<=unpackDepth(texture2D(uTexShadow,sc.xy+vec2(-tx,-tx))))?1.0:0.0;
+  sh*=0.2;
+  float edge=smoothstep(0.40,0.49,max(abs(sc.x-0.5),abs(sc.y-0.5)));
+  return mix(sh,1.0,edge);
+}
 vec3 acesTone(vec3 x){
+  x*=uExposure;
   return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);
+}
+float wHash(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+34.34);return fract(p.x*p.y);}
+float wNoise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(wHash(i),wHash(i+vec2(1.,0.)),f.x),mix(wHash(i+vec2(0.,1.)),wHash(i+vec2(1.,1.)),f.x),f.y);
 }
 
 void main(){
-  float dist=length((eye-vW).xz);
-  // Height-based atmospheric coastal twilight mist
-  float hFog=exp(-max(0.0,vW.y)*0.022);
-  float fog=clamp(1.0-exp(-dist*(0.0022+0.0014*hFog)),0.0,0.88);
-  vec3 fogLow=vec3(0.045,0.068,0.125)+vec3(0.06,0.028,0.05)*exp(-abs(vW.y-6.0)*0.06);
-  vec3 fogHigh=vec3(0.020,0.036,0.082);
-  vec3 fogCol=mix(fogLow,fogHigh,smoothstep(0.0,65.0,vW.y));
+  if(uClipY>-100.0&&vW.y<uClipY)discard;
+  vec3 toEye=eye-vW;
+  float dist=length(toEye);
+  vec3 V=toEye/max(dist,0.0001);
 
-  // Soft circular particle / flare billboards
+  // Physical Rayleigh/Mie Aerial Perspective Haze (crystal-clear foreground < 65m, soft misty mountain ridges!)
+  float hFog=exp(-max(0.0,vW.y)*0.014);
+  float fogDist=max(0.0,dist-62.0);
+  float fogDens=mix(0.00145,0.0023,uNightMix);
+  float fog=clamp(1.0-exp(-fogDist*fogDens*(0.58+0.42*hFog)),0.0,0.82);
+  float sunScatter=pow(max(dot(-V,uSunDir),0.0),5.0)*(1.0-uNightMix*0.75);
+  vec3 fogCol=uFogCol+uSunCol*sunScatter*0.24;
+
+  // Soft circular particle / spray / flare billboards
   if(vN.z>1.5){
     float r2=dot(vN.xy,vN.xy);
     if(r2>1.0)discard;
     float soft=smoothstep(1.0,0.04,r2);
-    vec3 pc=mix(vC,fogCol,fog*0.65);
+    vec3 pc=mix(vC,fogCol,fog*0.55);
     gl_FragColor=vec4(pc,alpha*soft);
     return;
   }
 
   vec3 N=normalize(vN+vec3(0.0,0.0001,0.0));
-  vec3 V=normalize(eye-vW);
   float mc=vMC;
 
-  // Legacy zero-normal emissives or explicit HDR emissive materials
+  // Emissive lights & holographic markers
   if(vEm>0.5||mc>0.91){
     vec3 emCol=vC;
     if(mc>0.945&&mc<0.972){
-      // Taillights & brake lights blaze deep saturated crimson LED (avoids ACES peach shift!)
-      emCol=vec3(1.0,0.028,0.015)*(1.70+uBraking*2.30);
+      emCol=vec3(1.0,0.032,0.018)*(1.55+uBraking*2.40);
     }else if(mc>0.915&&mc<=0.945){
-      // Headlight xenon LEDs blaze crisp icy white-blue
-      emCol=vec3(0.88,0.95,1.0)*2.8;
+      emCol=vec3(0.95,0.97,1.0)*(1.6+uNightMix*1.6);
     }else{
-      emCol=vC*2.1;
+      emCol=vC*(1.35+uNightMix*0.75);
     }
-    vec3 outE=mix(emCol,fogCol,fog*0.55);
+    vec3 outE=mix(emCol,fogCol,fog*0.50);
     if(uToneDirect>0.5)outE=acesTone(outE);
     gl_FragColor=vec4(outE,alpha);
     return;
   }
 
-  // Highway Directional Signs & Neon Billboards (UV Atlas Q4)
+  // Highway Directional Signs & Coastal Billboards (UV Atlas Q4)
   if(mc>0.84&&mc<=0.91){
     vec4 sTex=(uHasTex>0.5)?texture2D(uTexAtlas,vUV):vec4(vC,0.8);
-    vec3 litSign=sTex.rgb*(1.35+sTex.a*0.55);
-    vec3 outS=mix(litSign,fogCol,fog*0.72);
+    float ndlS=max(dot(N,uSunDir),0.0);
+    vec3 litSign=sTex.rgb*(mix(0.68+ndlS*0.55,1.35+sTex.a*0.55,uNightMix));
+    vec3 outS=mix(litSign,fogCol,fog*0.75);
     if(uToneDirect>0.5)outS=acesTone(outS);
     gl_FragColor=vec4(outS,alpha);
     return;
   }
 
-  // Animated Reflective Coastal Harbor Ocean Water
+  // ============================================================================
+  // PHOTOREALISTIC HALCYON-GRADE OCEAN WATER (Planar Reflections + Multi-Octave
+  // Gerstner/Capillary Normals + Translucent Turquoise Shallows + Foam + Glints!)
+  // ============================================================================
   if(mc>0.71&&mc<0.76){
-    vec2 p=vW.xz*0.09;
-    float w1=sin(p.x*1.7+uTime*1.25+cos(p.y*1.4-uTime*0.8));
-    float w2=cos(p.y*2.9-uTime*1.65+sin(p.x*2.1+uTime*0.9));
-    vec3 wn=normalize(vec3((w1+w2)*0.07,1.0,(w2-w1)*0.07));
-    vec3 R=reflect(-V,wn);
-    float fres=0.04+0.96*pow(1.0-max(dot(wn,V),0.0),4.5);
-    vec3 env=sampleEnv(R);
-    // Shimmering coastal city light reflections across harbor water
-    float shimmer=pow(max(0.0,sin(vW.z*0.24+w1*3.2)),8.0)*exp(-abs(vW.x+215.0)*0.015)*0.55;
-    vec3 waterCol=mix(vec3(0.012,0.042,0.078),env*1.15,fres)+vec3(1.0,0.68,0.34)*shimmer;
-    waterCol=mix(waterCol,fogCol,fog);
-    if(uToneDirect>0.5)waterCol=acesTone(waterCol);
-    gl_FragColor=vec4(waterCol,alpha);
+    vec2 wp=vW.xz;
+    float t=uTime;
+    // 4-octave directional ocean swell + crisp sunlit wave chop (strong HALCYON wave trough/crest contrast!)
+    float dFade=clamp(1.0-dist/460.0,0.28,1.0);
+    float w1=sin(dot(wp,vec2(0.11,0.055))+t*1.25);
+    float w2=cos(dot(wp,vec2(-0.075,0.145))-t*1.58+w1*0.45);
+    float w3=sin(dot(wp,vec2(0.32,-0.26))+t*2.35)*0.65;
+    float w4=(wNoise(wp*0.42+vec2(t*0.46,-t*0.30))-0.5)*1.8+(wNoise(wp*1.15-vec2(t*0.72,t*0.52))-0.5)*1.05;
+    float gx=(w1*0.078-w2*0.065+w3*0.082+w4*0.145)*dFade;
+    float gz=(w1*0.052+w2*0.092-w3*0.064+w4*0.130)*dFade;
+    vec3 wn=normalize(vec3(gx,1.0,gz));
+
+    // Analytical shallow lagoon depth near coastal seawall (x=-212) AND organic archipelago islands!
+    float dCoast=max(0.0,abs(wp.x+212.0));
+    float dI1=length(wp-vec2(-305.0,48.0))-44.0;
+    float dI2=length(wp-vec2(-395.0,-62.0))-68.0;
+    float dI3=length(wp-vec2(-340.0,165.0))-56.0;
+    float dI4=length(wp-vec2(-490.0,32.0))-78.0;
+    float dI5=length(wp-vec2(-435.0,-195.0))-62.0;
+    float dShore=min(dCoast,min(min(dI1,dI2),min(min(dI3,dI4),dI5)));
+    float shallow=exp(-max(0.0,dShore)*0.015);
+    // Sunlit sandy caustics + rich emerald-to-turquoise wave trough/crest depth shading!
+    float waveShade=0.78+0.28*clamp(dot(wn,uSunDir)*1.3,0.0,1.0)+0.16*w1;
+    float caust=pow(max(0.0,wNoise(wp*0.24+vec2(t*0.35,t*0.22))),1.8)*shallow*(1.0-uNightMix*0.85);
+    float subSurf=pow(max(dot(V,normalize(-uSunDir+wn*0.75)),0.0),2.6)*(1.0-uNightMix*0.75);
+    vec3 waterBody=mix(uWaterDeep,uWaterShallow,clamp(shallow*0.80+0.24,0.0,1.0))*waveShade+uWaterShallow*subSurf*0.62+vec3(0.14,0.40,0.36)*caust;
+
+    // Photographic Water Fresnel (clear dark island mirror reflections + glowing turquoise depth!)
+    float ndvW=max(dot(wn,V),0.001);
+    float omw=1.0-ndvW,omw2=omw*omw;
+    float fres=clamp(0.12+0.64*omw2*omw,0.12,0.78);
+
+    // Real-time Planar Reflection FBO distorted organically by multi-octave wave normals!
+    vec3 reflCol=sampleEnv(reflect(-V,wn));
+    if(uHasRefl>0.5){
+      vec2 rUV=vec2(gl_FragCoord.x/uRes.x,1.0-gl_FragCoord.y/uRes.y);
+      vec2 distUV=clamp(rUV+wn.xz*vec2(0.048,0.088)*dFade,vec2(0.004),vec2(0.996));
+      vec3 planar=texture2D(uTexRefl,distUV).rgb;
+      reflCol=mix(reflCol,planar,0.94);
+    }
+
+    // Crisp sparkling solar specular glints across wave crests (dual-lobe broad + razor sparkle!)
+    float sunSpecBroad=ggxSpec(wn,V,uSunDir,0.12)*0.40;
+    float sunSpecGlint=ggxSpec(wn,V,uSunDir,0.022)*2.10;
+    vec3 sunGlitter=uSunCol*(sunSpecBroad+sunSpecGlint)*max(uSunDir.y*2.2,0.30);
+
+    // Animated white coastal surf foam along shoreline & island rocks!
+    float foamWave=sin(dShore*0.70-t*2.4+w4*2.2)*0.5+0.5;
+    float foam=smoothstep(8.0,0.3,dShore)*(0.40+0.60*foamWave)*smoothstep(0.24,0.72,wNoise(wp*0.48+t*0.2));
+    vec3 foamCol=mix(vec3(0.94,0.98,1.0),uSunCol*0.75,0.20)*(1.0-uNightMix*0.55);
+
+    vec3 wCol=mix(waterBody,reflCol,fres)+sunGlitter;
+    wCol=mix(wCol,foamCol,clamp(foam*0.76,0.0,0.88));
+    wCol=mix(wCol,fogCol,fog);
+    if(uToneDirect>0.5)wCol=acesTone(wCol);
+    gl_FragColor=vec4(wCol,alpha);
     return;
   }
 
@@ -640,182 +815,200 @@ void main(){
   float wetness=0.0;
 
   if(mc<0.035){
-    // WET NIGHT ASPHALT ROAD (Procedural seamless micro-grain normal + rain puddles!)
+    // REALISTIC MICRO-GRAIN CHARCOAL ASPHALT + LOCALIZED PLANAR-REFLECTING RAIN PUDDLES
     if(uHasTex>0.5){
-      vec4 aTex=texture2D(uTexAsphalt,vW.xz*0.078);
-      vec2 microN=(aTex.gb*2.0-1.0)*0.26;
-      wetness=smoothstep(0.36,0.84,aTex.a)*0.72;
-      // Puddles flatten micro-roughness into realistic damp reflections (not plastic ice!)
-      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.72));
-      float grain=0.68+aTex.r*1.80;
+      vec4 aTex=texture2D(uTexAsphalt,vW.xz*0.095);
+      vec2 microN=(aTex.gb*2.0-1.0)*0.22;
+      wetness=smoothstep(0.48,0.86,aTex.a)*uWetBoost;
+      N=normalize(N+vec3(microN.x,0.0,microN.y)*(1.0-wetness*0.80));
+      float grain=0.66+aTex.r*1.45;
       albedo=vC*grain*(1.0-wetness*0.36);
-      rough=mix(0.64,0.14,wetness);
+      rough=mix(0.76,0.10,wetness);
     }else{
-      rough=0.52;wetness=0.25;
+      rough=0.66;wetness=uWetBoost*0.25;
     }
   }else if(mc>0.09&&mc<0.16){
-    // AUTOMOTIVE METALLIC CLEARCOAT LACQUER
-    rough=0.22;metal=0.42;clearcoat=1.0;
+    // AUTOMOTIVE METALLIC CLEARCOAT LACQUER (photographic mirror coat + deep paint pigment)
+    rough=0.19;metal=0.46;clearcoat=1.0;
   }else if(mc>0.17&&mc<0.47){
-    // TEXTURED BLENDER ARCHITECTURAL FACADES (Glass Skyscraper / Art-Deco / Industrial)
+    // ARCHITECTURAL FACADES (Sleek Reflective Glass in Daylight -> Warm Lit Offices at Dusk/Night!)
     if(uHasTex>0.5){
       vec4 fTex=texture2D(uTexAtlas,vUV);
-      albedo=fTex.rgb*vC*1.18;
       float litMask=fTex.a;
       if(mc<0.26){
-        // Glass Curtain Wall Skyscraper
-        rough=mix(0.09,0.35,litMask);
-        metal=0.32*(1.0-litMask);
-        clearcoat=0.65*(1.0-litMask);
-        emissive=fTex.rgb*litMask*1.65;
+        // Glass Curtain Wall Skyscraper: dark sky-reflecting architectural glass in daylight!
+        vec3 dayGlass=mix(vec3(0.08,0.13,0.20),fTex.rgb*0.55,0.28);
+        albedo=mix(dayGlass,fTex.rgb*vC*1.18,smoothstep(0.20,0.85,uNightMix));
+        rough=mix(0.06,0.28,litMask*uNightMix);
+        metal=0.42*(1.0-litMask*uNightMix*0.7);
+        clearcoat=0.88*(1.0-litMask*uNightMix*0.55);
+        emissive=fTex.rgb*litMask*1.65*smoothstep(0.22,0.85,uNightMix);
       }else if(mc<0.38){
-        // Art-Deco / Coastal Residential
-        rough=mix(0.68,0.22,litMask);
-        emissive=fTex.rgb*litMask*1.55;
+        // Coastal Limestone / Travertine Residential
+        vec3 dayStone=mix(vec3(0.56,0.54,0.50),fTex.rgb,0.45);
+        albedo=mix(dayStone,fTex.rgb*vC*1.12,smoothstep(0.20,0.85,uNightMix));
+        rough=mix(0.76,0.24,litMask*uNightMix);
+        emissive=fTex.rgb*litMask*1.50*smoothstep(0.22,0.85,uNightMix);
       }else{
         // Harbor Corrugated Industrial
-        rough=0.46;metal=0.48;
-        emissive=fTex.rgb*litMask*1.25;
+        albedo=fTex.rgb*vC*1.05;
+        rough=0.52;metal=0.42;
+        emissive=fTex.rgb*litMask*1.20*smoothstep(0.25,0.85,uNightMix);
       }
     }else{
-      rough=0.35;metal=0.2;
+      rough=0.42;metal=0.18;
     }
   }else if(mc>0.47&&mc<0.53){
     // WOVEN CARBON FIBER CLEARCOAT
-    float tw=0.82+0.18*sin((vW.x+vW.y)*95.0)*cos((vW.z-vW.y)*95.0);
-    albedo*=tw;rough=0.24;metal=0.18;clearcoat=0.75;
+    float tw=0.84+0.16*sin((vW.x+vW.y)*95.0)*cos((vW.z-vW.y)*95.0);
+    albedo*=tw;rough=0.22;metal=0.20;clearcoat=0.78;
   }else if(mc>0.53&&mc<0.59){
-    // BRUSHED STEEL / FORGED ALLOY RIM / STRUCTURAL METAL
-    rough=0.24;metal=0.84;
+    // BRUSHED STEEL / FORGED ALLOY RIM
+    rough=0.22;metal=0.86;
   }else if(mc>0.59&&mc<0.65){
     // MIRROR CHROME / POLISHED RIM LIP
-    rough=0.06;metal=0.98;
+    rough=0.05;metal=0.98;
   }else if(mc>0.65&&mc<0.71){
     // TINTED AUTOMOTIVE & ARCHITECTURAL GLASS
-    rough=0.04;metal=0.12;clearcoat=1.0;
+    rough=0.04;metal=0.14;clearcoat=1.0;
   }else if(mc>0.76&&mc<0.80){
-    // ORGANIC FOLIAGE / BARK
-    rough=0.82;metal=0.0;
+    // ORGANIC PHOTOGRAPHIC TERRAIN, VOLCANIC CLIFFS & MEDITERRANEAN FOLIAGE (per-pixel triplanar micro-detail!)
+    float nFine=wNoise(vW.xz*0.18)+wNoise(vW.xz*0.54)*0.5;
+    float nStrata=wNoise(vec2(vW.x*0.07+vW.z*0.07,vW.y*0.28));
+    float isTreeCanopy=step(0.08,vC.g-vC.r-0.06)*step(vC.r,0.14);
+    float slopeRock=smoothstep(0.68,0.38,N.y);
+    vec3 sandCol=vec3(0.78,0.70,0.52)*(0.86+nFine*0.16);
+    vec3 vegCol=mix(vec3(0.09,0.28,0.11),vec3(0.22,0.42,0.16),clamp(nFine*0.72,0.0,1.0));
+    vec3 rockCol=mix(vec3(0.18,0.20,0.20),vec3(0.35,0.36,0.33),nStrata);
+    vec3 terrCol=mix(vegCol,rockCol,clamp(slopeRock+smoothstep(24.0,56.0,vW.y)*0.52,0.0,1.0));
+    terrCol=mix(sandCol,terrCol,smoothstep(0.3,2.2,vW.y));
+    vec3 treeCol=mix(vec3(0.07,0.24,0.10),vec3(0.17,0.38,0.15),clamp(nFine*0.7,0.0,1.0));
+    albedo=(isTreeCanopy>0.5)?treeCol:((vW.y>0.10&&length(vW.xz)>205.0)?terrCol:(vC*(0.82+nFine*0.24)));
+    N=normalize(N+vec3((nFine-0.75)*0.30,0.0,(nStrata-0.5)*0.30));
+    rough=0.90;metal=0.0;
   }else if(mc>0.80&&mc<=0.84){
     // TIRE RUBBER / INTERIOR ALCANTARA
-    rough=0.84;metal=0.02;
+    rough=0.85;metal=0.02;
   }else{
-    // CONCRETE / CURBS / SIDEWALKS / ROAD MARKINGS
-    rough=0.66;metal=0.02;
-    if(N.y>0.85&&albedo.r>0.6){rough=0.42;} // Slight glossy road paint sheen
+    // ARCHITECTURAL CONCRETE / CURBS / SIDEWALKS / ROAD MARKINGS
+    rough=0.70;metal=0.02;
+    if(N.y>0.85&&albedo.r>0.6){rough=0.46;}
   }
 
-  // Primary Moonlight + Twilight Sky Fill + Hemisphere Ambient (fast Schlick Fresnel, zero pow!)
-  vec3 Lmoon=normalize(vec3(-0.42,0.78,0.46));
-  vec3 moonCol=vec3(0.46,0.62,0.90);
-  float ndl=max(dot(N,Lmoon),0.0);
+  // Primary Directional Sun + 3x3 PCF Soft Shadow Map + Sky Hemisphere Bounce + Ground Contact AO!
+  float ndl=max(dot(N,uSunDir),0.0);
   float ndv=max(dot(N,V),0.001);
-  vec3 R=reflect(-V,N);
-  // Wet asphalt stretches skyline/streetlamp reflections vertically toward the camera like real rain tarmac!
-  vec3 Renv=(wetness>0.04)?normalize(vec3(R.x*0.72,max(0.025,R.y*0.56),R.z*0.72)):R;
-  vec3 env=sampleEnv(Renv);
+  float shadow=(ndl>0.001)?sampleShadow(vLightPos,ndl):1.0;
+  // Subtle contact AO anchors buildings, curbs & terrain firmly onto ground plane
+  float ao=(mc>0.16&&mc<0.48)?mix(0.68,1.0,smoothstep(0.0,2.4,vW.y)):1.0;
 
-  // Ambient sky/ground hemisphere fill
-  vec3 hemi=mix(vec3(0.075,0.10,0.16),vec3(0.20,0.30,0.48),N.y*0.5+0.5);
+  vec3 R=reflect(-V,N);
+  vec3 env=sampleEnv(R);
+  // Real-time planar reflection on wet road puddles!
+  if(wetness>0.04&&uHasRefl>0.5&&N.y>0.75){
+    vec2 rUV=vec2(gl_FragCoord.x/uRes.x,1.0-gl_FragCoord.y/uRes.y);
+    vec2 distUV=clamp(rUV+N.xz*0.06,vec2(0.005),vec2(0.995));
+    vec3 roadRefl=texture2D(uTexRefl,distUV).rgb;
+    env=mix(env,roadRefl,0.85);
+  }
+
+  vec3 hemi=mix(uAmbLow,uAmbHigh,N.y*0.5+0.5)*ao;
   vec3 F0=mix(vec3(0.04),albedo,metal);
   float omv=1.0-ndv,omv2=omv*omv,fresnel=omv2*omv2*omv;
   vec3 F=F0+(vec3(1.0)-F0)*fresnel;
 
-  vec3 diff=albedo*(1.0-metal)*(hemi+moonCol*ndl*0.90);
-  float specD=(ndl>0.001)?ggxSpec(N,V,Lmoon,rough):0.0;
-  vec3 spec=F*moonCol*ndl*specD*0.62;
+  vec3 diff=albedo*(1.0-metal)*(hemi+uSunCol*ndl*shadow*0.98);
+  float specD=(ndl>0.001)?ggxSpec(N,V,uSunDir,rough):0.0;
+  vec3 spec=F*uSunCol*ndl*shadow*specD*0.68;
 
-  // Environment IBL Reflection (strength driven by smoothness + metal + Fresnel)
+  // Physical Environment IBL Reflection + Dual-Lobe Automotive Clearcoat
   float envStr=(1.0-rough)*(1.0-rough);
-  vec3 ibl=env*mix(F,vec3(0.06+0.94*fresnel),clearcoat*0.68)*mix(0.32,1.32,envStr);
-  // Dual-lobe crisp Automotive Clearcoat + subtle cool/warm rim highlight so car silhouette pops at night!
+  vec3 ibl=env*mix(F,vec3(0.05+0.95*fresnel),clearcoat*0.72)*mix(0.24,1.18,envStr)*ao;
   if(clearcoat>0.1){
-    float coatSpec=(ndl>0.001)?ggxSpec(N,V,Lmoon,0.052)*0.52:0.0;
-    float coatF=0.06+0.94*fresnel;
-    vec3 rimCol=mix(vec3(0.18,0.62,0.96),vec3(1.0,0.68,0.38),N.x*0.5+0.5);
-    ibl+=env*coatF*clearcoat*0.84+moonCol*ndl*coatSpec*clearcoat+rimCol*omv2*omv*0.26*clearcoat;
+    float coatSpec=(ndl>0.001)?ggxSpec(N,V,uSunDir,0.045)*0.65*shadow:0.0;
+    float coatF=0.05+0.95*fresnel;
+    ibl+=env*coatF*clearcoat*0.76+uSunCol*ndl*coatSpec*clearcoat;
   }
-  // Glossy rain-puddle stretched reflection boost on wet asphalt!
   if(wetness>0.04){
-    ibl+=env*(0.06+0.92*omv2*omv)*wetness*0.74;
+    ibl+=env*(0.05+0.95*omv2*omv)*wetness*0.78;
   }
 
   vec3 color=diff+spec+ibl+emissive;
 
-  // --- ANALYTICAL REAL-TIME STREETLAMP LIGHTING (0 extra draw calls, casts warm pools + wet streaks!) ---
-  float rx=clamp(floor(vW.x/80.0+0.5)*80.0,-160.0,160.0);
-  float dxRoad=abs(vW.x-rx);
-  float rz=clamp(floor(vW.z/80.0+0.5)*80.0,-160.0,160.0);
-  float dzRoad=abs(vW.z-rz);
-  vec3 lampPos;
-  if(dxRoad<=dzRoad){
-    float side=(vW.x>=rx)?10.1:-10.1;
-    float lz=clamp(floor((vW.z+182.0)/38.0+0.5)*38.0-182.0,-182.0,186.0);
-    lampPos=vec3(rx+side,6.85,lz);
-  }else{
-    float side=(vW.z>=rz)?10.1:-10.1;
-    float lx=clamp(floor((vW.x+182.0)/38.0+0.5)*38.0-182.0,-182.0,186.0);
-    lampPos=vec3(lx,6.85,rz+side);
-  }
-  vec3 toLamp=lampPos-vW;
-  float lDist=length(toLamp);
-  if(lDist<30.0){
-    vec3 lDir=toLamp/max(lDist,0.001);
-    float lNdl=max(dot(N,lDir),0.0);
-    if(lNdl>0.001){
-      float cone=smoothstep(0.10,0.66,lDir.y);
-      float atten=cone/(1.0+0.020*lDist*lDist);
-      vec3 lampCol=vec3(1.0,0.76,0.42);
-      float lSpec=ggxSpec(N,V,lDir,max(0.075,rough))*mix(0.48,1.72,max(clearcoat,wetness));
-      color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*1.02+F*lNdl*lSpec*0.76);
+  // Night / Blue-Hour Analytical Streetlights, Headlights & Taillights (fade smoothly in bright daylight!)
+  float nightL=smoothstep(0.14,0.78,uNightMix);
+  if(nightL>0.02){
+    float rx=clamp(floor(vW.x/80.0+0.5)*80.0,-160.0,160.0);
+    float dxRoad=abs(vW.x-rx);
+    float rz=clamp(floor(vW.z/80.0+0.5)*80.0,-160.0,160.0);
+    float dzRoad=abs(vW.z-rz);
+    vec3 lampPos;
+    if(dxRoad<=dzRoad){
+      float side=(vW.x>=rx)?10.1:-10.1;
+      float lz=clamp(floor((vW.z+182.0)/38.0+0.5)*38.0-182.0,-182.0,186.0);
+      lampPos=vec3(rx+side,6.85,lz);
+    }else{
+      float side=(vW.z>=rz)?10.1:-10.1;
+      float lx=clamp(floor((vW.x+182.0)/38.0+0.5)*38.0-182.0,-182.0,186.0);
+      lampPos=vec3(lx,6.85,rz+side);
+    }
+    vec3 toLamp=lampPos-vW;
+    float lDist=length(toLamp);
+    if(lDist<30.0){
+      vec3 lDir=toLamp/max(lDist,0.001);
+      float lNdl=max(dot(N,lDir),0.0);
+      if(lNdl>0.001){
+        float cone=smoothstep(0.10,0.66,lDir.y);
+        float atten=cone/(1.0+0.020*lDist*lDist);
+        vec3 lampCol=vec3(1.0,0.76,0.42)*nightL;
+        float lSpec=ggxSpec(N,V,lDir,max(0.075,rough))*mix(0.45,1.55,max(clearcoat,wetness));
+        color+=lampCol*atten*(albedo*(1.0-metal)*lNdl*0.95+F*lNdl*lSpec*0.70);
+      }
+    }
+    vec3 toFrag=vW-uCarPos;
+    float hd=length(toFrag);
+    if(hd>0.5&&hd<82.0){
+      vec3 fDir=toFrag/hd;
+      vec3 cFwd=normalize(uCarDir);
+      float ang=dot(fDir,cFwd);
+      if(ang>0.73){
+        float cone=smoothstep(0.73,0.945,ang);
+        float atten=(1.0-smoothstep(20.0,82.0,hd))/(1.0+0.028*hd+0.0015*hd*hd);
+        vec3 cRight=normalize(vec3(-cFwd.z,0.0,cFwd.x));
+        float lat=dot(toFrag,cRight);
+        float dL=(lat-0.72)*1.55,dR=(lat+0.72)*1.55;
+        float dual=0.58+0.68*max(exp(-dL*dL),exp(-dR*dR));
+        vec3 xenon=vec3(0.88,0.95,1.0)*nightL;
+        float hNdl=max(dot(N,-fDir),0.20);
+        float hSpec=ggxSpec(N,V,-fDir,max(0.09,rough))*(0.38+wetness*1.55);
+        color+=xenon*cone*atten*dual*(albedo*hNdl*0.90+vec3(hSpec)*0.26);
+      }
     }
   }
-
-  // --- DUAL-PROJECTOR XENON HEADLIGHTS (illuminates wet road, curbs, cars & barriers up to 82m!) ---
-  vec3 toFrag=vW-uCarPos;
-  float hd=length(toFrag);
-  if(hd>0.5&&hd<82.0){
-    vec3 fDir=toFrag/hd;
-    vec3 cFwd=normalize(uCarDir);
-    float ang=dot(fDir,cFwd);
-    if(ang>0.73){
-      float cone=smoothstep(0.73,0.945,ang);
-      float atten=(1.0-smoothstep(20.0,82.0,hd))/(1.0+0.028*hd+0.0015*hd*hd);
-      vec3 cRight=normalize(vec3(-cFwd.z,0.0,cFwd.x));
-      float lat=dot(toFrag,cRight);
-      float dL=(lat-0.72)*1.55,dR=(lat+0.72)*1.55;
-      float dual=0.58+0.68*max(exp(-dL*dL),exp(-dR*dR));
-      vec3 xenon=vec3(0.86,0.95,1.0);
-      float hNdl=max(dot(N,-fDir),0.20);
-      float hSpec=ggxSpec(N,V,-fDir,max(0.09,rough))*(0.38+wetness*1.65);
-      color+=xenon*cone*atten*dual*(albedo*hNdl*0.92+vec3(hSpec)*0.28);
-    }
-  }
-
-  // --- REAL-TIME RED TAILLIGHT / BRAKE LIGHT WET-ASPHALT GLOW (works on flat roads AND elevated ramps/bridges, never tints own bumper!) ---
+  // Real-time brake/taillight red wet-asphalt reflection (visible even on damp dusk/morning roads)
   if(vW.y<uTailPos.y-0.34&&N.y>0.65){
     vec3 toTail=vW-uTailPos;
     float td=length(toTail);
-    if(td<12.0){
-      float tAtten=exp(-td*0.35)*(0.48+uBraking*1.05);
+    if(td<11.0){
+      float tVis=mix(0.18,1.0,max(nightL,wetness));
+      float tAtten=exp(-td*0.36)*(0.40+uBraking*1.10)*tVis;
       vec3 tDir=normalize(uTailPos-vW+vec3(0.0,0.45,0.0));
-      float tSpec=ggxSpec(N,V,tDir,max(0.14,rough))*(0.20+wetness*1.65);
-      color+=vec3(1.0,0.07,0.04)*tAtten*(albedo*0.38+tSpec*0.46);
+      float tSpec=ggxSpec(N,V,tDir,max(0.14,rough))*(0.20+wetness*1.55);
+      color+=vec3(1.0,0.06,0.03)*tAtten*(albedo*0.34+tSpec*0.44);
     }
   }
 
-  // Ghost tint & atmospheric aerial perspective fog
   color=mix(color,vec3(0.32,0.92,1.0),ghost*0.65);
   color=mix(color,fogCol,fog);
   if(uToneDirect>0.5)color=acesTone(color);
   gl_FragColor=vec4(color,alpha);
 }`;
 
-/* WORLD-SPACE ATMOSPHERIC SKY + NIGHT CLOUDS + MOON + 360° DISTANT METROPOLIS SKYLINE */
+/* PHYSICAL RAYLEIGH / MIE ATMOSPHERIC SKY + VOLUMETRIC LAYERED CUMULUS CLOUDS */
 const SKY_VS=`
 attribute vec2 p;
 varying vec2 vNdc;
-void main(){vNdc=p;gl_Position=vec4(p,0.9999,1.0);}`;
+void main(){vNdc=p;gl_Position=vec4(p,0.99999,1.0);}`;
 
 const SKY_FS=`
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -824,7 +1017,8 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec3 uCamFwd,uCamRight,uCamUp;
-uniform float uAspect,uTanHalfFov,uTime,uToneDirect;
+uniform vec3 uSunDir,uSunCol,uSkyZenith,uSkyMid,uSkyHorizon,uCloudLit,uCloudDark;
+uniform float uAspect,uTanHalfFov,uTime,uNightMix,uExposure,uToneDirect;
 varying vec2 vNdc;
 
 float hash21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
@@ -832,38 +1026,37 @@ float noise2(vec2 p){
   vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
   return mix(mix(hash21(i),hash21(i+vec2(1.,0.)),f.x),mix(hash21(i+vec2(0.,1.)),hash21(i+vec2(1.,1.)),f.x),f.y);
 }
-float fbm(vec2 p){return noise2(p)*0.55+noise2(p*2.07+3.1)*0.28+noise2(p*4.2+7.4)*0.17;}
-vec3 acesTone(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
+float fbm3(vec2 p){
+  float v=0.0,a=0.54;
+  mat2 rot=mat2(0.80,0.60,-0.60,0.80);
+  for(int i=0;i<3;i++){v+=a*noise2(p);p=rot*p*2.04+vec2(1.7,3.1);a*=0.48;}
+  return v;
+}
+float fbm2(vec2 p){
+  float v=0.58*noise2(p);
+  p=mat2(0.80,0.60,-0.60,0.80)*p*2.05+vec2(1.7,3.1);
+  return v+0.42*noise2(p);
+}
+vec3 acesTone(vec3 x){x*=uExposure;return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
 
 void main(){
   vec3 dir=normalize(uCamFwd+uCamRight*(vNdc.x*uAspect*uTanHalfFov)+uCamUp*(vNdc.y*uTanHalfFov));
   float elev=clamp(dir.y,-0.15,1.0);
-  float az=atan(dir.z,dir.x); // -PI..PI
+  float az=atan(dir.z,dir.x);
 
-  // 1. Rich Forza Twilight-Midnight Atmospheric Gradient
-  vec3 zenith=vec3(0.010,0.018,0.048);
-  vec3 midSky=vec3(0.032,0.056,0.125);
-  vec3 horizon=vec3(0.11,0.085,0.165);
-  vec3 col=mix(horizon,midSky,smoothstep(0.0,0.28,max(0.0,elev)));
-  col=mix(col,zenith,smoothstep(0.22,0.85,max(0.0,elev)));
+  // 1. Physical 3-stop Rayleigh Atmospheric Sky Dome
+  vec3 col=mix(uSkyHorizon,uSkyMid,smoothstep(0.0,0.26,max(0.0,elev)));
+  col=mix(col,uSkyZenith,smoothstep(0.20,0.88,max(0.0,elev)));
+  // Subtle warm atmospheric horizon band near sun azimuth
+  float sDot=max(dot(dir,uSunDir),0.0);
+  float mieGlow=pow(sDot,7.0)*0.34+pow(sDot,58.0)*0.65;
+  col+=uSunCol*mieGlow*(1.0-uNightMix*0.58);
+  // Crisp HDR Sun Disc (or luminous twilight moon in Blue Hour)
+  float sunDisc=smoothstep(0.9991,0.99965,sDot);
+  col+=uSunCol*sunDisc*mix(4.2,1.6,uNightMix);
 
-  // Coastal city light-pollution domes (warm amber downtown + cool cyan harbor horizon)
-  float urbanBand=exp(-pow(max(0.0,elev)*6.2,1.6));
-  col+=vec3(0.24,0.11,0.06)*urbanBand*(0.65+0.35*cos(az+0.6));
-  col+=vec3(0.04,0.14,0.24)*urbanBand*(0.55+0.45*sin(az-0.8));
-
-  // 2. Luminous Crescent Moon & Rayleigh Atmospheric Halo
-  vec3 moonDir=normalize(vec3(-0.42,0.34,0.84));
-  float mDot=max(dot(dir,moonDir),0.0);
-  col+=vec3(0.32,0.46,0.72)*pow(mDot,14.0)*0.45;
-  col+=vec3(0.75,0.88,1.0)*pow(mDot,240.0)*1.3;
-  float moonDisc=smoothstep(0.99945,0.99968,mDot);
-  vec3 moonCutDir=normalize(moonDir+vec3(0.015,0.008,0.0));
-  float moonCrescent=moonDisc*(1.0-smoothstep(0.99950,0.99972,dot(dir,moonCutDir))*0.78);
-  col+=vec3(1.8,1.9,2.1)*moonCrescent;
-
-  // 3. Crisp Anti-Aliased Twinkling Stars (smooth circular points, NEVER blocky!)
-  if(elev>0.09){
+  // 2. Crisp Anti-Aliased Twinkling Stars (ONLY visible in Blue Hour / twilight!)
+  if(uNightMix>0.42&&elev>0.08){
     vec2 suv=vec2(az*42.0,elev*76.0);
     vec2 sid=floor(suv);
     vec2 sf=fract(suv)-0.5;
@@ -872,45 +1065,53 @@ void main(){
       vec2 jitter=(vec2(hash21(sid+11.1),hash21(sid+27.7))-0.5)*0.55;
       float d2=length(sf-jitter);
       float twinkle=0.72+0.28*sin(uTime*2.4+r*90.0);
-      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.09,0.34,elev)*twinkle;
-      vec3 sCol=mix(vec3(0.82,0.90,1.0),vec3(1.0,0.90,0.76),fract(r*17.3));
+      float star=smoothstep(0.11,0.01,d2)*smoothstep(0.08,0.34,elev)*twinkle*smoothstep(0.42,0.92,uNightMix);
+      vec3 sCol=mix(vec3(0.84,0.92,1.0),vec3(1.0,0.90,0.76),fract(r*17.3));
       col+=sCol*star*1.4;
     }
   }
 
-  // 4. Drifting Night Cirrus/Stratus Clouds Underlit by City Glow
-  if(elev>0.03){
-    vec2 cuv=dir.xz/(elev+0.18)*0.65+vec2(uTime*0.004,uTime*0.002);
-    float cl=fbm(cuv*2.2);
-    float mask=smoothstep(0.46,0.78,cl)*smoothstep(0.03,0.18,elev)*smoothstep(0.95,0.28,elev);
-    vec3 cloudLit=mix(vec3(0.05,0.08,0.16),vec3(0.28,0.18,0.24),urbanBand);
-    col=mix(col,cloudLit,mask*0.58);
+  // 3. Volumetric Self-Shadowed Layered Cumulus + High Cirrus Clouds (HALCYON signature!)
+  if(elev>0.015){
+    vec2 wind=vec2(uTime*0.0032,uTime*0.0016);
+    vec2 cuv=dir.xz/(elev+0.20)*0.58+wind;
+    float d1=fbm3(cuv*1.75);
+    float mask=smoothstep(0.42,0.76,d1)*smoothstep(0.015,0.14,elev)*smoothstep(0.98,0.22,elev);
+    if(mask>0.005){
+      float dSun=fbm2((cuv+uSunDir.xz*0.095)*1.75);
+      // Cloud self-shadowing: brighter on sun-facing crests, cooler underside, silver-lining rim!
+      float lightAmt=clamp(0.55+(d1-dSun)*2.4+pow(sDot,6.0)*0.45,0.0,1.25);
+      vec3 cCol=mix(uCloudDark,uCloudLit,clamp(lightAmt,0.0,1.0));
+      cCol+=uSunCol*pow(sDot,14.0)*(1.0-d1)*0.42;
+      cCol=mix(uSkyHorizon,cCol,smoothstep(0.015,0.18,elev));
+      col=mix(col,cCol,mask*0.86);
+    }
+
+    // High thin wispy cirrus layer
+    if(elev>0.08){
+      vec2 cuv2=dir.xz/(elev+0.32)*0.92-wind*0.7;
+      float cir=fbm2(cuv2*2.8+vec2(5.1,2.3));
+      float cMask=smoothstep(0.58,0.86,cir)*smoothstep(0.08,0.30,elev)*0.30;
+      col=mix(col,uCloudLit,cMask);
+    }
   }
 
-  // 5. 360° Panoramic Distant Metropolis Skyline & Coastal Mountain Ridge (eliminates empty horizon void!)
-  float azWrap=(az+3.14159265)/(6.2831853);
-  // Distant mountain range silhouette behind Çam Sırtı
-  float mtnH=0.032+0.048*fbm(vec2(azWrap*10.0,1.5))*smoothstep(0.15,0.55,sin(az+0.9)*0.5+0.5);
-  if(elev<mtnH&&elev>-0.08){
-    col=mix(col,vec3(0.018,0.030,0.056),0.88);
-  }
-  // Distant illuminated high-rise city skyline silhouettes
-  float bIdx=floor(azWrap*110.0);
-  float bH=0.012+pow(hash21(vec2(bIdx,2.3)),2.1)*0.115*(0.55+0.45*cos(az-1.2));
-  if(elev<bH&&elev>-0.06){
-    vec3 towerCol=vec3(0.020,0.030,0.052);
-    // Tiny distant glowing skyscraper window grid
-    vec2 wGrid=vec2(fract(azWrap*110.0)*5.0,elev*220.0);
-    float wOn=step(0.68,hash21(floor(wGrid)+bIdx*13.0))*step(0.18,fract(wGrid.x))*step(0.28,fract(wGrid.y));
-    vec3 wCol=mix(vec3(1.0,0.78,0.42),vec3(0.32,0.88,1.0),step(0.72,hash21(floor(wGrid)+7.1)));
-    col=towerCol+wCol*wOn*0.55*smoothstep(0.0,0.02,elev);
+  // 4. Distant Misty Horizon Mountain Silhouette (computed ONLY near horizon band!)
+  if(elev<0.065&&elev>-0.08){
+    float azWrap=(az+3.14159265)/(6.2831853);
+    float ridge=0.012+0.044*fbm2(vec2(azWrap*9.0,1.8))*(0.35+0.65*smoothstep(-0.2,0.5,cos(az-0.8)));
+    if(elev<ridge){
+      vec3 distRidge=mix(uSkyHorizon*0.64,uSkyMid*0.58,0.45);
+      float b=smoothstep(ridge,ridge-0.008,elev);
+      col=mix(col,distRidge,b*0.78);
+    }
   }
 
   if(uToneDirect>0.5)col=acesTone(col);
   gl_FragColor=vec4(col,1.0);
 }`;
 
-/* MULTI-PASS HDR BLOOM + ACES FILMIC COMPOSITE SHADERS */
+/* MULTI-PASS HDR BLOOM + PHOTOGRAPHIC SOLAR GLOW + ACES FILMIC COMPOSITE SHADERS */
 const POST_VS=`attribute vec2 p;varying vec2 vUV;void main(){vUV=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}`;
 const BLOOM_EXTRACT_FS=`
 precision mediump float;
@@ -919,8 +1120,8 @@ varying vec2 vUV;
 void main(){
   vec3 c=texture2D(uScene,vUV).rgb;
   float lum=dot(c,vec3(0.2126,0.7152,0.0722));
-  float soft=smoothstep(0.58,1.08,lum);
-  gl_FragColor=vec4(c*soft*1.20,1.0);
+  float soft=smoothstep(0.76,1.25,lum);
+  gl_FragColor=vec4(c*soft*1.05,1.0);
 }`;
 const BLUR_FS=`
 precision mediump float;
@@ -938,14 +1139,16 @@ void main(){
 const COMPOSITE_FS=`
 precision mediump float;
 uniform sampler2D uScene,uBloom;
-uniform float uSpeedRatio,uBoost;
+uniform vec3 uSunCol;
+uniform vec2 uSunScreen;
+uniform float uSpeedRatio,uBoost,uSunVis,uExposure;
 varying vec2 vUV;
 vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
 void main(){
   vec2 d=vUV-0.5;
   float r2=dot(d,d);
-  // Subtle Forza high-speed edge chromatic aberration
-  float ca=(uSpeedRatio*0.0022+uBoost*0.0038)*r2;
+  // Subtle high-speed optical lens chromatic aberration
+  float ca=(uSpeedRatio*0.0016+uBoost*0.0032)*r2;
   vec3 col;
   if(ca>0.00015){
     col.r=texture2D(uScene,vUV+d*ca).r;
@@ -955,10 +1158,15 @@ void main(){
     col=texture2D(uScene,vUV).rgb;
   }
   vec3 bloom=texture2D(uBloom,vUV).rgb;
-  col+=bloom*(0.84+uBoost*0.30);
-  // Filmic ACES tone map + crisp contrast & subtle Forza lens vignette
-  col=aces(col*1.08);
-  col*=1.0-r2*(0.30+uBoost*0.16);
+  col+=bloom*(0.62+uBoost*0.24);
+  // Delicate photographic solar atmospheric Mie lens veil when facing low sun!
+  if(uSunVis>0.01){
+    float sd=length((vUV-uSunScreen)*vec2(1.5,1.0));
+    float veil=exp(-sd*2.8)*0.22*uSunVis;
+    col+=uSunCol*veil;
+  }
+  col=aces(col*uExposure);
+  col*=1.0-r2*(0.22+uBoost*0.14);
   gl_FragColor=vec4(col,1.0);
 }`;
 
@@ -972,33 +1180,54 @@ class Renderer{
     const g=this.gl=canvas.getContext('webgl',{alpha:false,antialias:!this.isMobile,powerPreference:'high-performance',preserveDrawingBuffer:false});
     if(!g)throw Error('WebGL destekli Chrome veya Edge ile aç.');
     this.isRealGL=(typeof g.createTexture==='function'&&typeof g.createFramebuffer==='function'&&typeof document!=='undefined');
-    this.perfTier=this.isMobile?1:2;this.avgFrameMs=16.6;this.perfWarmup=0;this.resScale=1.0;
+    let unmaskedRend='';
+    if(this.isRealGL&&typeof g.getExtension==='function'){
+      try{const dbg=g.getExtension('WEBGL_debug_renderer_info');if(dbg)unmaskedRend=String(g.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||'');}catch{}
+    }
+    this.isSoftware=this.isRealGL&&/SwiftShader|llvmpipe|Software|Basic Render/i.test(String(g.getParameter(g.RENDERER)||'')+' '+unmaskedRend);
+    this.perfTier=(this.isMobile||this.isSoftware)?1:2;this.avgFrameMs=16.6;this.perfWarmup=0;this.resScale=1.0;
+    this.shadowReady=false;this.reflReady=false;
+    this.envId='tropic';this.env=ENV_PRESETS.tropic;this.autoCam=false;
     this.program=this.programOf(MAIN_VS,MAIN_FS);
     this.att=['P','N','C'].map(n=>g.getAttribLocation(this.program,n));
     this.attUV=g.getAttribLocation(this.program,'UV');
     this.attMC=g.getAttribLocation(this.program,'MC');
     this.u=Object.fromEntries([
-      'VP','M','eye','alpha','ghost','uCarPos','uCarDir','uTailPos',
-      'uTime','uHasTex','uBraking','uPostActive','uToneDirect',
-      'uTexAtlas','uTexAsphalt','uTexEnv'
+      'VP','M','uLightVP','eye','alpha','ghost','uCarPos','uCarDir','uTailPos',
+      'uSunDir','uSunCol','uSkyZenith','uSkyHorizon','uFogCol','uAmbLow','uAmbHigh','uWaterShallow','uWaterDeep',
+      'uRes','uTime','uHasTex','uHasRefl','uHasShadow','uClipY','uNightMix','uWetBoost','uExposure','uBraking','uPostActive','uToneDirect','uShadowTexel',
+      'uTexAtlas','uTexAsphalt','uTexEnv','uTexRefl','uTexShadow'
     ].map(n=>[n,g.getUniformLocation(this.program,n)]));
 
     this.sky=this.programOf(SKY_VS,SKY_FS);
     this.skyPosition=g.getAttribLocation(this.sky,'p');
-    this.skyU=Object.fromEntries(['uCamFwd','uCamRight','uCamUp','uAspect','uTanHalfFov','uTime','uToneDirect'].map(n=>[n,g.getUniformLocation(this.sky,n)]));
+    this.skyU=Object.fromEntries([
+      'uCamFwd','uCamRight','uCamUp','uSunDir','uSunCol','uSkyZenith','uSkyMid','uSkyHorizon','uCloudLit','uCloudDark',
+      'uAspect','uTanHalfFov','uTime','uNightMix','uExposure','uToneDirect'
+    ].map(n=>[n,g.getUniformLocation(this.sky,n)]));
     this.sb=g.createBuffer();
     g.bindBuffer(g.ARRAY_BUFFER,this.sb);
     g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
 
-    // Real browser textures & HDR Bloom FBO pipeline (skipped gracefully on Node mockGL)
-    this.hasPost=false;this.fboW=0;this.fboH=0;
+    // Real browser textures, Shadow Map, Planar Reflection & HDR Bloom FBO pipeline (skipped gracefully on Node mockGL)
+    this.hasPost=false;this.hasShadows=false;this.hasRefl=false;this.fboW=0;this.fboH=0;
+    this.shadowFBO=null;this.reflFBO=null;this.lightVPM=new Float32Array(16);
     if(this.isRealGL){
       try{
         this.texAsphalt=createAsphaltTexture(g);
         this.texAtlas=createFacadeAtlasTexture(g);
-        this.texEnv=createNightCityEnvTexture(g);
+        this.texEnv=createSkyEnvTexture(g,this.env);
         this.hasTextures=true;
       }catch(e){console.warn('Procedural PBR texture init fallback:',e);this.hasTextures=false;}
+      try{
+        this.pShadow=this.programOf(SHADOW_VS,SHADOW_FS);
+        this.shPos=g.getAttribLocation(this.pShadow,'P');
+        this.shLightVP=g.getUniformLocation(this.pShadow,'uLightVP');
+        this.shM=g.getUniformLocation(this.pShadow,'M');
+        const shRes=(this.isMobile||this.isSoftware)?512:1024;
+        this.shadowFBO=this._makeFBO(shRes,shRes,true,true);
+        this.hasShadows=!!this.shadowFBO;
+      }catch(e){console.warn('Shadow map init fallback:',e);this.hasShadows=false;}
       try{
         this.pExtract=this.programOf(POST_VS,BLOOM_EXTRACT_FS);
         this.pBlur=this.programOf(POST_VS,BLUR_FS);
@@ -1007,7 +1236,9 @@ class Renderer{
           exPos:g.getAttribLocation(this.pExtract,'p'),exScene:g.getUniformLocation(this.pExtract,'uScene'),
           blPos:g.getAttribLocation(this.pBlur,'p'),blTex:g.getUniformLocation(this.pBlur,'uTex'),blDir:g.getUniformLocation(this.pBlur,'uDir'),
           coPos:g.getAttribLocation(this.pComp,'p'),coScene:g.getUniformLocation(this.pComp,'uScene'),coBloom:g.getUniformLocation(this.pComp,'uBloom'),
-          coSpd:g.getUniformLocation(this.pComp,'uSpeedRatio'),coBoost:g.getUniformLocation(this.pComp,'uBoost')
+          coSpd:g.getUniformLocation(this.pComp,'uSpeedRatio'),coBoost:g.getUniformLocation(this.pComp,'uBoost'),
+          coSunCol:g.getUniformLocation(this.pComp,'uSunCol'),coSunScr:g.getUniformLocation(this.pComp,'uSunScreen'),
+          coSunVis:g.getUniformLocation(this.pComp,'uSunVis'),coExp:g.getUniformLocation(this.pComp,'uExposure')
         };
         this.hasPost=true;
       }catch(e){console.warn('HDR Bloom pipeline fallback:',e);this.hasPost=false;}
@@ -1084,25 +1315,28 @@ class Renderer{
     }
     this.lodWheel=this.upload(lw,lwm);
 
-    // BLUR-STYLE 3D COMBAT VFX MESHES (Shared unit meshes uploaded once -> 0 per-frame GPU allocations!)
+    // TASTEFUL PHOTOREALISTIC HOLOGRAPHIC POWER-UP RINGS (Sleek telemetry rings, zero chunky toy blocks!)
     this.orbMeshes={};
     const puTypes=C.POWERUP_TYPES||{};
     for(const[k,meta]of Object.entries(puTypes)){
-      const core=[],beam=[],col=meta.color||'#00f0ff';
-      // Faceted neon octahedron core + spinning equatorial holo ring
-      for(let i=0;i<6;i++){
-        const a=i*Math.PI/3,b=(i+1)*Math.PI/3;
-        const pA=[Math.cos(a)*0.68,0,Math.sin(a)*0.68],pB=[Math.cos(b)*0.68,0,Math.sin(b)*0.68];
-        tri(core,[0,0.92,0],pA,pB,col,[0,0,0]);
-        tri(core,[0,-0.92,0],pB,pA,col,[0,0,0]);
-        // Outer floating halo ring segment
-        const rIn=0.96,rOut=1.18;
-        quad(core,[Math.cos(a)*rIn,0,Math.sin(a)*rIn],[Math.cos(a)*rOut,0,Math.sin(a)*rOut],[Math.cos(b)*rOut,0,Math.sin(b)*rOut],[Math.cos(b)*rIn,0,Math.sin(b)*rIn],'#ffffff',[0,0,0]);
+      const core=[],beam=[],cHex=meta.color||'#00f0ff';
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6,b=(i+1)*Math.PI/6;
+        // Sleek floating precision crystal jewel core (compact 0.34m radius)
+        if(i%2===0){
+          const a2=a+Math.PI/3;
+          const pA=[Math.cos(a)*0.34,0,Math.sin(a)*0.34],pB=[Math.cos(a2)*0.34,0,Math.sin(a2)*0.34];
+          tri(core,[0,0.48,0],pA,pB,cHex,[0,0,0]);
+          tri(core,[0,-0.48,0],pB,pA,cHex,[0,0,0]);
+        }
+        // Refined slim equatorial halo ring + delicate tilted gyro ring
+        const rIn=0.76,rOut=0.86;
+        quad(core,[Math.cos(a)*rIn,0,Math.sin(a)*rIn],[Math.cos(a)*rOut,0,Math.sin(a)*rOut],[Math.cos(b)*rOut,0,Math.sin(b)*rOut],[Math.cos(b)*rIn,0,Math.sin(b)*rIn],'#e2f4ff',[0,0,0]);
       }
-      // Vertical translucent neon beacon beam (visible 130m ahead like Blur track rows!)
+      // Subtle slender vertical optical marker thread (visible ahead without obscuring landscape!)
       for(let i=0;i<4;i++){
-        const a=i*Math.PI/2,b=(i+1)*Math.PI/2,r0=0.46,r1=0.14;
-        quad(beam,[Math.cos(a)*r0,0.06,Math.sin(a)*r0],[Math.cos(b)*r0,0.06,Math.sin(b)*r0],[Math.cos(b)*r1,5.2,Math.sin(b)*r1],[Math.cos(a)*r1,5.2,Math.sin(a)*r1],col,[0,0,0]);
+        const a=i*Math.PI/2,b=(i+1)*Math.PI/2,r0=0.14,r1=0.04;
+        quad(beam,[Math.cos(a)*r0,0.08,Math.sin(a)*r0],[Math.cos(b)*r0,0.08,Math.sin(b)*r0],[Math.cos(b)*r1,3.2,Math.sin(b)*r1],[Math.cos(a)*r1,3.2,Math.sin(a)*r1],cHex,[0,0,0]);
       }
       this.orbMeshes[k]={core:this.upload(core),beam:this.upload(beam)};
     }
@@ -1181,13 +1415,26 @@ class Renderer{
     return p;
   }
 
-  _makeFBO(w,h,withDepth){
+  setEnvironment(id){
+    const next=ENV_PRESETS[id];
+    if(!next)return this.envId;
+    this.envId=next.id;
+    this.env=next;
+    if(this.isRealGL&&this.hasTextures){
+      try{this.texEnv=createSkyEnvTexture(this.gl,next,this.texEnv);}catch{}
+    }
+    this.shadowReady=false;this.reflReady=false;
+    return this.envId;
+  }
+
+  _makeFBO(w,h,withDepth,nearest=false){
     const g=this.gl;
     const tex=g.createTexture();
     g.bindTexture(g.TEXTURE_2D,tex);
     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
-    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);
-    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+    const flt=nearest?g.NEAREST:g.LINEAR;
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,flt);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,flt);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);
     g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
     const fb=g.createFramebuffer();
@@ -1207,16 +1454,23 @@ class Renderer{
   }
 
   _ensureFBOs(w,h){
-    if(!this.hasPost||!this.isRealGL)return;
-    if(this.fboW===w&&this.fboH===h&&this.sceneFBO)return;
+    if(!this.isRealGL)return;
+    if(this.fboW===w&&this.fboH===h&&this.reflFBO&&(this.sceneFBO||!this.hasPost))return;
     const g=this.gl;
     const kill=f=>{if(!f)return;g.deleteFramebuffer(f.fb);g.deleteTexture(f.tex);if(f.rb)g.deleteRenderbuffer(f.rb);};
-    kill(this.sceneFBO);kill(this.bloomA);kill(this.bloomB);
-    const bw=Math.max(64,w>>2),bh=Math.max(64,h>>2);
-    this.sceneFBO=this._makeFBO(w,h,true);
-    this.bloomA=this._makeFBO(bw,bh,false);
-    this.bloomB=this._makeFBO(bw,bh,false);
-    if(!this.sceneFBO||!this.bloomA||!this.bloomB){this.hasPost=false;return;}
+    kill(this.sceneFBO);kill(this.bloomA);kill(this.bloomB);kill(this.reflFBO);
+    const rShift=(this.isMobile||this.isSoftware)?2:1;
+    const rw=Math.max(128,w>>rShift),rh=Math.max(96,h>>rShift);
+    this.reflFBO=this._makeFBO(rw,rh,true,false);
+    this.hasRefl=!!this.reflFBO;
+    this.reflReady=false;
+    if(this.hasPost){
+      const bw=Math.max(64,w>>2),bh=Math.max(64,h>>2);
+      this.sceneFBO=this._makeFBO(w,h,true,false);
+      this.bloomA=this._makeFBO(bw,bh,false,false);
+      this.bloomB=this._makeFBO(bw,bh,false,false);
+      if(!this.sceneFBO||!this.bloomA||!this.bloomB)this.hasPost=false;
+    }
     this.fboW=w;this.fboH=h;
   }
 
@@ -1309,13 +1563,15 @@ class Renderer{
 
   drawVehicle(p,parts,alpha=1,ghost=0,useLodWheel=false){
     this.gl.uniform1f(this.u.uBraking,(p&&p.braking&&!parts.brokenLamps)?1:0);
-    const base=model(p,this.baseM),s=parts.info;
-    this.draw(parts.body,base,alpha,ghost);
+    // Wheels stay firmly planted on tarmac while chassis floats & compresses on real 4-wheel spring-damper!
+    const wheelBase=model(p,this.baseM),s=parts.info;
+    const heave=p.suspHeave||0;
+    const bodyM=Math.abs(heave)>0.0005?mul(wheelBase,model(at(0,heave,0,0))):wheelBase;
+    this.draw(parts.body,bodyM,alpha,ghost);
     const a=p.wheelSpin||0,c=Math.cos(a),sn=Math.sin(a),spin=this.spin;
     const wMesh=(useLodWheel&&this.lodWheel)?this.lodWheel:parts.wheel;
     for(let wi=0;wi<4;wi++){
       const side=wi<2?-1:1,z=wi%2===0?s.front:s.rear;
-      // Right-side wheels are mirrored by PI around Y, so negate spin sign so all 4 roll forward synchronously!
       const ssn=side===1?-sn:sn;
       spin[0]=1;spin[1]=0;spin[2]=0;spin[3]=0;
       spin[4]=0;spin[5]=c;spin[6]=ssn;spin[7]=0;
@@ -1323,13 +1579,12 @@ class Renderer{
       spin[12]=0;spin[13]=0;spin[14]=0;spin[15]=1;
       const st=z===s.front?(p.steer||0)*.42:0;
       const m=model(at(side*s.track/2,s.radius+.02,z,side===1?Math.PI+st:st));
-      this.draw(wMesh,mul(base,mul(m,spin)),alpha,ghost);
+      this.draw(wMesh,mul(wheelBase,mul(m,spin)),alpha,ghost);
     }
-    // Remastered Blender cars illuminate real sculpted taillight geometry via uBraking; skip legacy flat box overlay
-    if(!parts.body.matBuf&&p.braking&&!ghost&&!parts.brokenLamps)this.draw(parts.lamps,base,alpha,0);
+    if(!parts.body.matBuf&&p.braking&&!ghost&&!parts.brokenLamps)this.draw(parts.lamps,bodyM,alpha,0);
     if((p.isPolice||parts.isPolice||p.name==='POLİS'||parts.name==='POLİS')&&!ghost){
       const flash=(Math.floor(Date.now()/130)%2===0);
-      this.draw(flash?this.policeBeaconRed:this.policeBeaconBlue,base,alpha,0);
+      this.draw(flash?this.policeBeaconRed:this.policeBeaconBlue,bodyM,alpha,0);
     }
   }
 
@@ -1357,11 +1612,12 @@ class Renderer{
       const camLen=Math.hypot(toCamX,toCamY,toCamZ)||1;
       const frontDot=(toCamX*fwdX+toCamY*fwdY+toCamZ*fwdZ)/camLen;
       const anc=CAR_ANCHORS[shapeIdx===1?1:(shapeIdx===2?2:0)];
-      if(frontDot>0.18){
-        const vis=Math.min(1,(frontDot-0.18)*2.4);
+      const headNight=0.18+0.82*(this.env?.nightMix||0);
+      if(frontDot>0.18&&headNight>0.22){
+        const vis=Math.min(1,(frontDot-0.18)*2.4)*headNight;
         for(const[lx,ly,lz]of anc.head){
           const wp=xfPt(m,lx,ly,lz);
-          emitFlare(wp[0],wp[1],wp[2],0.30*vis,0.84*vis,0.93*vis,1.0*vis);
+          emitFlare(wp[0],wp[1],wp[2],0.26*vis,0.92*vis,0.96*vis,1.0*vis);
         }
       }
       if(frontDot<-0.15){
@@ -1394,13 +1650,13 @@ class Renderer{
   build(){
     // 1. Clean Forza-Grade Wet Asphalt Boulevard Grid + Beveled Sidewalks + Coastal Ocean + Parks (12-float PBR)
     const fBase=[];
-    // Ground urban concrete foundation slab
-    plane12(fBase,-10,-.08,0,460,460,'#131820',MC.CONCRETE);
-    // Expansive animated coastal harbor ocean to the west & south-west
-    plane12(fBase,-560,-.42,0,720,1600,'#061424',MC.WATER);
-    // Harbor concrete quay seawall apron & granite coping
-    box12(fBase,-204,.24,0,16,.64,436,'#1f2733',MC.CONCRETE);
-    box12(fBase,-212,.38,0,1.2,.88,436,'#333f4e',MC.CONCRETE);
+    // Ground urban coastal limestone/earth foundation slab (stops strictly at west seawall x=-212 so bay is pure water!)
+    plane12(fBase,16,-.08,0,456,460,'#2c3532',MC.CONCRETE);
+    // Expansive animated coastal harbor ocean to the west & south-west (rendered with planar reflections!)
+    plane12(fBase,-600,-.38,0,780,1800,'#0e5c6b',MC.WATER);
+    // Harbor warm coastal limestone quay seawall apron & granite coping
+    box12(fBase,-204,.24,0,16,.64,436,'#52585e',MC.CONCRETE);
+    box12(fBase,-212,.38,0,1.2,.88,436,'#7a7e80',MC.CONCRETE);
     // Harbor dockside shortcut road (x: -160 -> -205 -> -160)
     for(let rz=24;rz<=136;rz+=10){
       const rx=rz<40?-160-(rz-20)*2.25:(rz>120?-205+(rz-120)*3.0:-205);
@@ -1461,13 +1717,12 @@ class Renderer{
       }
     }
 
-    // Landscaped Urban Parks with stone plaza borders & cross walkways (Blender trees stamped inside!)
+    // Landscaped Mediterranean Urban Parks with warm stone walkways & reflecting fountain
     for(const[cx,cz]of[[-120,40],[40,40]]){
-      plane12(fBase,cx,.03,cz,50,50,'#122b1e',MC.FOLIAGE);
-      plane12(fBase,cx,.046,cz,4.2,50,'#29323e',MC.CONCRETE);
-      plane12(fBase,cx,.048,cz,50,4.2,'#29323e',MC.CONCRETE);
-      // Central illuminated fountain plaza ring
-      box12(fBase,cx,.25,cz,7.2,.50,7.2,'#344050',MC.CONCRETE);
+      plane12(fBase,cx,.03,cz,50,50,'#234c33',MC.FOLIAGE);
+      plane12(fBase,cx,.046,cz,4.2,50,'#63686a',MC.CONCRETE);
+      plane12(fBase,cx,.048,cz,50,4.2,'#63686a',MC.CONCRETE);
+      box12(fBase,cx,.25,cz,7.2,.50,7.2,'#7c8082',MC.CONCRETE);
       plane12(fBase,cx,.52,cz,5.6,5.6,'#187096',MC.WATER);
     }
 
@@ -1510,6 +1765,140 @@ class Renderer{
     }
 
     this.forzaBase=this.upload12(fBase);
+
+    // 1b. PHOTOREALISTIC 3D COASTAL ARCHIPELAGO, VOLCANIC MOUNTAINS, LIGHTHOUSE & SAILBOATS (1 draw call, realGL only!)
+    if(this.isRealGL){
+      const land=[];
+      const ridgeH=(x,z)=>{
+        const n1=Math.abs(_vnoise(x*0.0085+4.2,z*0.0085+1.7,64)*2-1);
+        const n2=Math.abs(_vnoise(x*0.021+9.1,z*0.021+6.3,64)*2-1);
+        const n3=_vnoise(x*0.048+2.4,z*0.048+8.5,64);
+        return Math.pow(1-n1,1.65)*0.64+Math.pow(1-n2,1.5)*0.26+n3*0.10;
+      };
+      const addTerrainRing=(rIn,rOut,segs,a0,a1,peakMax,seedOff)=>{
+        const rings=6,pts=[],nrms=[];
+        for(let ri=0;ri<=rings;ri++){
+          const t=ri/rings,rad=rIn+(rOut-rIn)*t;
+          const bell=Math.sin(t*Math.PI);
+          const row=[],nrow=[];
+          for(let si=0;si<=segs;si++){
+            const ang=a0+(a1-a0)*(si/segs);
+            const x=Math.cos(ang)*rad,z=Math.sin(ang)*rad;
+            const env=Math.sin((si/segs)*Math.PI);
+            const h=(ri===0||ri===rings)?-3.0:(-1.2+peakMax*Math.pow(bell,0.85)*(0.28+0.72*ridgeH(x+seedOff,z-seedOff))*(0.35+0.65*env));
+            row.push([x,h,z]);nrow.push([0,0,0]);
+          }
+          pts.push(row);nrms.push(nrow);
+        }
+        // Accumulate smooth averaged vertex normals across all neighbor quads (eliminates faceted low-poly edges!)
+        for(let ri=0;ri<rings;ri++)for(let si=0;si<segs;si++){
+          const a=pts[ri][si],b=pts[ri+1][si],c=pts[ri+1][si+1],d=pts[ri][si+1];
+          const fn=norm(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));
+          for(const[rr,ss]of[[ri,si],[ri+1,si],[ri+1,si+1],[ri,si+1]]){
+            nrms[rr][ss][0]+=fn[0];nrms[rr][ss][1]+=fn[1];nrms[rr][ss][2]+=fn[2];
+          }
+        }
+        for(let ri=0;ri<=rings;ri++)for(let si=0;si<=segs;si++)nrms[ri][si]=norm(nrms[ri][si]);
+        const pushV=(p,n,c)=>{land.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2],0,0,MC.FOLIAGE);};
+        const cBase=col('#2b5432');
+        for(let ri=0;ri<rings;ri++)for(let si=0;si<segs;si++){
+          const p00=pts[ri][si],p10=pts[ri+1][si],p11=pts[ri+1][si+1],p01=pts[ri][si+1];
+          const n00=nrms[ri][si],n10=nrms[ri+1][si],n11=nrms[ri+1][si+1],n01=nrms[ri][si+1];
+          pushV(p00,n00,cBase);pushV(p10,n10,cBase);pushV(p11,n11,cBase);
+          pushV(p00,n00,cBase);pushV(p11,n11,cBase);pushV(p01,n01,cBase);
+        }
+      };
+      // Dramatic multi-layered smooth coastal mountain amphitheater encircling North (-Z), East (+X) & South (+Z)!
+      addTerrainRing(245,420,38,-Math.PI*0.74,Math.PI*0.70,122,17);
+      addTerrainRing(380,680,44,-Math.PI*0.88,Math.PI*0.84,180,93);
+
+      // 5 Broad Organic Multi-Peak Volcanic Islands & Lush Coastal Massifs (HALCYON natural proportions — NO pointy cones!)
+      const islands=[
+        {x:-305,z:48, r:46,h:16,sub:[[-14,8,10,18],[12,-10,7,14]],trees:14},    // Foreground Lighthouse Islet
+        {x:-395,z:-62,r:72,h:38,sub:[[-22,18,24,28],[24,-14,18,26]],trees:20},  // Mount Cervina Twin Volcanic Peak!
+        {x:-340,z:165,r:58,h:28,sub:[[-16,-12,18,24],[18,12,12,20]],trees:16},  // Cathedral Isle
+        {x:-490,z:32, r:82,h:46,sub:[[-28,-16,30,34],[26,20,22,30]],trees:22},  // Outer Archipelago Massif
+        {x:-435,z:-195,r:66,h:34,sub:[[-18,14,20,26],[20,-18,16,22]],trees:16}  // North-West Coastal Ridge
+      ];
+      for(let ii=0;ii<islands.length;ii++){
+        const isl=islands[ii],segs=18,rings=6,rows=[],nrms=[];
+        const islandH=(wx,wz)=>{
+          const dx=wx-isl.x,dz=wz-isl.z;
+          const ang=Math.atan2(dz,dx);
+          const lobe=0.80+0.18*Math.sin(ang*3+ii*2.1)+0.11*Math.cos(ang*5-ii)+0.06*Math.sin(ang*7+ii*1.3);
+          const d=Math.hypot(dx,dz)/(isl.r*lobe);
+          if(d>=1.0)return -2.4;
+          // Smooth natural coastal island shoulder + rounded volcanic summit
+          let h=isl.h*Math.pow(Math.cos(d*Math.PI*0.5),1.55)*(0.68+0.44*ridgeH(wx*0.9,wz*0.9));
+          for(const[ox,oz,sh,sr]of isl.sub){
+            const sd=Math.hypot(dx-ox,dz-oz)/sr;
+            if(sd<1.0)h+=sh*Math.pow(Math.cos(sd*Math.PI*0.5),1.6);
+          }
+          return -1.4+h;
+        };
+        for(let ri=0;ri<=rings;ri++){
+          const t=ri/rings,row=[],nrow=[];
+          for(let si=0;si<=segs;si++){
+            const ang=(si/segs)*Math.PI*2;
+            const lobe=0.80+0.18*Math.sin(ang*3+ii*2.1)+0.11*Math.cos(ang*5-ii)+0.06*Math.sin(ang*7+ii*1.3);
+            const rr=isl.r*(1-t*0.97)*lobe;
+            const wx=isl.x+Math.cos(ang)*rr,wz=isl.z+Math.sin(ang)*rr;
+            const wy=ri===0?-2.4:islandH(wx,wz);
+            row.push([wx,wy,wz]);nrow.push([0,0,0]);
+          }
+          rows.push(row);nrms.push(nrow);
+        }
+        for(let ri=0;ri<rings;ri++)for(let si=0;si<segs;si++){
+          const a=rows[ri][si],b=rows[ri+1][si],c=rows[ri+1][si+1];
+          const fn=norm(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));
+          for(const[rr,ss]of[[ri,si],[ri+1,si],[ri+1,si+1],[ri,si+1]]){
+            nrms[rr][ss][0]+=fn[0];nrms[rr][ss][1]+=fn[1];nrms[rr][ss][2]+=fn[2];
+          }
+        }
+        for(let ri=0;ri<=rings;ri++)for(let si=0;si<=segs;si++)nrms[ri][si]=norm(nrms[ri][si]);
+        const cIsl=col('#2b5432');
+        const pushV=(p,n)=>{land.push(p[0],p[1],p[2],n[0],n[1],n[2],cIsl[0],cIsl[1],cIsl[2],0,0,MC.FOLIAGE);};
+        for(let ri=0;ri<rings;ri++)for(let si=0;si<segs;si++){
+          pushV(rows[ri][si],nrms[ri][si]);pushV(rows[ri+1][si],nrms[ri+1][si]);pushV(rows[ri+1][si+1],nrms[ri+1][si+1]);
+          pushV(rows[ri][si],nrms[ri][si]);pushV(rows[ri+1][si+1],nrms[ri+1][si+1]);pushV(rows[ri][si+1],nrms[ri][si+1]);
+        }
+      }
+
+      // Iconic Red-and-White Striped Coastal Lighthouse on foreground rocky islet (-274, 48)!
+      const lhX=-274,lhZ=48,lhY=4.4;
+      for(let band=0;band<5;band++){
+        const y0=lhY+band*3.0,y1=y0+3.0,r0=2.3-band*0.22,r1=2.3-(band+1)*0.22;
+        const bCol=(band%2===0)?'#eef2f5':'#c9312b';
+        for(let s=0;s<10;s++){
+          const a=s*Math.PI/5,b=(s+1)*Math.PI/5;
+          quad12(land,[lhX+Math.cos(a)*r0,y0,lhZ+Math.sin(a)*r0],[lhX+Math.cos(b)*r0,y0,lhZ+Math.sin(b)*r0],[lhX+Math.cos(b)*r1,y1,lhZ+Math.sin(b)*r1],[lhX+Math.cos(a)*r1,y1,lhZ+Math.sin(a)*r1],bCol,MC.CONCRETE);
+        }
+      }
+      box12(land,lhX,lhY+15.6,lhZ,3.2,0.5,3.2,'#1e293b',MC.METAL);
+      box12(land,lhX,lhY+17.2,lhZ,2.0,2.6,2.0,'#fff3c4',MC.EMISSIVE);
+      box12(land,lhX,lhY+19.0,lhZ,2.6,1.1,2.6,'#b82924',MC.METAL);
+
+      // 2 Crisp White Coastal Sailing Yachts gently anchored on the turquoise bay!
+      for(const[sx,sz,syaw]of[[-254,-16,0.45],[-312,102,-0.62]]){
+        const cs=Math.cos(syaw),sn=Math.sin(syaw);
+        const sxf=(lx,ly,lz)=>[sx+lx*cs-lz*sn,ly,sz+lx*sn+lz*cs];
+        // Sleek white yacht hull + navy trim
+        quad12(land,sxf(-1.5,0.6,-4.2),sxf(1.5,0.6,-4.2),sxf(1.2,0.6,4.2),sxf(-1.2,0.6,4.2),'#f5f7fa',MC.PAINT);
+        quad12(land,sxf(-1.5,0.6,-4.2),sxf(-1.2,0.6,4.2),sxf(-0.8,-0.2,3.6),sxf(-0.9,-0.2,-3.6),'#1b3556',MC.PAINT);
+        quad12(land,sxf(1.5,0.6,-4.2),sxf(0.9,-0.2,-3.6),sxf(0.8,-0.2,3.6),sxf(1.2,0.6,4.2),'#1b3556',MC.PAINT);
+        // Tall gleaming white mainsail & triangular foresail
+        tri12(land,sxf(0,1.2,0),sxf(0,13.5,0.3),sxf(0.4,1.6,4.0),'#fcfbf7',MC.CONCRETE);
+        tri12(land,sxf(0,1.2,0),sxf(0.4,1.6,4.0),sxf(0,13.5,0.3),'#eaece8',MC.CONCRETE);
+        tri12(land,sxf(0,1.4,-0.3),sxf(0,11.2,0.0),sxf(-0.3,1.5,-4.0),'#f7f9fc',MC.CONCRETE);
+        tri12(land,sxf(0,1.4,-0.3),sxf(-0.3,1.5,-4.0),sxf(0,11.2,0.0),'#e6eaef',MC.CONCRETE);
+      }
+      this.coastalBackdrop=this.upload12(land);
+
+      // Vast Coastal Ocean Plane for Parkour GP (places the entire elevated bridge & circuit right over a sparkling turquoise coastal bay!)
+      const ocean=[];
+      plane12(ocean,-160,-0.62,40,1750,1750,'#0e5c6b',MC.WATER);
+      this.oceanMesh=this.upload12(ocean);
+    }
 
     // 2. Pro GP Start/Finish Grid & Gantry (ONLY drawn in mode === 'pro_circuit', NEVER blocks free-roam city!)
     const proStart=[];
@@ -1628,8 +2017,9 @@ class Renderer{
   resize(){
     const dpr=typeof devicePixelRatio!=='undefined'?devicePixelRatio:1;
     const autoCap=this.isMobile?1.08:1.5;
-    const baseD=this.quality==='low'?1:this.quality==='high'?Math.min(dpr||1,this.isMobile?1.5:2):Math.min(dpr||1,autoCap);
-    const d=Math.max(0.75,baseD*(this.quality==='auto'?this.resScale:1));
+    const baseD=this.quality==='low'?(this.isSoftware?0.45:0.72):this.quality==='high'?Math.min(dpr||1,this.isMobile?1.5:2):Math.min(dpr||1,autoCap);
+    const minD=this.isSoftware?0.45:0.72;
+    const d=Math.max(minD,baseD*(this.quality==='auto'?this.resScale:1));
     const w=Math.max(1,Math.floor(this.canvas.clientWidth*d)),h=Math.max(1,Math.floor(this.canvas.clientHeight*d));
     if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
     this.gl.viewport(0,0,w,h);
@@ -1677,8 +2067,155 @@ class Renderer{
     this.stats.draws++;this.stats.triangles+=mesh.count/3;
   }
 
-  _runPostProcess(speedRatio,boost){
-    const g=this.gl,pu=this.postU;
+  _uploadEnvUniforms(progIsSky,usePost){
+    const g=this.gl,P=this.env;
+    if(progIsSky){
+      g.uniform3fv(this.skyU.uSunDir,P.sunDir);
+      g.uniform3fv(this.skyU.uSunCol,P.sunCol);
+      g.uniform3fv(this.skyU.uSkyZenith,P.skyZenith);
+      g.uniform3fv(this.skyU.uSkyMid,P.skyMid);
+      g.uniform3fv(this.skyU.uSkyHorizon,P.skyHorizon);
+      g.uniform3fv(this.skyU.uCloudLit,P.cloudLit);
+      g.uniform3fv(this.skyU.uCloudDark,P.cloudDark);
+      g.uniform1f(this.skyU.uNightMix,P.nightMix);
+      g.uniform1f(this.skyU.uExposure,P.exposure);
+      g.uniform1f(this.skyU.uToneDirect,usePost?0:1);
+    }else if(this.isRealGL){
+      g.uniform3fv(this.u.uSunDir,P.sunDir);
+      g.uniform3fv(this.u.uSunCol,P.sunCol);
+      g.uniform3fv(this.u.uSkyZenith,P.skyZenith);
+      g.uniform3fv(this.u.uSkyHorizon,P.skyHorizon);
+      g.uniform3fv(this.u.uFogCol,P.fogCol);
+      g.uniform3fv(this.u.uAmbLow,P.ambLow);
+      g.uniform3fv(this.u.uAmbHigh,P.ambHigh);
+      g.uniform3fv(this.u.uWaterShallow,P.waterShallow);
+      g.uniform3fv(this.u.uWaterDeep,P.waterDeep);
+      g.uniform1f(this.u.uNightMix,P.nightMix);
+      g.uniform1f(this.u.uWetBoost,P.wetBoost);
+      g.uniform1f(this.u.uExposure,P.exposure);
+    }
+  }
+
+  _drawShadowMesh(mesh,m){
+    const g=this.gl;
+    g.bindBuffer(g.ARRAY_BUFFER,mesh.buffer);
+    g.enableVertexAttribArray(this.shPos);
+    g.vertexAttribPointer(this.shPos,3,g.FLOAT,false,mesh.stride===12?48:36,0);
+    g.uniformMatrix4fv(this.shM,false,m);
+    g.drawArrays(g.TRIANGLES,0,mesh.count);
+  }
+
+  _renderShadowPass(p,isPro,rivals,traffic){
+    if(!this.hasShadows||!this.shadowFBO||!this.isRealGL)return false;
+    const g=this.gl,S=this.shadowFBO,P=this.env;
+    const R=62.0,texel=(2*R)/S.w;
+    // Snap shadow frustum center to texel grid to prevent shimmering while driving!
+    const cx=Math.round((p.x||0)/texel)*texel,cz=Math.round((p.z||0)/texel)*texel;
+    const lx=cx+P.sunDir[0]*125,ly=Math.max(18,P.sunDir[1]*125),lz=cz+P.sunDir[2]*125;
+    const lView=lookAt([lx,ly,lz],[cx,0,cz]);
+    const lProj=ortho(-R,R,-R,R,5.0,260.0);
+    mul(lProj,lView,this.lightVPM);
+
+    g.bindFramebuffer(g.FRAMEBUFFER,S.fb);
+    g.viewport(0,0,S.w,S.h);
+    g.clearColor(1,1,1,1);
+    g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+    g.enable(g.DEPTH_TEST);g.disable(g.BLEND);g.depthMask(true);
+    g.useProgram(this.pShadow);
+    g.uniformMatrix4fv(this.shLightVP,false,this.lightVPM);
+
+    if(isPro&&this.proCircuitMesh){
+      this._drawShadowMesh(this.proCircuitMesh,IDENTITY);
+    }else if(this.forzaChunks&&this.forzaChunks.length){
+      for(let i=0;i<this.forzaChunks.length;i++){
+        const ck=this.forzaChunks[i];
+        if(ck.isVisible([cx,0,cz],220))this._drawShadowMesh(ck.mesh,IDENTITY);
+      }
+    }
+    if(this.currentCar?.body)this._drawShadowMesh(this.currentCar.body,model(p));
+    for(let i=0;i<rivals.length;i++){
+      const bs=rivals[i].state||rivals[i];
+      if(Math.hypot(bs.x-cx,bs.z-cz)<90){
+        const pm=this.meshFor(rivals[i].spec,rivals[i].color);
+        if(pm?.body)this._drawShadowMesh(pm.body,model(bs));
+      }
+    }
+    for(let i=0;i<traffic.length;i++){
+      const bs=traffic[i].state;
+      if(Math.hypot(bs.x-cx,bs.z-cz)<85){
+        const pm=this.meshFor(traffic[i].spec,traffic[i].color);
+        if(pm?.body)this._drawShadowMesh(pm.body,model(bs));
+      }
+    }
+    g.clearColor(0,0,0,1);
+    g.bindFramebuffer(g.FRAMEBUFFER,null);
+    return true;
+  }
+
+  _renderReflectionPass(p,isPro,fov,aspect,time,rivals,traffic,projM){
+    if(!this.hasRefl||!this.reflFBO||!this.isRealGL)return false;
+    const g=this.gl,R=this.reflFBO;
+    const reflEye=[this.eye[0],-Math.max(0.15,this.eye[1]),this.eye[2]];
+    const reflTgt=[this.target[0],-this.target[1],this.target[2]];
+    const rView=lookAt(reflEye,reflTgt);
+    const rVP=mul(projM,rView);
+
+    g.bindFramebuffer(g.FRAMEBUFFER,R.fb);
+    g.viewport(0,0,R.w,R.h);
+    g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+    g.enable(g.DEPTH_TEST);g.disable(g.BLEND);g.depthMask(true);
+    g.useProgram(this.program);
+    g.uniformMatrix4fv(this.u.VP,false,rVP);
+    g.uniformMatrix4fv(this.u.uLightVP,false,this.lightVPM);
+    g.uniform3fv(this.u.eye,reflEye);
+    g.uniform2f(this.u.uRes,R.w,R.h);
+    g.uniform1f(this.u.uTime,time||0);
+    g.uniform1f(this.u.uHasTex,this.hasTextures?1:0);
+    g.uniform1f(this.u.uHasRefl,0);
+    g.uniform1f(this.u.uHasShadow,0);
+    g.uniform1f(this.u.uClipY,-0.08);
+    g.uniform1f(this.u.uToneDirect,0);
+    this._uploadEnvUniforms(false,true);
+    if(this.hasTextures){
+      g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.texAtlas);g.uniform1i(this.u.uTexAtlas,0);
+      g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,this.texAsphalt);g.uniform1i(this.u.uTexAsphalt,1);
+      g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,this.texEnv);g.uniform1i(this.u.uTexEnv,2);
+    }
+    if(this.coastalBackdrop)this.draw(this.coastalBackdrop,IDENTITY);
+    if(isPro&&this.proCircuitMesh){
+      this.draw(this.proCircuitMesh,IDENTITY);
+    }else if(this.forzaChunks&&this.forzaChunks.length){
+      for(let i=0;i<this.forzaChunks.length;i++){
+        const ck=this.forzaChunks[i];
+        if(ck.isVisible(this.eye,420))this.draw(ck.mesh,IDENTITY);
+      }
+    }
+    // Reflect player car directly onto wet asphalt & coastal water!
+    if(this.currentCar?.body)this.draw(this.currentCar.body,model(p));
+
+    // Early-Z Sky Pass inside Reflection FBO (only shades visible reflected sky pixels!)
+    if(g.depthFunc)g.depthFunc(g.LEQUAL);
+    g.depthMask(false);
+    g.useProgram(this.sky);
+    g.bindBuffer(g.ARRAY_BUFFER,this.sb);
+    g.enableVertexAttribArray(this.skyPosition);
+    g.vertexAttribPointer(this.skyPosition,2,g.FLOAT,false,0,0);
+    g.uniform3f(this.skyU.uCamFwd,BASIS.fx,BASIS.fy,BASIS.fz);
+    g.uniform3f(this.skyU.uCamRight,BASIS.rx,BASIS.ry,BASIS.rz);
+    g.uniform3f(this.skyU.uCamUp,BASIS.ux,BASIS.uy,BASIS.uz);
+    g.uniform1f(this.skyU.uAspect,aspect);
+    g.uniform1f(this.skyU.uTanHalfFov,Math.tan(fov*Math.PI/360));
+    g.uniform1f(this.skyU.uTime,time||0);
+    this._uploadEnvUniforms(true,true);
+    g.drawArrays(g.TRIANGLES,0,3);
+    if(g.depthFunc)g.depthFunc(g.LESS);
+    g.depthMask(true);
+    g.bindFramebuffer(g.FRAMEBUFFER,null);
+    return true;
+  }
+
+  _runPostProcess(speedRatio,boost,vp){
+    const g=this.gl,pu=this.postU,P=this.env;
     g.disable(g.DEPTH_TEST);g.disable(g.BLEND);
     g.bindBuffer(g.ARRAY_BUFFER,this.sb);
 
@@ -1706,7 +2243,14 @@ class Renderer{
     g.uniform2f(pu.blDir,0,1.6/this.bloomA.h);
     g.drawArrays(g.TRIANGLES,0,3);
 
-    // 4. Final Filmic ACES Composite + Vignette + Speed Chromatic Aberration -> Screen
+    // Project Sun direction to screen UV for subtle photographic solar veil!
+    const sd=P.sunDir;
+    const sx=this.eye[0]+sd[0]*500,sy=this.eye[1]+sd[1]*500,sz=this.eye[2]+sd[2]*500;
+    const scx=sx*vp[0]+sy*vp[4]+sz*vp[8]+vp[12],scy=sx*vp[1]+sy*vp[5]+sz*vp[9]+vp[13],scw=sx*vp[3]+sy*vp[7]+sz*vp[11]+vp[15];
+    const sunDotFwd=sd[0]*BASIS.fx+sd[1]*BASIS.fy+sd[2]*BASIS.fz;
+    const sunVis=scw>0.1?Math.max(0,(sunDotFwd-0.35)/0.65)*(1-P.nightMix*0.8):0;
+
+    // 4. Final Filmic ACES Composite + Photographic Solar Mie Veil + Vignette -> Screen
     g.bindFramebuffer(g.FRAMEBUFFER,null);
     g.viewport(0,0,this.canvas.width,this.canvas.height);
     g.useProgram(this.pComp);
@@ -1715,6 +2259,10 @@ class Renderer{
     g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,this.bloomA.tex);g.uniform1i(pu.coBloom,1);
     g.uniform1f(pu.coSpd,this.reduced?0:speedRatio);
     g.uniform1f(pu.coBoost,this.reduced?0:boost);
+    g.uniform3fv(pu.coSunCol,P.sunCol);
+    g.uniform2f(pu.coSunScr,scw>0.1?(scx/scw*0.5+0.5):0.5,scw>0.1?(scy/scw*0.5+0.5):0.5);
+    g.uniform1f(pu.coSunVis,sunVis);
+    g.uniform1f(pu.coExp,P.exposure);
     g.drawArrays(g.TRIANGLES,0,3);
 
     g.enable(g.DEPTH_TEST);
@@ -1724,62 +2272,82 @@ class Renderer{
     const g=this.gl,st=this.stats;
     st.draws=0;st.triangles=0;st.particles=0;st.frame++;
     const portrait=this.canvas.height>this.canvas.width;
+    const wasSnap=this.snap;
     if(this.snap)this.camera.reset();
     const isPro=mode==='pro_circuit'||p.isProCircuit;
     const camWorld=isPro?{buildings:C.PRO_CIRCUIT_BUILDINGS||[],isProCircuit:true}:this.world;
     const cam=this.camera.update(p,paused?0:dt,portrait,menu,this.reduced,camWorld);
-    this.eye=cam.eye;this.target=cam.target;this.snap=false;
+    this.eye=[cam.eye[0],cam.eye[1],cam.eye[2]];
+    this.target=[cam.target[0],cam.target[1],cam.target[2]];
+    // Cinematic HALCYON-style Auto Camera orbit mode (toggleable live while cruising!)
+    if(this.autoCam&&!menu&&this.isRealGL){
+      const oa=(time||0)*0.34,rad=9.2;
+      this.eye=[p.x+Math.sin(oa)*rad,(p.y||0)+2.85+Math.sin(oa*0.6)*0.75,p.z+Math.cos(oa)*rad];
+      this.target=[p.x,(p.y||0)+0.95,p.z];
+    }else if(!menu&&!this.reduced&&this.isRealGL){
+      // Subtle high-speed suspension micro-feel & natural corner apex look-outside
+      const spdN=Math.min(1,Math.abs(p.speed||0)/55);
+      const latSwing=(p.steer||0)*spdN*0.55;
+      const rx=Math.cos(p.yaw||0),rz=Math.sin(p.yaw||0);
+      this.eye[0]-=rx*latSwing;this.eye[2]-=rz*latSwing;
+      this.eye[1]+=(p.suspHeave||0)*0.35;
+    }
+    this.snap=false;
 
     const spd=Math.abs(p.speed||Math.hypot(p.vx||0,p.vz||0)),speedRatio=Math.min(1,spd/65);
     const padKick=Math.max(0,p.padFovKick||0);
     const fovExp=speedRatio*7.5+(p.boost?6:0)+padKick*10.5,fov=Math.min(82,cam.fov+fovExp);
     const aspect=this.canvas.width/this.canvas.height;
-    const viewM=lookAt(this.eye,this.target,this.viewM);
     const projM=perspective(fov*Math.PI/180,aspect,this.projM);
-    const vp=mul(projM,viewM,this.vpM);
 
-    // Adaptive mobile/GPU performance governor (only adapts in 'auto' while actively driving)
-    if(this.isRealGL&&this.quality==='auto'&&!paused&&!menu&&dt>0.002&&dt<0.095){
+    // Adaptive mobile/GPU performance governor (reacts fast if GPU/software rasterizer lags!)
+    if(this.isRealGL&&this.quality==='auto'&&!paused&&!menu&&dt>0.002&&dt<0.12){
       const ms=dt*1000;
-      this.avgFrameMs=this.avgFrameMs*0.92+ms*0.08;
+      this.avgFrameMs=this.avgFrameMs*0.82+ms*0.18;
       this.perfWarmup++;
-      if(this.perfWarmup>45){
-        if(this.avgFrameMs>26&&this.perfTier>1){this.perfTier=1;this.perfWarmup=0;}
-        else if(this.avgFrameMs>34&&this.perfTier>0){this.perfTier=0;this.resScale=0.84;this.resize();this.perfWarmup=0;}
-        else if(this.avgFrameMs<14.5&&this.perfTier===0){this.perfTier=1;this.resScale=1.0;this.resize();this.perfWarmup=0;}
-        else if(!this.isMobile&&this.avgFrameMs<14.0&&this.perfTier===1){this.perfTier=2;this.perfWarmup=0;}
+      const minW=this.isSoftware?8:14;
+      if(this.perfWarmup>minW){
+        if(this.avgFrameMs>28&&this.perfTier>1){this.perfTier=1;this.perfWarmup=0;}
+        else if(this.avgFrameMs>42&&this.perfTier>0){this.perfTier=0;this.resScale=this.isSoftware?0.60:0.84;this.resize();this.perfWarmup=0;}
+        else if(this.avgFrameMs<15.0&&this.perfTier===0){this.perfTier=1;this.resScale=1.0;this.resize();this.perfWarmup=0;}
+        else if(!this.isMobile&&!this.isSoftware&&this.avgFrameMs<15.0&&this.perfTier===1){this.perfTier=2;this.perfWarmup=0;}
       }
     }
-    // Enable HDR Bloom FBO pipeline on 'high', or desktop 'auto' at perfTier>=2 (mobile 'auto' uses crisp fast Direct ACES!)
-    const usePost=this.hasPost&&this.isRealGL&&(this.quality==='high'||(this.quality==='auto'&&this.perfTier>=2));
-    if(usePost){
-      this._ensureFBOs(this.canvas.width,this.canvas.height);
-      if(this.sceneFBO){g.bindFramebuffer(g.FRAMEBUFFER,this.sceneFBO.fb);g.viewport(0,0,this.sceneFBO.w,this.sceneFBO.h);}
+    if(this.isRealGL)this._ensureFBOs(this.canvas.width,this.canvas.height);
+    const usePost=this.hasPost&&this.isRealGL&&!this.isSoftware&&(this.quality==='high'||(this.quality==='auto'&&this.perfTier>=2));
+    const useShadow=this.hasShadows&&this.isRealGL&&(this.quality!=='low'&&this.perfTier>=1);
+    const useRefl=this.hasRefl&&this.isRealGL&&(this.quality!=='low'&&this.perfTier>=1);
+
+    // Stagger Shadow Map (even frames) & Planar Reflection (odd frames) -> 2x faster with zero visual loss!
+    const needBoth=wasSnap||!this.shadowReady||!this.reflReady;
+    const stepStride=this.isSoftware?4:2;
+    if(useShadow&&(needBoth||(st.frame%stepStride===0))){
+      this.shadowReady=this._renderShadowPass(p,isPro,rivals,traffic);
+    }
+    const didShadow=useShadow&&this.shadowReady;
+    if(useRefl&&(needBoth||(st.frame%stepStride===1))){
+      this.reflReady=this._renderReflectionPass(p,isPro,fov,aspect,time,rivals,traffic,projM);
+    }
+    const didRefl=useRefl&&this.reflReady;
+
+    // Restore main camera view & bind target FBO (sceneFBO for HDR bloom, or default backbuffer)
+    const viewM=lookAt(this.eye,this.target,this.viewM);
+    const vp=mul(projM,viewM,this.vpM);
+    if(usePost&&this.sceneFBO){
+      g.bindFramebuffer(g.FRAMEBUFFER,this.sceneFBO.fb);
+      g.viewport(0,0,this.sceneFBO.w,this.sceneFBO.h);
+    }else if(this.isRealGL){
+      g.bindFramebuffer(g.FRAMEBUFFER,null);
+      g.viewport(0,0,this.canvas.width,this.canvas.height);
     }
 
-    // 1. Atmospheric Night Sky Dome + Moon + Clouds + 360° Distant Skyline
     g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
-    g.disable(g.DEPTH_TEST);
-    g.useProgram(this.sky);
-    const a=this.skyPosition;
-    g.bindBuffer(g.ARRAY_BUFFER,this.sb);
-    g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
-    if(this.isRealGL){
-      g.uniform3f(this.skyU.uCamFwd,BASIS.fx,BASIS.fy,BASIS.fz);
-      g.uniform3f(this.skyU.uCamRight,BASIS.rx,BASIS.ry,BASIS.rz);
-      g.uniform3f(this.skyU.uCamUp,BASIS.ux,BASIS.uy,BASIS.uz);
-      g.uniform1f(this.skyU.uAspect,aspect);
-      g.uniform1f(this.skyU.uTanHalfFov,Math.tan(fov*Math.PI/360));
-      g.uniform1f(this.skyU.uTime,time||0);
-      g.uniform1f(this.skyU.uToneDirect,usePost?0:1);
-    }
-    g.drawArrays(g.TRIANGLES,0,3);st.draws++;st.triangles++;
-
     g.enable(g.DEPTH_TEST);
 
-    // 2. Main Forza PBR Pass
+    // 1. Main Photorealistic PBR Opaque Pass (drawn BEFORE sky so hardware Early-Z skips 75-85% of sky pixels!)
     g.useProgram(this.program);
     g.uniformMatrix4fv(this.u.VP,false,vp);
+    if(this.isRealGL&&this.u.uLightVP)g.uniformMatrix4fv(this.u.uLightVP,false,this.lightVPM);
 
     const px=p.x,py=p.y+.7,pz=p.z;
     const cx=px*vp[0]+py*vp[4]+pz*vp[8]+vp[12],cy=px*vp[1]+py*vp[5]+pz*vp[9]+vp[13],cw=px*vp[3]+py*vp[7]+pz*vp[11]+vp[15]||1;
@@ -1803,31 +2371,47 @@ class Renderer{
     g.uniform1f(this.u.uHasTex,this.hasTextures?1:0);
     g.uniform1f(this.u.uPostActive,usePost?1:0);
     g.uniform1f(this.u.uToneDirect,usePost?0:1);
+    if(this.isRealGL){
+      const rw=usePost&&this.sceneFBO?this.sceneFBO.w:this.canvas.width;
+      const rh=usePost&&this.sceneFBO?this.sceneFBO.h:this.canvas.height;
+      g.uniform2f(this.u.uRes,rw,rh);
+      g.uniform1f(this.u.uClipY,-999.0);
+      g.uniform1f(this.u.uHasRefl,didRefl?1:0);
+      g.uniform1f(this.u.uHasShadow,didShadow?1:0);
+      g.uniform1f(this.u.uShadowTexel,this.shadowFBO?(1.0/this.shadowFBO.w):0.001);
+      this._uploadEnvUniforms(false,usePost);
+    }
 
     if(this.hasTextures&&this.isRealGL){
       g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.texAtlas);g.uniform1i(this.u.uTexAtlas,0);
       g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,this.texAsphalt);g.uniform1i(this.u.uTexAsphalt,1);
       g.activeTexture(g.TEXTURE2);g.bindTexture(g.TEXTURE_2D,this.texEnv);g.uniform1i(this.u.uTexEnv,2);
+      if(didRefl){g.activeTexture(g.TEXTURE3);g.bindTexture(g.TEXTURE_2D,this.reflFBO.tex);g.uniform1i(this.u.uTexRefl,3);}
+      if(didShadow){g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,this.shadowFBO.tex);g.uniform1i(this.u.uTexShadow,4);}
     }
 
     if(!menu&&!paused)this.recordSkid(p,isPro);
     g.disable(g.BLEND);g.depthMask(true);
 
-    // 3. Draw City / Forza Parkour GP (<= 4 draw calls for city, 1 draw call for entire Forza Parkour GP!)
+    // 2. Draw 3D Coastal Mountain Amphitheater + Archipelago Islands + City / Parkour GP
+    const lowMode=(this.quality==='low'||this.perfTier===0);
+    const chunkRange=lowMode?280:460;
+    if(this.isRealGL&&this.coastalBackdrop)this.draw(this.coastalBackdrop,IDENTITY);
     if(isPro&&this.proCircuitMesh){
+      if(this.isRealGL&&this.oceanMesh)this.draw(this.oceanMesh,IDENTITY);
       this.draw(this.proCircuitMesh,IDENTITY);
       if(!this.proCircuitIsForza&&this.proGpStartMesh)this.draw(this.proGpStartMesh,IDENTITY);
     }else if(this.forzaChunks&&this.forzaChunks.length&&this.isRealGL){
       this.draw(this.forzaBase,IDENTITY);
       for(let i=0;i<this.forzaChunks.length;i++){
         const ck=this.forzaChunks[i];
-        if(ck.isVisible(this.eye,460))this.draw(ck.mesh,IDENTITY);
+        if(ck.isVisible(this.eye,chunkRange))this.draw(ck.mesh,IDENTITY);
       }
     }else if(this.chunks&&this.chunks.length){
       this.draw(this.isRealGL?this.forzaBase:this.cityBase,IDENTITY);
       for(let i=0;i<this.chunks.length;i++){
         const ck=this.chunks[i];
-        if(ck.isVisible(this.eye,380))this.draw(ck.mesh,IDENTITY);
+        if(ck.isVisible(this.eye,lowMode?260:380))this.draw(ck.mesh,IDENTITY);
       }
     }else{
       this.draw(this.city,IDENTITY);
@@ -1845,36 +2429,15 @@ class Renderer{
       }
     }
 
-    // 4. Ground Decals: Tire Skids, Underglow Neon & Feathered Contact Shadows
-    g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);
-    if(this.skidMesh.count>0)this.draw(this.skidMesh,IDENTITY,.50);
-    if(p.neonColor&&p.neonColor.toLowerCase()!=='#00f0ff'){
-      g.blendFunc(g.SRC_ALPHA,g.ONE);
-      this.draw(this.getNeonMesh(p.neonColor),model(at(p.x,C.groundAt(p.x,p.z,isPro,p.y)+.028,p.z,p.yaw||0,p.pitch||0)),.55);
-      g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
-    }
-    const maxDrawDist=(this.isMobile||this.perfTier===0)?115:155;
-    const lodDist=(this.isMobile||this.perfTier===0)?20:30;
+    // 3. Opaque Vehicles (drawn before Early-Z Sky & transparent passes for crisp depth occlusion!)
+    const maxDrawDist=(this.isMobile||lowMode)?95:155;
+    const lodDist=(this.isMobile||lowMode)?14:30;
     const isCarVis=(st)=>{
       const dx=st.x-this.eye[0],dz=st.z-this.eye[2],d2=dx*dx+dz*dz;
       if(d2>maxDrawDist*maxDrawDist)return false;
       if(d2<196)return true;
       return (dx*BASIS.fx+dz*BASIS.fz)>-Math.sqrt(d2)*0.18;
     };
-    const drawShadow=(st,op,near=true)=>{
-      const gY=C.groundAt(st.x,st.z,isPro,st.y),sy=Math.min(st.y||0,gY),alt=Math.max(0,(st.y||0)-sy);
-      const fade=Math.max(0.10,1-alt*0.26);
-      const sp=alt<0.25?C.clamp(st.pitch||0,-0.25,0.25):0;
-      const sm=model(at(st.x,sy,st.z,st.yaw||0,sp));
-      this.draw(this.shadow,sm,op*fade);
-      if(this.isRealGL&&near&&!this.isMobile)this.draw(this.shadowOuter,sm,op*0.42*fade);
-    };
-    drawShadow(p,.52,true);
-    for(const bot of rivals){const bs=bot.state||bot;if(isCarVis(bs))drawShadow(bs,.44,Math.hypot(bs.x-p.x,bs.z-p.z)<36);}
-    for(const bot of traffic){if(isCarVis(bot.state))drawShadow(bot.state,.38,Math.hypot(bot.state.x-p.x,bot.state.z-p.z)<32);}
-    g.depthMask(true);g.disable(g.BLEND);
-
-    // 5. Vehicles (Frustum + Distance Culled, Automatic Distant Wheel LOD for 60 FPS mobile!)
     for(const bot of traffic){
       if(!isCarVis(bot.state))continue;
       const dist=Math.hypot(bot.state.x-p.x,bot.state.z-p.z);
@@ -1886,12 +2449,52 @@ class Renderer{
       const dist=Math.hypot(bs.x-p.x,bs.z-p.z);
       this.drawVehicle(bs,this.meshFor(bot.spec,bot.color),1,0,dist>lodDist);
     }
-    if(mode==='trial'&&ghost&&Math.hypot(ghost.x-p.x,ghost.z-p.z)>3.5){
-      g.enable(g.BLEND);g.depthMask(false);
-      this.drawVehicle(ghost,this.ghostParts,.32,1,true);
-      g.depthMask(true);g.disable(g.BLEND);
-    }
     this.drawVehicle(p,this.currentCar,1,0,false);
+
+    // 4. Early-Z Physical Rayleigh/Mie Sky Dome + Volumetric Layered Clouds (ONLY shades visible sky pixels!)
+    if(g.depthFunc)g.depthFunc(g.LEQUAL);
+    g.depthMask(false);
+    g.useProgram(this.sky);
+    const a=this.skyPosition;
+    g.bindBuffer(g.ARRAY_BUFFER,this.sb);
+    g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+    if(this.isRealGL){
+      g.uniform3f(this.skyU.uCamFwd,BASIS.fx,BASIS.fy,BASIS.fz);
+      g.uniform3f(this.skyU.uCamRight,BASIS.rx,BASIS.ry,BASIS.rz);
+      g.uniform3f(this.skyU.uCamUp,BASIS.ux,BASIS.uy,BASIS.uz);
+      g.uniform1f(this.skyU.uAspect,aspect);
+      g.uniform1f(this.skyU.uTanHalfFov,Math.tan(fov*Math.PI/360));
+      g.uniform1f(this.skyU.uTime,time||0);
+      this._uploadEnvUniforms(true,usePost);
+    }
+    g.drawArrays(g.TRIANGLES,0,3);st.draws++;st.triangles++;
+    if(g.depthFunc)g.depthFunc(g.LESS);
+    g.depthMask(true);
+
+    // 5. Switch back to PBR shader for Ground Decals, Contact Shadows, Ghost & Volumetric VFX
+    g.useProgram(this.program);
+    g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.depthMask(false);
+    if(this.skidMesh.count>0)this.draw(this.skidMesh,IDENTITY,.50);
+    if(p.neonColor&&p.neonColor.toLowerCase()!=='#00f0ff'){
+      g.blendFunc(g.SRC_ALPHA,g.ONE);
+      this.draw(this.getNeonMesh(p.neonColor),model(at(p.x,C.groundAt(p.x,p.z,isPro,p.y)+.028,p.z,p.yaw||0,p.pitch||0)),.55);
+      g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
+    }
+    const drawShadow=(st,op,near=true)=>{
+      const gY=C.groundAt(st.x,st.z,isPro,st.y),sy=Math.min(st.y||0,gY),alt=Math.max(0,(st.y||0)-sy);
+      const fade=Math.max(0.10,1-alt*0.26);
+      const sp=alt<0.25?C.clamp(st.pitch||0,-0.25,0.25):0;
+      const sm=model(at(st.x,sy,st.z,st.yaw||0,sp));
+      this.draw(this.shadow,sm,op*fade);
+      if(this.isRealGL&&near&&!this.isMobile&&!lowMode)this.draw(this.shadowOuter,sm,op*0.42*fade);
+    };
+    drawShadow(p,.52,true);
+    for(const bot of rivals){const bs=bot.state||bot;if(isCarVis(bs))drawShadow(bs,.44,Math.hypot(bs.x-p.x,bs.z-p.z)<36);}
+    for(const bot of traffic){if(isCarVis(bot.state))drawShadow(bot.state,.38,Math.hypot(bot.state.x-p.x,bot.state.z-p.z)<32);}
+    if(mode==='trial'&&ghost&&Math.hypot(ghost.x-p.x,ghost.z-p.z)>3.5){
+      this.drawVehicle(ghost,this.ghostParts,.32,1,true);
+    }
+    g.depthMask(true);g.disable(g.BLEND);
 
     // 6. Volumetric Additive Nitro Plasma Jet, Blur 3D Combat VFX & Headlight/Taillight Flares
     if(p.boost){
@@ -1949,7 +2552,7 @@ class Renderer{
           if(d2>144&&(dx*BASIS.fx+dz*BASIS.fz)<-Math.sqrt(d2)*0.12)continue;
           const om=this.orbMeshes[o.type];
           const nearFade=Math.min(1,(Math.sqrt(d2)-5.0)/5.0);
-          if(om)this.draw(om.beam,model(at(o.x,o.y,o.z,tNow*0.7)),0.26*nearFade);
+          if(om)this.draw(om.beam,model(at(o.x,o.y,o.z,tNow*0.7)),0.14*nearFade);
         }
       }
       if(combat.waves){
@@ -1973,8 +2576,13 @@ class Renderer{
     }
     this._drawHeadAndTailFlares(p,rivals,traffic,!!p.braking&&!this.currentCar?.brokenLamps);
 
-    // 7. Particles (Tire Smoke, Sparks, Nitro Embers, Speed Streaks)
-    if((speedRatio>.60||p.boost||padKick>0.1)&&!menu&&!paused&&!this.reduced&&this.perfTier>0)this.particles.speedStreaks(this.eye,this.target,(p.boost||padKick>0.1)?(this.isMobile?3:5):1);
+    // 7. Environmental Particles (Wet Road Rooster-Tail Spray, Tire Smoke, Sparks, Nitro Embers, Speed Streaks)
+    if(!menu&&!paused&&!this.reduced&&this.perfTier>0){
+      if(speedRatio>.32&&(p.y||0)<=C.groundAt(p.x,p.z,isPro,p.y)+0.28){
+        this.particles.sprayPlume(p.x,p.y||0,p.z,p.yaw||0,speedRatio,this.env?.wetBoost||0.3);
+      }
+      if(speedRatio>.60||p.boost||padKick>0.1)this.particles.speedStreaks(this.eye,this.target,(p.boost||padKick>0.1)?(this.isMobile?3:5):1);
+    }
     if(!menu&&!paused)this.particles.update(dt);
     this.particles.flush(this.eye);
     if(this.particles.count){
@@ -1984,11 +2592,12 @@ class Renderer{
     }
     st.particles=this.particles.count;
 
-    // 8. Multi-Pass HDR Bloom + ACES Filmic Composite
-    if(usePost&&this.sceneFBO)this._runPostProcess(speedRatio,Math.max(p.boost?1:0,padKick*1.45));
+    // 8. Multi-Pass HDR Bloom + Solar Mie Veil + ACES Filmic Composite
+    if(usePost&&this.sceneFBO)this._runPostProcess(speedRatio,Math.max(p.boost?1:0,padKick*1.45),vp);
   }
 }
 
+Renderer.ENV_PRESETS=ENV_PRESETS;
 Renderer.ParticlePool=ParticlePool;
 Renderer.PARTICLES={SPARK,SMOKE,DUST,NITRO,BACKFIRE,WATER,DEBRIS,SPEED_STREAK};
 root.KiyiRenderer=Renderer;
